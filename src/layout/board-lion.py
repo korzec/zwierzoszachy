@@ -118,11 +118,6 @@ for xx,yy,rot,scale in [(18,53,-16,.86),(20,119,40,.9),(19,147,-35,1.0),(18,211,
     shrub(xx,yy,rot,scale)
 for row in [54,110,133,157,205,225]:
     for xx in (14,195):ell(xx+R.uniform(-1,1),row,.50,.50,'#dfba71')
-# Label the two bases outside the playing field.
-for yy, color, label in [(233.5, BLUE_BASE, 'NIEBIESKA BAZA'),
-                         (31, GREEN_BASE, 'ZIELONA BAZA')]:
-    rect(76,yy,58,5.7,2.85,color)
-    txt(label,105,yy+1.54,2.8,'Bold','#ffffff')
 # Editorial header and print marks.
 txt('D Ō B U T S U   S H Ō G I',105,279,3.0,'Bold',tea)
 txt('Zwierzoszachy',105,261,13.8,'Title')

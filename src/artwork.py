@@ -3,14 +3,8 @@ import math, re, xml.etree.ElementTree as ET
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 from holiday_art import draw, moves
+from animal_art import PATHS as ANIMAL_PATHS
 P=Path(__file__).resolve().parents[1]/'build'
-draw.update({
-'lion': '<path d="M0 -12 Q2 -14 4 -11 Q7 -13 8 -10 Q12 -10 11 -7 Q14 -6 12 -3 Q15 0 12 3 Q14 6 11 7 Q12 11 8 10 Q7 14 4 11 Q2 14 0 12 Q-2 14 -4 11 Q-7 14 -8 10 Q-12 11 -11 7 Q-14 6 -12 3 Q-15 0 -12 -3 Q-14 -6 -11 -7 Q-12 -10 -8 -10 Q-7 -13 -4 -11 Q-2 -14 0 -12Z"/><circle cx="-5.4" cy="-6.9" r="2.1"/><circle cx="5.4" cy="-6.9" r="2.1"/><path d="M-4 -1.6h.5 M3.5 -1.6h.5 M-1.6 1.1 H1.6 L0 2.45 Z M0 2.5 V4.6 M-4 4.7 Q-2 6.3 0 4.6 Q2 6.3 4 4.7" />',
-'giraffe': '<path d="M-4 11.6 L-4 2.7 Q-6 1.3 -5 -3 Q-8 -3 -9 -6 Q-5 -7 -3 -5 L-1.5 -5.7 L-1.5 -10 Q-3 -10 -3 -11 Q-3 -12 .2 -12 Q2.5 -12 2.5 -11 Q2.5 -10 .8 -10 L.8 -6 Q5 -6 6.4 -1.5 Q10 -1.5 10 1.4 Q10 4 6 4 H2 L2 11.6Z M5 1.8 H8 M2.8 -2.7h.5"/><path d="M-2.8 3.8 l1.55 -.6 .65 1.65 -1.6 .8 Z M.2 7.3 l1.4 .3 -.4 1.85 -1.65 -.4 Z"/>',
-'elephant': '<path d="M5 -7 Q11 -8 12 -2 Q13 4 9 6 Q7 7 5 5 Q2 8 -2.6 5.3 L-3.2 8.5 Q-4.1 11.3 -7.8 10.1 Q-11.4 9 -11.2 6 Q-10.9 4.2 -9.5 4.6 Q-8.3 4.85 -8.7 6.2 Q-9 7.2 -7.35 7.2 Q-6.1 7.2 -6.2 5.1 L-6.6 1.9 Q-8 -1.5 -5.3 -5.1 Q-1 -9 5 -7Z M5 -5.4 Q.25 -7 -1.4 -2 Q-2.2 1.4 1.4 3.6 M-4.4 -1.25 h.55"/>',
-'chick': '<path d="M6.4 -4.7 L11 -2.7 6.7 -.6 M-8.2 1.2 Q-11.5 -1.3 -11 -4 Q-7.5 -3.2 -6.5 -3.6 Q-5 -8.9 .3 -8.8 Q5.6 -8.7 7 -2.7 Q8.1 3.2 3.9 6.8 Q0 10 -5 7.6 Q-8.5 6 -8.2 1.2Z M-5.8 2.3 Q-2.2 1.6 1 4.2 Q-2.8 7.8 -5.8 2.3Z M-4.7 8.4 V11.5 H-2.7 M.55 8.5 V11.5 H2.5 M2.7 -4.1h.55"/>',
-'hen': '<path d="M6.4 -4 L11 -2.2 6.7 -.6 M-8.2 1.2 Q-12 .2 -12 -4.9 Q-10.25 -3.9 -8.65 -4.2 L-9.75 -7.6 Q-6.5 -6.25 -5.8 -4.2 Q-4 -8.5 -.2 -8.1 Q5.6 -8.4 7 -2.7 Q8.1 3.2 3.9 6.8 Q0 10 -5 7.6 Q-8.5 6 -8.2 1.2Z M-2.6 -8 Q-3.7 -11.9 -1.1 -11.5 Q.2 -11.5 .55 -9.7 Q1 -12.8 3 -11.9 Q4.5 -11.1 3.95 -8.9 Q6 -10.6 7 -8.9 Q7.8 -7.1 5 -6.2 M-5.8 2.3 Q-2.2 1.6 1 4.2 Q-2.8 7.8 -5.8 2.3Z M-4.7 8.4 V11.5 H-2.7 M.55 8.5 V11.5 H2.5 M2.7 -4.1h.55"/>'
-})
 # Explicit human-facing profiles: giraffe's muzzle reaches +X; the elephant's trunk curls to -X.
 for a,b in [('lion','santa'),('giraffe','reindeer'),('elephant','elf'),('chick','gift'),('hen','star')]: moves[a]=moves[b]
 sets={'Lap-Lwa':['lion','giraffe','elephant','chick','hen'],'Lap-Mikolaja':['santa','reindeer','elf','gift','star']}
@@ -22,11 +16,15 @@ def svg(content,w=40,h=40,view=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="{view or f"0 0 {w} {h}"}">{content}</svg>'
 def glyph(k,mode='color'):
     fg=ink if mode=='color' else '#202020' if mode=='paper' else '#000000'
-    face=f'<g transform="scale(.85)" stroke="{fg}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">{draw[k]}</g>'
+    if k in ANIMAL_PATHS:
+        face=f'<path d="{ANIMAL_PATHS[k]}" fill="{fg}" fill-rule="evenodd"/>'
+    else:
+        face=f'<g transform="scale(.85)" stroke="{fg}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">{draw[k]}</g>'
+    step=15.15 if k in ANIMAL_PATHS else 14.45
     for dx,dy in moves[k]:
         f=red if mode=='color' else 'none' if mode=='paper' else '#000000'
         sc=' stroke="#202020" stroke-width=".34"' if mode=='paper' else ''
-        face+=f'<circle cx="{dx*14.45}" cy="{dy*14.45}" r="1.48" fill="{f}"{sc}/>'
+        face+=f'<circle cx="{dx*step}" cy="{dy*step}" r="1.48" fill="{f}"{sc}/>'
     return face
 def tile(k,mode,x=20,y=20):
     paper=mode=='paper'

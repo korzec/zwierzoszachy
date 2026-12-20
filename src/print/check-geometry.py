@@ -3,7 +3,7 @@ from math import isclose
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from artwork import moves, sets
+from artwork import ANIMAL_PATHS, moves, sets
 for v,keys in sets.items():
     for k,f in zip(keys,['lion','giraffe','elephant','chick']):
         p=Path(v)/'stl'/f'{f}.stl'
@@ -21,7 +21,8 @@ for v,keys in sets.items():
             return (max if top else min)(results)
         for top,piece in [(True,k)]+([(False,keys[-1])] if f=='chick' else []):
             for x,y in [(a,b) for a in range(-1,2) for b in range(-1,2) if a or b]:
-                actual=height(x*14.45*(1 if top else -1),-y*14.45,top)
+                step=15.15 if piece in ANIMAL_PATHS else 14.45
+                actual=height(x*step*(1 if top else -1),-y*step,top)
                 exp=(14.16 if top else .56) if (x,y) in moves[piece] else (15 if top else 0)
                 assert isclose(actual,exp,abs_tol=.02),(v,piece,top,x,y,actual,exp)
             marker=height(0,18.43,top)

@@ -2,4 +2,4 @@
  <path d="M-5 -3 Q-8 -8 -7 -12 M-6.7 -8 Q-10 -8 -10.5 -11 M-6 -6 Q-9 -6 -11 -8 M5 -3 Q8 -8 7 -12 M6.7 -8 Q10 -8 10.5 -11 M6 -6 Q9 -6 11 -8"/>
  <path d="M-5 -4 Q-9 -7 -12 -3 Q-10 1 -7 1 M5 -4 Q9 -7 12 -3 Q10 1 7 1"/>
  <path d="M0 -5 C5 -5 7 -1 7 2 C7 5 5 5 5 8 C5 12 -5 12 -5 8 C-5 5 -7 5 -7 2 C-7 -1 -5 -5 0 -5Z"/>
- <path d="M-4 2h.3 M3.7 2h.3" stroke-width="1.5"/><ellipse cy="6.4" rx="2.15" ry="1.55"/><path d="M-2 9 Q0 10 2 9"/></g><path d="M-1.5 -17.25 L0 -18.43 L1.5 -17.25" fill="none" stroke="#242C2A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/><circle cx="-14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="14.45" r="1.48" fill="#B61F31"/></g></svg>
+ <path d="M-4 2h.3 M3.7 2h.3" stroke-width="1.5"/><ellipse cy="6.4" rx="2.15" ry="1.55"/><path d="M-2 9 Q0 10 2 9"/></g><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/><circle cx="-14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="14.45" r="1.48" fill="#B61F31"/></g></svg>

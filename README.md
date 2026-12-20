@@ -30,6 +30,6 @@ Potem uruchom **`make pdf`**. Sześć plików A4 pojawi się w `build/deliver/`;
 
 ## Odtworzenie modeli
 
-Zainstaluj dodatkowo OpenSCAD i uruchom **`make models`**. SVG grawerunku jest przetwarzany na kontury, z których OpenSCAD wycina oznaczenia w pionkach. Skrypt sprawdza zagłębienia w miejscach kropek i daszka na obu stronach dwustronnych pionków. [`tools/pack-3mf.py`](tools/pack-3mf.py) pakuje modele i ustawienia na jedną płytę, bez cięcia i bez dołączania G-code’u.
+Zainstaluj dodatkowo OpenSCAD i uruchom **`make models`**. SVG grawerunku jest przetwarzany na kontury, z których OpenSCAD wycina oznaczenia w pionkach. Skrypt sprawdza zagłębienia w miejscach kropek na obu stronach dwustronnych pionków. [`tools/pack-3mf.py`](tools/pack-3mf.py) pakuje modele i ustawienia na jedną płytę, bez cięcia i bez dołączania G-code’u.
 
 Zasady oparto na Dōbutsu Shōgi, grze Madoki Kitao zilustrowanej przez Maiko Fujitę. Ilustracje i modele w repozytorium opracowano osobno. [Instrukcja polskiego wydawcy „Złapmy lwa!”](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)

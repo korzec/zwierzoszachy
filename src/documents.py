@@ -28,7 +28,11 @@ def icon(i,x,y,s=1,face=1):
     icon(i,381+i*46,751,1.63)
 '''+src[b:]
     src=src.replace('face=-1 if j==2 else 1','face=-1 if r>=2 else 1').replace('icon(i,x+d/2,y+d/2,1.02','icon(i,x+d/2,y+d/2,1.23')
-    src=src.replace('Każda strzałka to dozwolony ruch. Góra diagramu oznacza „do przodu”.','Czerwone kropki pokazują, dokąd możesz ruszyć. Daszek wskazuje przód pionka.')
+    intro = 'Usiądźcie naprzeciwko siebie. Górny zestaw na rysunku jest obrócony o 180° i patrzy w dół. Dolny patrzy w górę.'
+    start = src.index("body('Usiądźcie ")
+    stop = src.index("',35,649",start)
+    src=src[:start]+"body('"+intro+src[stop:]
+    src=src.replace('Każda strzałka to dozwolony ruch. Góra diagramu oznacza „do przodu”.','Czerwone kropki pokazują, dokąd możesz ruszyć.')
     a=src.index('    cy=373;g=18'); b=src.index('    txt(ds,',a)
     src=src[:a]+'''    icon(i,center,373,2.52)
 '''+src[b:]

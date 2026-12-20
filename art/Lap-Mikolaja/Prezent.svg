@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40"><g transform="translate(20 20)"><rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="3" fill="#F3D2D1" stroke="#242C2A" stroke-width=".38"/><g transform="scale(.85)" stroke="#242C2A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">
  <path d="M-8 -1 V10 H8 V-1 M-9.5 -4 H9.5 V-1 H-9.5Z M-1.6 -4 V10 M1.6 -4 V10"/>
- <path d="M0 -4 C-3 -10 -7 -11 -7.5 -8 Q-8 -5 0 -4 C3 -10 7 -11 7.5 -8 Q8 -5 0 -4Z"/></g><path d="M-1.5 -17.25 L0 -18.43 L1.5 -17.25" fill="none" stroke="#242C2A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/></g></svg>
+ <path d="M0 -4 C-3 -10 -7 -11 -7.5 -8 Q-8 -5 0 -4 C3 -10 7 -11 7.5 -8 Q8 -5 0 -4Z"/></g><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/></g></svg>

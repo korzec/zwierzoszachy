@@ -9,6 +9,7 @@ export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
 cd build
 python3 "$root/src/artwork.py"
 python3 "$root/src/documents.py"
+python3 "$root/src/preview.py" assets deliver/podglad.png
 for variant in Lap-Lwa Lap-Mikolaja; do
   out="deliver/Zwierzoszachy-${variant}-kolorowanka-A4.pdf"
   inkscape "${variant}-kolorowanka.svg" --export-type=pdf --export-filename="$out"

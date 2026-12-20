@@ -25,5 +25,5 @@ for v,keys in sets.items():
                 exp=(14.16 if top else .56) if (x,y) in moves[piece] else (15 if top else 0)
                 assert isclose(actual,exp,abs_tol=.02),(v,piece,top,x,y,actual,exp)
             marker=height(0,18.43,top)
-            assert isclose(marker,14.16 if top else .56,abs_tol=.02),(piece,marker)
-        print(v,k,'dot directions and front mark verified')
+            assert isclose(marker,15 if top else 0,abs_tol=.02),(piece,marker)
+        print(v,k,'dot directions verified, no front mark')

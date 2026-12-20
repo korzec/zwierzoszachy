@@ -23,8 +23,6 @@ def svg(content,w=40,h=40,view=None):
 def glyph(k,mode='color'):
     fg=ink if mode=='color' else '#202020' if mode=='paper' else '#000000'
     face=f'<g transform="scale(.85)" stroke="{fg}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">{draw[k]}</g>'
-    # Direction of forward is explicitly marked by the separate top chevron on every physical piece.
-    face+=f'<path d="M-1.5 -17.25 L0 -18.43 L1.5 -17.25" fill="none" stroke="{fg}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>'
     for dx,dy in moves[k]:
         f=red if mode=='color' else 'none' if mode=='paper' else '#000000'
         sc=' stroke="#202020" stroke-width=".34"' if mode=='paper' else ''
@@ -52,8 +50,7 @@ def paper(variant,keys):
         text('Przyklej kurę z tyłu kurczaka.' if animal else 'Przyklej gwiazdkę z tyłu prezentu.',13,197,3.25),
         text('Pokoloruj zestawy na różne kolory.',13,208,3.25),
         text('Kółka kierunku pokoloruj na czerwono.',13,215,3.1),
-        text('Mały daszek wskazuje przód.',13,222,3.25),
-        text('Wytnij po przerywanej linii.',13,229,3.25)))
+        text('Wytnij po przerywanej linii.',13,222,3.25)))
     for i,x in enumerate((129,177),1):
         stuff.extend((tile(keys[4],'paper',x,211),text(names[keys[4]]+f' gracza {i}',x,236.8,3.5,True,True)))
     stuff.extend((line(13,247,197,247),text('A4  •  DRUKUJ W SKALI 100%  •  PIONKI 40 × 40 MM',13,258,3.3,True),
@@ -73,4 +70,4 @@ if __name__=='__main__':
         pp=P/f'{variant}-kolorowanka.svg';pp.write_text(paper(variant,keys))
         with ZipFile(P/'deliver'/f'Zwierzoszachy-{variant}-grafiki-SVG-PNG.zip','w',ZIP_DEFLATED) as z:
             for f in sorted(out.iterdir()):z.write(f,f.name)
-            z.writestr('Czytaj.txt','Osobny pionek w SVG i PNG. Kropki w kolorze czerwonym pokazują ruch, a daszek wskazuje przód. Promocja: odwróć kurczaka na kurę lub prezent na gwiazdkę.')
+            z.writestr('Czytaj.txt','Osobny pionek w SVG i PNG. Kropki w kolorze czerwonym pokazują ruch. Promocja: odwróć kurczaka na kurę lub prezent na gwiazdkę.')

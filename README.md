@@ -1,37 +1,28 @@
 # Zwierzoszachy
 
-Dwa warianty gry dla dwóch osób na planszy 3 × 4: **Łap Lwa** i **Łap Mikołaja**.
+Krótka gra strategiczna dla dwóch osób. Każdy zaczyna z czterema pionkami na planszy **3 × 4**. W **Łap Lwa** gracie zwierzakami, a w świątecznym **Łap Mikołaja** Mikołajem, reniferem, elfem i prezentem. Zasady są te same.
 
-| Wariant | Instrukcja | Plansza A4 | Pionki do pokolorowania | Grafiki SVG i PNG | Druk 3D |
-| --- | --- | --- | --- | --- | --- |
-| **Łap Lwa** | [PDF](print/Lap-Lwa/instrukcja-A4.pdf) | [PDF](print/Lap-Lwa/plansza-A4.pdf) | [PDF](print/Lap-Lwa/kolorowanka-A4.pdf) | [Pliki](art/Lap-Lwa) | [Plik 3MF do druku 3D](models/Lap-Lwa/Pionki-A1-2-kolory.3mf) |
-| **Łap Mikołaja** | [PDF](print/Lap-Mikolaja/instrukcja-A4.pdf) | [PDF](print/Lap-Mikolaja/plansza-A4.pdf) | [PDF](print/Lap-Mikolaja/kolorowanka-A4.pdf) | [Pliki](art/Lap-Mikolaja) | [Plik 3MF do druku 3D](models/Lap-Mikolaja/Pionki-A1-2-kolory.3mf) |
+## Jak grać
 
-![Oba zestawy pionków](art/podglad.png)
+1. **Rozstawcie pionki** według obrazka w instrukcji, przodem do przeciwnika.
+2. **W swojej kolejce** przesuń jeden pionek o jedno pole w kierunku czerwonej kropki albo wystaw wcześniej zbity pionek na puste pole. Gdy wchodzisz na pole zajęte przez pionek rywala, zbijasz go.
+3. **Złap lwa lub Mikołaja**, żeby wygrać. Możesz też doprowadzić własnego do ostatniego rzędu, jeśli rywal nie może go zbić w następnym ruchu.
 
-- **Papier:** drukuj w skali 100%, bez dopasowania. Pole ma 48 × 48 mm, a pionek 40 × 40 mm. Po wycięciu przyklej kurę z tyłu kurczaka albo gwiazdkę z tyłu prezentu.
-- **Druk 3D:** edytowalne projekty 3MF **nie zawierają G-code’u**. Otwórz projekt w Bambu Studio i potnij płytę. Każdy projekt zawiera 8 pionków 40 × 40 × 15 mm. Profil: A1 0,4 mm, PETG HF, Textured PEI, warstwa 0,28 mm, po 2 warstwy góra/dół, bez podpór. W folderach `models/` są też poszczególne STL-e. Kropki na modelach są zagłębione, do wypełnienia kolorem.
+## Wybierz wersję do druku
 
-- **Dwa kolory:** projekt ma dwa materiały PETG HF: jasny korpus oraz czerwony wzór postaci razem z kropkami. Promocja ma czerwony dwustronny wzór. Do automatycznej zmiany filamentu użyj AMS lite i sprawdź przypisanie obu kolorów przed cięciem. Jeśli drukujesz bez AMS lite, otwórz plik `Pionki-A1.3mf` w folderze wybranego wariantu w `models/`.
+Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 100%** i wybierz **pionki papierowe albo 3D**.
 
-## Odtworzenie PDF-ów
+| Plik | Łap Lwa | Łap Mikołaja |
+| --- | :---: | :---: |
+| Instrukcja PDF | [![Instrukcja Łap Lwa](docs/previews/lwa-instrukcja.png)](print/Lap-Lwa/instrukcja-A4.pdf) | [![Instrukcja Łap Mikołaja](docs/previews/mikolaja-instrukcja.png)](print/Lap-Mikolaja/instrukcja-A4.pdf) |
+| Plansza A4 | [![Plansza Łap Lwa](docs/previews/lwa-plansza.png)](print/Lap-Lwa/plansza-A4.pdf) | [![Plansza Łap Mikołaja](docs/previews/mikolaja-plansza.png)](print/Lap-Mikolaja/plansza-A4.pdf) |
+| Pionki do pokolorowania | [![Papierowe pionki Łap Lwa](docs/previews/lwa-kolorowanka.png)](print/Lap-Lwa/kolorowanka-A4.pdf) | [![Papierowe pionki Łap Mikołaja](docs/previews/mikolaja-kolorowanka.png)](print/Lap-Mikolaja/kolorowanka-A4.pdf) |
+| Plik 3MF do druku 3D | [![Modele 3D Łap Lwa](docs/previews/lwa-3mf.png)](models/Lap-Lwa/Pionki-A1-2-kolory.3mf) | [![Modele 3D Łap Mikołaja](docs/previews/mikolaja-3mf.png)](models/Lap-Mikolaja/Pionki-A1-2-kolory.3mf) |
 
-Na Linuksie potrzebne są: Python 3.11+, Inkscape CLI, fonty DejaVu, Poppler i Make. Jednorazowo zainstaluj zależności:
+- **Pionki papierowe:** pokoloruj i wytnij. Przyklej kurę z tyłu kurczaka albo gwiazdkę z tyłu prezentu.
+- **Pionki 3D:** każdy projekt to osiem pionków. Pliki 3MF są edytowalne, bez G-code’u. [Jednokolorowy Łap Lwa](models/Lap-Lwa/Pionki-A1.3mf) · [Jednokolorowy Łap Mikołaja](models/Lap-Mikolaja/Pionki-A1.3mf)
+- **Osobne ilustracje:** [Łap Lwa](art/Lap-Lwa) · [Łap Mikołaja](art/Lap-Mikolaja) (SVG i PNG).
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-```
+Podstawą jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
 
-Potem uruchom **`make pdf`**. Sześć plików A4 pojawi się w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane.
-
-1. [`src/artwork.py`](src/artwork.py) i [`src/holiday_art.py`](src/holiday_art.py) zawierają rysunki postaci, kolory oraz pozycje kropek ruchu. Powstają osobne SVG/PNG i dwa arkusze SVG do pokolorowania.
-2. [`src/layout/`](src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](src/documents.py) składa w ReportLab obie instrukcje z grafik pionków i planszę zwierzęcą z samych ilustracji postaci. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
-3. [`tools/build-pdfs.sh`](tools/build-pdfs.sh) uruchamia całość i sprawdza format oraz liczbę stron.
-
-## Odtworzenie modeli
-
-Zainstaluj dodatkowo OpenSCAD i uruchom **`make models`**. SVG grawerunku jest przetwarzany na kontury, z których OpenSCAD wycina oznaczenia w pionkach. Skrypt sprawdza zagłębienia w miejscach kropek na obu stronach dwustronnych pionków. [`tools/pack-3mf.py`](tools/pack-3mf.py) pakuje modele i ustawienia na jedną płytę, bez cięcia i bez dołączania G-code’u.
-
-Zasady oparto na Dōbutsu Shōgi, grze Madoki Kitao zilustrowanej przez Maiko Fujitę. Ilustracje i modele w repozytorium opracowano osobno. [Instrukcja polskiego wydawcy „Złapmy lwa!”](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)
+[Źródła, budowanie plików i ustawienia druku](docs/BUDOWANIE.md)

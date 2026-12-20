@@ -5,6 +5,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from holiday_art import draw, moves
 from animal_art import PATHS as ANIMAL_PATHS
 P=Path(__file__).resolve().parents[1]/'build'
+
+# Approved, original SVGs; pass the interior strokes through without scaling or skewing.
+APPROVED_ART = {k: (Path(__file__).parent / "layout" / "zwierzaki" / filename).read_text(encoding="utf-8").split("</title>", 1)[1].rsplit("</svg>", 1)[0].strip()
+                for k, filename in {"elephant": "slon.svg", "giraffe": "zyrafa.svg"}.items()}
 # Explicit human-facing profiles: giraffe's muzzle reaches +X; the elephant's trunk curls to -X.
 for a,b in [('lion','santa'),('giraffe','reindeer'),('elephant','elf'),('chick','gift'),('hen','star')]: moves[a]=moves[b]
 sets={'Lap-Lwa':['lion','giraffe','elephant','chick','hen'],'Lap-Mikolaja':['santa','reindeer','elf','gift','star']}
@@ -16,7 +20,9 @@ def svg(content,w=40,h=40,view=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="{view or f"0 0 {w} {h}"}">{content}</svg>'
 def glyph(k,mode='color'):
     fg=ink if mode=='color' else '#202020' if mode=='paper' else '#000000'
-    if k in ANIMAL_PATHS:
+    if k in APPROVED_ART:
+        face=APPROVED_ART[k]
+    elif k in ANIMAL_PATHS:
         face=f'<path d="{ANIMAL_PATHS[k]}" fill="{fg}" fill-rule="evenodd"/>'
     else:
         face=f'<g transform="scale(.85)" stroke="{fg}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">{draw[k]}</g>'

@@ -73,13 +73,11 @@ body('Wybierzcie bazy: zieloną albo niebieską. Usiądźcie po swoich stronach 
 body('We własnej bazie ustaw lwa, żyrafę i słonia. Na środkowym polu o rząd bliżej rywala ustaw kurczaka.',35,592,233)
 body('Przy papierowych pionkach przyklej kurę z tyłu kurczaka.',35,548,233,9.3,13,muted)
 bx=351; by=503; d=37
-mm_to_pt = d/48
-c.drawImage(board_image,bx-24*mm_to_pt,by-12*mm_to_pt,
-            width=192*mm_to_pt,height=214*mm_to_pt)
+draw_setup_board(c,board_image,bx,by,d)
 for r,row in enumerate([(2,0,1),(None,3,None),(None,3,None),(1,0,2)]):
     for j,i in enumerate(row):
         if i is not None:
-            icon(i,bx+(j+.5)*d,by+(r+.5)*d,1.23,face=-1 if r>=2 else 1)
+            icon(i,bx+(j+.5)*d,by+(r+.5)*d,1.09,face=-1 if r>=2 else 1)
 label(2,'Ruszajcie się o jedno pole',32,478)
 txt('Każda strzałka to dozwolony ruch. Góra diagramu oznacza „do przodu”.',35,456,10,'Normal',muted)
 for i,(nm,ds) in enumerate(zip(names,['W każdą stronę','Prosto lub w bok','Po przekątnej','Tylko do przodu','Sześć kierunków'])):

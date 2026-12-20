@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import Image
 from artwork import sets, files, character, svg
 import subprocess
+from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
 src_dir=Path(__file__).resolve().parent
 root=src_dir.parent/"build"
@@ -46,6 +47,27 @@ def board_surface(variant):
     return ImageReader(art)
 
 
+def draw_setup_board(c, image, x, y, cell):
+    mm_to_pt = cell/48
+    c.drawImage(image, x-24*mm_to_pt, y-12*mm_to_pt,
+                width=192*mm_to_pt, height=214*mm_to_pt)
+    # The original grid gets too faint when reduced for the instruction sheet.
+    # Trace the same cell boundaries as vector lines before adding the pieces.
+    c.saveState()
+    c.setStrokeColor(HexColor('#425e57'))
+    c.setLineWidth(1.05)
+    grid = c.beginPath()
+    grid.rect(x, y, 3*cell, 4*cell)
+    for col in (1, 2):
+        grid.moveTo(x+col*cell, y)
+        grid.lineTo(x+col*cell, y+4*cell)
+    for row in (1, 2, 3):
+        grid.moveTo(x, y+row*cell)
+        grid.lineTo(x+3*cell, y+row*cell)
+    c.drawPath(grid, stroke=1, fill=0)
+    c.restoreState()
+
+
 for variant,keys in sets.items():
     animal=variant=='Lap-Lwa'
     src=(src_dir/'layout'/('instr-lion-side.py' if animal else 'instr-santa-illustrated.py')).read_text()
@@ -75,4 +97,5 @@ def icon(i,x,y,s=1,face=1):
     src=src.replace('icon(3,52,273,.82);arrow(65,273,79,273,','icon(3,52,273,1.18);arrow(68,273,78,273,').replace('icon(4,93,273,.82)','icon(4,94,273,1.14)')
     src=src.replace('disk(508,93,20,badges[0]);icon(0,508,93,1.29)','icon(0,511,93,1.45)')
     images=[ImageReader(str(root/'assets'/variant/(files[k]+'.png'))) for k in keys]
-    exec(src,{'__file__':str(root/'documents.py'),'images':images,'board_image':board_surface(variant)})
+    exec(src,{'__file__':str(root/'documents.py'),'images':images,'board_image':board_surface(variant),
+              'draw_setup_board':draw_setup_board})

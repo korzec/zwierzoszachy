@@ -5,6 +5,7 @@ from reportlab.lib.colors import HexColor
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 import random, math
+from board_colors import BLUE_BASE, GREEN_BASE, ROW_FILLS
 for name,fn in [('Body','DejaVuSans'),('Bold','DejaVuSans-Bold'),('Title','DejaVuSerif-Bold')]:
     pdfmetrics.registerFont(TTFont(name,f'/usr/share/fonts/truetype/dejavu/{fn}.ttf'))
 C=canvas.Canvas('Zwierzoszachy-Lap-Lwa-plansza-A4.pdf',pagesize=A4,pageCompression=1)
@@ -94,18 +95,20 @@ def sticker(x,y,fn,col,ang=0,sc=1):
 rect(10,33,190,205,8,'#f8f6ea')
 rect(29.5,35.5,151,199,5,'#ffffff')
 p=48; x=33; y=39
-pal=['#dce9c7','#f4f4e3','#eaf0dd','#daeaf0']
 for row in range(4):
     for col in range(3):
-        fill(pal[row]);C.rect(x+col*p,y+row*p,p,p,fill=1,stroke=0)
+        fill(ROW_FILLS[row][col]);C.rect(x+col*p,y+row*p,p,p,fill=1,stroke=0)
 R=random.Random(67)
-for row,co in [(0,'#bdcfaa'),(3,'#b7d1dc')]:
+for row,co in [(0,'#75ae84'),(3,'#6ca8d9')]:
     for j in range(16):
         cx=x+R.uniform(4,140);cy=y+48*row+R.choice([R.uniform(2,7),R.uniform(40,46)])
         ell(cx,cy,R.uniform(.22,.62),.40,co)
 for col in (1,2):line(x+col*p,y,x+col*p,y+4*p,'#718f85',.29)
 for row in (1,2,3):line(x,y+row*p,x+3*p,y+row*p,'#718f85',.32)
 stroke(tea);C.setLineWidth(.48);C.rect(x,y,144,192,stroke=1,fill=0)
+for row, color in [(0, GREEN_BASE), (3, BLUE_BASE)]:
+    stroke(color); C.setLineWidth(.85)
+    C.rect(x,y+row*p,144,48,stroke=1,fill=0)
 # Side illustrations live outside the playing field.
 sticker(20.3,185,lion,'#f4e6cc',-6,.84)
 sticker(189.5,185,elephant,'#e1ecea',7,.88)
@@ -115,9 +118,11 @@ for xx,yy,rot,scale in [(18,53,-16,.86),(20,119,40,.9),(19,147,-35,1.0),(18,211,
     shrub(xx,yy,rot,scale)
 for row in [54,110,133,157,205,225]:
     for xx in (14,195):ell(xx+R.uniform(-1,1),row,.50,.50,'#dfba71')
-# Small home-row markers, both centred outside the grid.
-for yy,co in [(235.8,'#83a9b3'),(34.1,'#98ae78')]:
-    for dx in (-3.1,0,3.1):ell(105+dx,yy,.65,.65,co)
+# Label the two bases outside the playing field.
+for yy, color, label in [(233.5, BLUE_BASE, 'NIEBIESKA BAZA'),
+                         (31, GREEN_BASE, 'ZIELONA BAZA')]:
+    rect(76,yy,58,5.7,2.85,color)
+    txt(label,105,yy+1.54,2.8,'Bold','#ffffff')
 # Editorial header and print marks.
 txt('D Ō B U T S U   S H Ō G I',105,279,3.0,'Bold',tea)
 txt('Zwierzoszachy',105,261,13.8,'Title')

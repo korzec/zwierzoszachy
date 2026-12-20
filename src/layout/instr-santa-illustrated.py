@@ -1,3 +1,4 @@
+from board_colors import BLUE_BASE, GREEN_BASE, ROW_FILLS
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -69,17 +70,18 @@ icon(4,378,719,.65)
 for i,x,y,sz in [(1,390,754,1.68),(0,439,756,2.12),(2,491,747,1.65),(3,535,742,1.36)]:
     disk(x,y,24 if i==0 else 20,badges[i]); icon(i,x,y,sz)
 label(1,'Rozstawcie pionki',32,671)
-body('Usiądźcie naprzeciwko siebie. Każdy ma Mikołaja, renifera, elfa i prezent. Obróćcie pionki przodem w stronę przeciwnika.',35,649,233)
-body('W najbliższym sobie rzędzie ustaw Mikołaja, renifera i elfa tak jak na obrazku. Prezent stoi pole przed Mikołajem.',35,592,233)
-body('Drukujesz pionki na papierze? Przyklej gwiazdkę z tyłu prezentu. Planszę A4 wydrukuj w skali 100%.',35,548,233,9.3,13,muted)
+body('Wybierzcie bazy: zieloną albo niebieską. Usiądźcie po swoich stronach i obróćcie pionki przodem do rywala, jak na rysunku.',35,649,233)
+body('We własnej bazie ustaw Mikołaja, renifera i elfa. Na środkowym polu o rząd bliżej rywala ustaw prezent.',35,592,233)
+body('Przy papierowych pionkach przyklej gwiazdkę z tyłu prezentu.',35,548,233,9.3,13,muted)
 bx=335; by=504; d=36
 for r,row in enumerate([(2,0,1),(None,3,None),(None,3,None),(1,0,2)]):
     for j,i in enumerate(row):
         x=bx+j*d;y=by+r*d
-        box(x+1,y+1,d-2,d-2,['#A9D6B2','#F1F6ED','#F1F6F7','#A4CDF1'][r],4)
+        box(x+1,y+1,d-2,d-2,ROW_FILLS[r][j],4)
         if i is not None: icon(i,x+d/2,y+d/2,1.02,face=-1 if j==2 else 1)
-txt('NIEBIESKA BAZA',459,624,8.5,'Strong',muted);arrow(479,615,479,597,muted)
-txt('ZIELONA BAZA',459,522,8.5,'Strong',muted);arrow(479,531,479,549,muted)
+for yy, color, label_text in [(630, BLUE_BASE, 'NIEBIESKA BAZA'), (522, GREEN_BASE, 'ZIELONA BAZA')]:
+    box(452,yy-7,107,14,color,7)
+    txt(label_text,505.5,yy-2.7,8.5,'Strong','#FFFFFF',center=True)
 label(2,'Ruszajcie się o jedno pole',32,478)
 txt('Każda strzałka to dozwolony ruch. Góra diagramu oznacza „do przodu”.',35,456,10,'Normal',muted)
 for i,(nm,ds) in enumerate(zip(names,['W każdą stronę','Prosto lub w bok','Po przekątnej','Tylko do przodu','Sześć kierunków'])):
@@ -103,7 +105,7 @@ for x,n,heading in [(32,3,'Złap albo wystaw'),(302,4,'Jak wygrać?')]:
     label(n,heading,x+13,208)
 body('W swojej kolejce <b>rusz jednym pionkiem</b> albo <b>wystaw zdobyty pionek</b> na puste pole, przodem do rywala.',45,189,233,10.2,14.4)
 body('Gdy wejdziesz na pionek rywala, zdejmij go i zachowaj do ponownego wystawienia. Na własny pionek nie wchodzisz. Złapaną gwiazdkę wystawiasz jako prezent.',45,136,233,10.2,14.4)
-body('<b>Złap Mikołaja przeciwnika.</b> Albo dojdź swoim Mikołajem do jego ostatniego rzędu. Wygrywasz, jeśli przeciwnik nie może tam złapać twojego Mikołaja w następnym ruchu.',315,189,233,10.2,14.4)
+body('<b>Złap Mikołaja przeciwnika.</b> Albo dojdź swoim Mikołajem do rzędu bazy przeciwnika. Wygrywasz, jeśli przeciwnik nie może tam złapać twojego Mikołaja w następnym ruchu.',315,189,233,10.2,14.4)
 disk(508,93,20,badges[0]);icon(0,508,93,1.29)
 body('Na podstawie Dōbutsu Shōgi  •  <link href="https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf" color="#245746">Instrukcja polskiego wydawcy</link>',33,46,530,8.5,11,muted)
 c.showPage();c.save()

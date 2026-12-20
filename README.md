@@ -19,7 +19,7 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 | Pionki do pokolorowania | [![Papierowe pionki Łap Lwa](docs/previews/lwa-kolorowanka.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa/kolorowanka-A4.pdf) | [![Papierowe pionki Łap Mikołaja](docs/previews/mikolaja-kolorowanka.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Mikolaja/kolorowanka-A4.pdf) |
 | Plik 3MF do druku 3D | [![Modele 3D Łap Lwa](docs/previews/lwa-3mf.png)](models/Lap-Lwa/Pionki-A1-2-kolory.3mf) | [![Modele 3D Łap Mikołaja](docs/previews/mikolaja-3mf.png)](models/Lap-Mikolaja/Pionki-A1-2-kolory.3mf) |
 
-- **Pionki papierowe:** pokoloruj i wytnij. Przyklej kurę z tyłu kurczaka albo gwiazdkę z tyłu prezentu.
+- **Pionki papierowe:** pokoloruj i wytnij. Najlepiej naklej je na tekturę, żeby były sztywniejsze. Kurę przyklej z tyłu kurczaka, a gwiazdkę z tyłu prezentu.
 - **Pionki 3D:** każdy projekt to osiem pionków. Pliki 3MF są edytowalne, bez G-code’u. [Jednokolorowy Łap Lwa](models/Lap-Lwa/Pionki-A1.3mf) · [Jednokolorowy Łap Mikołaja](models/Lap-Mikolaja/Pionki-A1.3mf)
 - **Osobne ilustracje:** [Łap Lwa](art/Lap-Lwa) · [Łap Mikołaja](art/Lap-Mikolaja) (SVG i PNG).
 

@@ -1,4 +1,3 @@
-from board_colors import BLUE_BASE, GREEN_BASE, ROW_FILLS
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -73,15 +72,14 @@ label(1,'Rozstawcie pionki',32,671)
 body('Wybierzcie bazy: zieloną albo niebieską. Usiądźcie po swoich stronach i obróćcie pionki przodem do rywala, jak na rysunku.',35,649,233)
 body('We własnej bazie ustaw Mikołaja, renifera i elfa. Na środkowym polu o rząd bliżej rywala ustaw prezent.',35,592,233)
 body('Przy papierowych pionkach przyklej gwiazdkę z tyłu prezentu.',35,548,233,9.3,13,muted)
-bx=335; by=504; d=36
+bx=351; by=503; d=37
+mm_to_pt = d/48
+c.drawImage(board_image,bx-24*mm_to_pt,by-12*mm_to_pt,
+            width=192*mm_to_pt,height=214*mm_to_pt)
 for r,row in enumerate([(2,0,1),(None,3,None),(None,3,None),(1,0,2)]):
     for j,i in enumerate(row):
-        x=bx+j*d;y=by+r*d
-        box(x+1,y+1,d-2,d-2,ROW_FILLS[r][j],4)
-        if i is not None: icon(i,x+d/2,y+d/2,1.02,face=-1 if j==2 else 1)
-for yy, color, label_text in [(630, BLUE_BASE, 'NIEBIESKA BAZA'), (522, GREEN_BASE, 'ZIELONA BAZA')]:
-    box(452,yy-7,107,14,color,7)
-    txt(label_text,505.5,yy-2.7,8.5,'Strong','#FFFFFF',center=True)
+        if i is not None:
+            icon(i,bx+(j+.5)*d,by+(r+.5)*d,1.23,face=-1 if r>=2 else 1)
 label(2,'Ruszajcie się o jedno pole',32,478)
 txt('Każda strzałka to dozwolony ruch. Góra diagramu oznacza „do przodu”.',35,456,10,'Normal',muted)
 for i,(nm,ds) in enumerate(zip(names,['W każdą stronę','Prosto lub w bok','Po przekątnej','Tylko do przodu','Sześć kierunków'])):

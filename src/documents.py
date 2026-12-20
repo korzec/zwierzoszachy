@@ -1,12 +1,53 @@
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
 from artwork import sets, files, character, svg
 import subprocess
 from reportlab.lib.utils import ImageReader
 src_dir=Path(__file__).resolve().parent
 root=src_dir.parent/"build"
+# Use the same character drawings on the board, but not the tile frames or movement dots.
+illustrations = root/'board-illustrations'
+illustrations.mkdir(exist_ok=True)
+keys = sets['Lap-Lwa'][:4]
+for k in keys:
+    vector = illustrations/f'{k}.svg'
+    vector.write_text(svg(character(k),32,32,'-16 -16 32 32'), encoding='utf-8')
+    subprocess.run(['inkscape',str(vector),'--export-width=420',
+                    '--export-filename='+str(vector.with_suffix('.png'))],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+src=(src_dir/'layout/board-lion.py').read_text()
+src=src.replace("'Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'","'deliver/Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'")
+a=src.index('# Side illustrations')
+b=src.index('for xx,yy,rot,scale',a)
+src=src[:a]+'''# Decorations stay outside the 48 mm playing squares.
+for i,xx,yy,angle in [(0,20.3,185,-5),(2,189.5,185,5),(3,20.3,93,3),(1,189.5,93,-4)]:
+    C.saveState();C.translate(xx,yy);C.rotate(angle)
+    C.drawImage(images[i],-12,-12,24,24,mask='auto')
+    C.restoreState()
+'''+src[b:]
+images=[ImageReader(str(illustrations/f'{k}.png')) for k in keys]
+exec(src,{'__file__':str(root/'documents.py'),'images':images})
+
+
+# Use the actual printable board surface, without the A4 title/footer.
+# Bounds are in millimetres. The playable grid starts at x=33 in both PDFs.
+def board_surface(variant):
+    grid_y = 39 if variant == 'Lap-Lwa' else 48
+    bounds = (9, grid_y-12, 201, grid_y+192+10)
+    path = root/'deliver'/f'Zwierzoszachy-{variant}-plansza-A4.pdf'
+    pdf = subprocess.check_output(['pdftoppm', '-r', '144', '-singlefile', '-png', str(path)])
+    with Image.open(BytesIO(pdf)) as page:
+        x0,y0,x1,y1 = bounds
+        w,h = page.size
+        art = page.crop((round(x0*w/210), round((297-y1)*h/297),
+                         round(x1*w/210), round((297-y0)*h/297))).convert('RGB')
+    return ImageReader(art)
+
+
 for variant,keys in sets.items():
     animal=variant=='Lap-Lwa'
-    rr=root/'deliver'/f'Zwierzoszachy-{variant}-instrukcja-A4.pdf'
     src=(src_dir/'layout'/('instr-lion-side.py' if animal else 'instr-santa-illustrated.py')).read_text()
     src=src.replace('from profiles import profile_art','').replace("c=canvas.Canvas(str(base/", "c=canvas.Canvas(str(base/'deliver'/")
     a=src.index("art={'C'")
@@ -34,27 +75,4 @@ def icon(i,x,y,s=1,face=1):
     src=src.replace('icon(3,52,273,.82);arrow(65,273,79,273,','icon(3,52,273,1.18);arrow(68,273,78,273,').replace('icon(4,93,273,.82)','icon(4,94,273,1.14)')
     src=src.replace('disk(508,93,20,badges[0]);icon(0,508,93,1.29)','icon(0,511,93,1.45)')
     images=[ImageReader(str(root/'assets'/variant/(files[k]+'.png'))) for k in keys]
-    exec(src,{'__file__':str(root/'documents.py'),'images':images})
-# Use the same character drawings on the board, but not the tile frames or movement dots.
-illustrations = root/'board-illustrations'
-illustrations.mkdir(exist_ok=True)
-keys = sets['Lap-Lwa'][:4]
-for k in keys:
-    vector = illustrations/f'{k}.svg'
-    vector.write_text(svg(character(k),32,32,'-16 -16 32 32'), encoding='utf-8')
-    subprocess.run(['inkscape',str(vector),'--export-width=420',
-                    '--export-filename='+str(vector.with_suffix('.png'))],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-src=(src_dir/'layout/board-lion.py').read_text()
-src=src.replace("'Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'","'deliver/Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'")
-a=src.index('# Side illustrations')
-b=src.index('for xx,yy,rot,scale',a)
-src=src[:a]+'''# Decorations stay outside the 48 mm playing squares.
-for i,xx,yy,angle in [(0,20.3,185,-5),(2,189.5,185,5),(3,20.3,93,3),(1,189.5,93,-4)]:
-    C.saveState();C.translate(xx,yy);C.rotate(angle)
-    C.drawImage(images[i],-12,-12,24,24,mask='auto')
-    C.restoreState()
-'''+src[b:]
-images=[ImageReader(str(illustrations/f'{k}.png')) for k in keys]
-exec(src,{'__file__':str(root/'documents.py'),'images':images})
+    exec(src,{'__file__':str(root/'documents.py'),'images':images,'board_image':board_surface(variant)})

@@ -18,7 +18,7 @@ tints=dict(zip(names,['#F7D89C','#FBE3AA','#CDE6E9','#FAE9AC','#F2D1B9','#F3D0C7
 red='#B61F31'; ink='#242C2A'
 def svg(content,w=40,h=40,view=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="{view or f"0 0 {w} {h}"}">{content}</svg>'
-def glyph(k,mode='color'):
+def character(k,mode='color'):
     fg=ink if mode=='color' else '#202020' if mode=='paper' else '#000000'
     if k in APPROVED_ART:
         face=APPROVED_ART[k]
@@ -26,6 +26,9 @@ def glyph(k,mode='color'):
         face=f'<path d="{ANIMAL_PATHS[k]}" fill="{fg}" fill-rule="evenodd"/>'
     else:
         face=f'<g transform="scale(.85)" stroke="{fg}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">{draw[k]}</g>'
+    return face
+def glyph(k,mode='color'):
+    face=character(k,mode)
     step=15.15 if k in ANIMAL_PATHS else 14.45
     for dx,dy in moves[k]:
         f=red if mode=='color' else 'none' if mode=='paper' else '#000000'

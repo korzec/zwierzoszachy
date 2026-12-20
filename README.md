@@ -27,7 +27,7 @@ pip install -r requirements.txt
 Potem uruchom **`make pdf`**. Sześć plików A4 pojawi się w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane.
 
 1. [`src/artwork.py`](src/artwork.py) i [`src/holiday_art.py`](src/holiday_art.py) zawierają rysunki postaci, kolory oraz pozycje kropek ruchu. Powstają osobne SVG/PNG i dwa arkusze SVG do pokolorowania.
-2. [`src/layout/`](src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](src/documents.py) składa obie instrukcje i planszę zwierzęcą w ReportLab z tych samych obrazków pionków. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
+2. [`src/layout/`](src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](src/documents.py) składa w ReportLab obie instrukcje z grafik pionków i planszę zwierzęcą z samych ilustracji postaci. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
 3. [`tools/build-pdfs.sh`](tools/build-pdfs.sh) uruchamia całość i sprawdza format oraz liczbę stron.
 
 ## Odtworzenie modeli

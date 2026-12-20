@@ -1,7 +1,6 @@
 from pathlib import Path
-from artwork import sets,files
-from PIL import Image,ImageOps
-from io import BytesIO
+from artwork import sets, files, character, svg
+import subprocess
 from reportlab.lib.utils import ImageReader
 src_dir=Path(__file__).resolve().parent
 root=src_dir.parent/"build"
@@ -40,16 +39,26 @@ def icon(i,x,y,s=1,face=1):
     src=src.replace('disk(508,93,20,badges[0]);icon(0,508,93,1.29)','icon(0,511,93,1.45)')
     images=[ImageReader(str(root/'assets'/variant/(files[k]+'.png'))) for k in keys]
     exec(src,{'__file__':str(root/'documents.py'),'images':images})
-# Replace the perimeter illustrations on the original animal board with the actual tiles too.
+# Use the same character drawings on the board, but not the tile frames or movement dots.
+illustrations = root/'board-illustrations'
+illustrations.mkdir(exist_ok=True)
+keys = sets['Lap-Lwa'][:4]
+for k in keys:
+    vector = illustrations/f'{k}.svg'
+    vector.write_text(svg(character(k),32,32,'-16 -16 32 32'), encoding='utf-8')
+    subprocess.run(['inkscape',str(vector),'--export-width=420',
+                    '--export-filename='+str(vector.with_suffix('.png'))],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
 src=(src_dir/'layout/board-lion.py').read_text()
 src=src.replace("'Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'","'deliver/Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'")
 a=src.index('# Side illustrations')
 b=src.index('for xx,yy,rot,scale',a)
-src=src[:a]+'''# Same exact assets as the instructions; the panel itself stays 48 mm per square.
+src=src[:a]+'''# Decorations stay outside the 48 mm playing squares.
 for i,xx,yy,angle in [(0,20.3,185,-5),(2,189.5,185,5),(3,20.3,93,3),(1,189.5,93,-4)]:
     C.saveState();C.translate(xx,yy);C.rotate(angle)
-    C.drawImage(images[i],-9.75,-9.75,19.5,19.5,mask='auto')
+    C.drawImage(images[i],-12,-12,24,24,mask='auto')
     C.restoreState()
 '''+src[b:]
-images=[ImageReader(str(root/'assets/Lap-Lwa'/(files[k]+'.png'))) for k in sets['Lap-Lwa']]
+images=[ImageReader(str(illustrations/f'{k}.png')) for k in keys]
 exec(src,{'__file__':str(root/'documents.py'),'images':images})

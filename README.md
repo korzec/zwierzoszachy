@@ -26,3 +26,5 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 Podstawą jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
 
 [Źródła, budowanie plików i ustawienia druku](docs/BUDOWANIE.md)
+
+[Oryginalna instrukcja „Złapmy lwa!” (PDF)](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)

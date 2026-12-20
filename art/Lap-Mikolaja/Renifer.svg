@@ -1,5 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40"><g transform="translate(20 20)"><rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="3" fill="#E8CFAB" stroke="#242C2A" stroke-width=".38"/><g transform="scale(.85)" stroke="#242C2A" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none">
- <path d="M-5 -3 Q-8 -8 -7 -12 M-6.7 -8 Q-10 -8 -10.5 -11 M-6 -6 Q-9 -6 -11 -8 M5 -3 Q8 -8 7 -12 M6.7 -8 Q10 -8 10.5 -11 M6 -6 Q9 -6 11 -8"/>
- <path d="M-5 -4 Q-9 -7 -12 -3 Q-10 1 -7 1 M5 -4 Q9 -7 12 -3 Q10 1 7 1"/>
- <path d="M0 -5 C5 -5 7 -1 7 2 C7 5 5 5 5 8 C5 12 -5 12 -5 8 C-5 5 -7 5 -7 2 C-7 -1 -5 -5 0 -5Z"/>
- <path d="M-4 2h.3 M3.7 2h.3" stroke-width="1.5"/><ellipse cy="6.4" rx="2.15" ry="1.55"/><path d="M-2 9 Q0 10 2 9"/></g><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/><circle cx="-14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="14.45" r="1.48" fill="#B61F31"/></g></svg>
+ <path d="M-5 -3 Q-7 -7 -8 -12 M-6.5 -7.5 Q-9 -7.5 -10.5 -10 M-5.8 -5.8 Q-9 -5.8 -10.5 -7.3 M-.5 -4 Q.25 -8 -.9 -12 M-.15 -8.2 Q2.1 -9.1 2.8 -11.2 M-.1 -6 Q2.9 -6.9 3.8 -8.9"/>
+ <path d="M-5 -3 Q-8 -6 -11 -4 Q-10 .7 -7 1 M-3.5 -4 Q.5 -5 3 -2 L4 1.1 Q10 1.1 10 5.2 Q10 7.7 5.15 8.1 L1 8.4 Q-1 11.6 -5 9.5 Q-9 7.4 -8 2.5 Q-7.5 -1.6 -3.5 -4Z"/>
+ <path d="M.6 -.2h.4 M5.3 6.1 Q7 6.5 8.2 5.7"/><ellipse cx="9.25" cy="3.3" rx="1.85" ry="1.42"/></g><circle cx="0.0" cy="-14.45" r="1.48" fill="#B61F31"/><circle cx="-14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="14.45" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="14.45" r="1.48" fill="#B61F31"/></g></svg>

@@ -4,13 +4,15 @@ Dwa warianty gry dla dwóch osób na planszy 3 × 4: **Łap Lwa** i **Łap Miko�
 
 | Wariant | Instrukcja | Plansza A4 | Pionki do pokolorowania | Grafiki SVG i PNG | Projekt 3MF |
 | --- | --- | --- | --- | --- | --- |
-| **Łap Lwa** | [PDF](print/Lap-Lwa/instrukcja-A4.pdf) | [PDF](print/Lap-Lwa/plansza-A4.pdf) | [PDF](print/Lap-Lwa/kolorowanka-A4.pdf) | [Pliki](art/Lap-Lwa) | [Bambu A1](models/Lap-Lwa/Pionki-A1.3mf) |
-| **Łap Mikołaja** | [PDF](print/Lap-Mikolaja/instrukcja-A4.pdf) | [PDF](print/Lap-Mikolaja/plansza-A4.pdf) | [PDF](print/Lap-Mikolaja/kolorowanka-A4.pdf) | [Pliki](art/Lap-Mikolaja) | [Bambu A1](models/Lap-Mikolaja/Pionki-A1.3mf) |
+| **Łap Lwa** | [PDF](print/Lap-Lwa/instrukcja-A4.pdf) | [PDF](print/Lap-Lwa/plansza-A4.pdf) | [PDF](print/Lap-Lwa/kolorowanka-A4.pdf) | [Pliki](art/Lap-Lwa) | [1 kolor](models/Lap-Lwa/Pionki-A1.3mf) · [2 kolory](models/Lap-Lwa/Pionki-A1-2-kolory.3mf) |
+| **Łap Mikołaja** | [PDF](print/Lap-Mikolaja/instrukcja-A4.pdf) | [PDF](print/Lap-Mikolaja/plansza-A4.pdf) | [PDF](print/Lap-Mikolaja/kolorowanka-A4.pdf) | [Pliki](art/Lap-Mikolaja) | [1 kolor](models/Lap-Mikolaja/Pionki-A1.3mf) · [2 kolory](models/Lap-Mikolaja/Pionki-A1-2-kolory.3mf) |
 
 ![Oba zestawy pionków](art/podglad.png)
 
 - **Papier:** drukuj w skali 100%, bez dopasowania. Pole ma 48 × 48 mm, a pionek 40 × 40 mm. Po wycięciu przyklej kurę z tyłu kurczaka albo gwiazdkę z tyłu prezentu.
 - **Druk 3D:** edytowalne projekty 3MF **nie zawierają G-code’u**. Otwórz projekt w Bambu Studio i potnij płytę. Każdy projekt zawiera 8 pionków 40 × 40 × 15 mm. Profil: A1 0,4 mm, PETG HF, Textured PEI, warstwa 0,28 mm, po 2 warstwy góra/dół, bez podpór. W folderach `models/` są też poszczególne STL-e. Kropki na modelach są zagłębione, do wypełnienia kolorem.
+
+- **Dwa kolory:** projekt ma dwa materiały PETG HF: jasny korpus oraz czerwony wzór postaci razem z kropkami. Promocja ma czerwony dwustronny wzór. Do automatycznej zmiany filamentu użyj AMS lite i sprawdź przypisanie obu kolorów przed cięciem. Jeśli drukujesz bez AMS lite, wybierz projekt jednokolorowy.
 
 ## Odtworzenie PDF-ów
 

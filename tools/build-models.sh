@@ -10,9 +10,10 @@ python3 "$root/src/artwork.py"
 python3 "$root/src/print/contours.py"
 cp "$root/src/print/pionek.scad" .
 for v in Lap-Lwa Lap-Mikolaja; do mkdir -p "$v/stl"; done
-bash "$root/src/print/mesh.sh"
+BUILD_TWO_COLOUR=1 bash "$root/src/print/mesh.sh"
 if grep -H 'ERROR:' Lap-*/*.log; then exit 1; fi
 python3 "$root/src/print/check-geometry.py"
 for v in Lap-Lwa Lap-Mikolaja; do
   python3 "$root/tools/pack-3mf.py" "$v" "$v/stl" "deliver/Zwierzoszachy-$v-A1.3mf"
+  python3 "$root/tools/pack-3mf.py" "$v" "$v/stl" "deliver/Zwierzoszachy-$v-A1-2-kolory.3mf" --two-colour
 done

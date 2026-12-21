@@ -90,9 +90,43 @@ function readPieces(model, cfg, profile) {
   });
 }
 
-function start(pieces) {
-  const gl=canvas.getContext('webgl',{antialias:true});
-  if(!gl) throw Error('WebGL jest niedostępny w tej przeglądarce');
+// A canvas renderer keeps the viewer usable where WebGL is disabled.
+function softwareRenderer(pieces) {
+  const ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx) throw Error('Rysowanie 3D jest niedostępne w tej przeglądarce');
+  for(const piece of pieces) {
+    const faces=[], data=piece.data;
+    for(let i=0;i<data.length;i+=27) faces.push({
+      p:[0,9,18].map(j=>[data[i+j],data[i+j+1],data[i+j+2]]),
+      n:[data[i+3],data[i+4],data[i+5]],
+      rgb:[data[i+6],data[i+7],data[i+8]].map(x=>255*x)
+    });
+    piece.faces=faces;
+  }
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return (active,centre,r,u,d,zoom,radius,w,h)=>{
+    ctx.fillStyle='#1d2826';ctx.fillRect(0,0,w,h);
+    const scale=zoom/radius*Math.min(w,h)/2, light=d.map((x,i)=>x*.72-r[i]*.35+u[i]*.57);
+    const lightNorm=Math.hypot(...light), faces=[];
+    for(const piece of active) for(const f of piece.faces) {
+      if(dot(f.n,d)<=0) continue;
+      const p=f.p.map(v=>subtract(v,centre));
+      faces.push({depth:p.reduce((sum,v)=>sum+dot(v,d),0)/3,
+        pts:p.map(v=>[w/2+scale*dot(v,r),h/2-scale*dot(v,u)]),
+        f});
+    }
+    faces.sort((a,b)=>a.depth-b.depth);
+    ctx.lineJoin='round';ctx.lineWidth=.6;
+    for(const {pts,f} of faces){
+      const k=.60+.40*Math.max(0,dot(f.n,light)/lightNorm);
+      ctx.fillStyle=ctx.strokeStyle='rgb('+f.rgb.map(x=>Math.round(x*k)).join(',')+')';
+      ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.lineTo(...pts[2]);ctx.closePath();
+      ctx.stroke();ctx.fill();
+    }
+  };
+}
+
+function webGLRenderer(gl,pieces) {
   const vertex=`
     attribute vec3 p, n, c;
     uniform vec3 centre, right, up, towards;
@@ -121,9 +155,28 @@ function start(pieces) {
   for (const [i,p] of pieces.entries()) {
     p.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,p.buffer);
     gl.bufferData(gl.ARRAY_BUFFER,p.data,gl.STATIC_DRAW);
+  }
+  return (active,centre,r,up,d,zoom,radius,w,h)=>{
+    gl.viewport(0,0,w,h); gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(.115,.155,.150,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const s=zoom/radius;
+    gl.uniform3fv(uni.centre,centre);gl.uniform3fv(uni.right,r);gl.uniform3fv(uni.up,up);
+    gl.uniform3fv(uni.towards,d);
+    gl.uniform2f(uni.scale,s*Math.min(1,h/w),s*Math.min(1,w/h));gl.uniform1f(uni.depth,.87/radius);
+    for(const x of active) {
+      gl.bindBuffer(gl.ARRAY_BUFFER,x.buffer);
+      for(const [i,l] of locations.entries()){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,i*12);}
+      gl.drawArrays(gl.TRIANGLES,0,x.data.length/9);
+    }
+  };
+}
+
+function start(pieces) {
+  const gl=canvas.getContext('webgl',{antialias:true});
+  const paint=gl ? webGLRenderer(gl,pieces) : softwareRenderer(pieces);
+  for(const [i,p] of pieces.entries()){
     pick.add(new Option(p.name.replace('Zyrafa','Żyrafa').replace('Slon','Słoń').replace('Mikolaj','Mikołaj'),String(i)));
   }
-
   let yaw=.20, elevation=1.02, zoom=1, active=pieces, centre, radius, moved=null, frame=0;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function fit() {
@@ -139,19 +192,9 @@ function start(pieces) {
     const px=Math.min(devicePixelRatio||1,2);
     const w= Math.max(1,Math.round(canvas.clientWidth*px)), h=Math.max(1,Math.round(canvas.clientHeight*px));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-    gl.viewport(0,0,w,h); gl.enable(gl.DEPTH_TEST);
-    gl.clearColor(.115,.155,.150,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const r=[Math.cos(yaw),Math.sin(yaw),0];
     const up=[-r[1]*Math.sin(elevation),r[0]*Math.sin(elevation),Math.cos(elevation)];
-    const d=cross(r,up), s=zoom/radius;
-    gl.uniform3fv(uni.centre,centre);gl.uniform3fv(uni.right,r);gl.uniform3fv(uni.up,up);
-    gl.uniform3fv(uni.towards,d);
-    gl.uniform2f(uni.scale,s*Math.min(1,h/w),s*Math.min(1,w/h));gl.uniform1f(uni.depth,.87/radius);
-    for(const x of active) {
-      gl.bindBuffer(gl.ARRAY_BUFFER,x.buffer);
-      for(const [i,l] of locations.entries()){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,i*12);}
-      gl.drawArrays(gl.TRIANGLES,0,x.data.length/9);
-    }
+    paint(active,centre,r,up,cross(r,up),zoom,radius,w,h);
   }
   const queue=()=>{if(!frame) frame=requestAnimationFrame(draw);};
   function turn(dx,dy){yaw+=dx;elevation=clamp(elevation+dy,-1.56,1.56);queue();}

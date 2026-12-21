@@ -104,7 +104,15 @@ def generate(path):
     c.setDash()
 
     label(105, LID_TOP-6, "WSUŃ DO ŚRODKA", 6.7, True, color=FOLD)
-    label(105, (LID_TOP+LID_BOTTOM)/2+3, "Zwierzoszachy", 24, True)
+    # Original four-square logo, centred above the title.
+    lid_centre = (LID_TOP + LID_BOTTOM) / 2
+    for x, color in ((94.5, "#335958"), (106.5, "#729481")):
+        for y in (lid_centre - 21, lid_centre - 9):
+            c.setFillColor(HexColor(color))
+            c.roundRect(x * mm, height(y + 9), 9 * mm, 9 * mm, 1.75 * mm, fill=1, stroke=0)
+            c.setFillColor(HexColor("#f8f6e8"))
+            c.circle((x + 4.5) * mm, height(y + 4.5), 1 * mm, fill=1, stroke=0)
+    label(105, lid_centre + 14, "Zwierzoszachy", 24, True)
 
     # Place outward-facing art so it stands upright once the walls fold up.
     with TemporaryDirectory() as temp_dir:

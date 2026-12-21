@@ -1,14 +1,20 @@
 """One-sheet A4 tuck-top storage box for eight 40 × 40 × 15 mm pieces."""
 import argparse
 from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
 
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+from artwork import character, svg, tints
+
+REPO_URL = "https://github.com/korzec/zwierzoszachy"
 FONTS = Path("/usr/share/fonts/truetype/dejavu")
 CUT, FOLD, INK = "#253533", "#47616a", "#243a33"
 BASE, WALL, LID, FLAP = "#f3f6f2", "#e7f0e9", "#edf3ee", "#dce9df"
@@ -87,22 +93,50 @@ def generate(path):
         line(*crease)
     c.setDash()
 
-    # Lock tab and four illustrated squares on the outward-facing lid.
     label(105, 21, "WSUŃ DO ŚRODKA", 6.7, True, color=FOLD)
-    for x in (94, 106):
-        for y in (45, 57):
-            c.setFillColor(HexColor("#335958" if x == 94 else "#729481"))
-            c.roundRect(x * mm, height(y + 9), 9 * mm, 9 * mm, 1.75 * mm, fill=1, stroke=0)
-            c.setFillColor(HexColor("#f8f6e8"))
-            c.circle((x + 4.5) * mm, height(y + 4.5), 1 * mm, fill=1, stroke=0)
-    label(105, 80, "Zwierzoszachy", 20, True)
-    label(105, 88, "PUDEŁKO NA PIONKI", 8.5, True, color=FOLD)
-    label(105, 96, "Łap Lwa  ·  Łap Mikołaja  ·  Układ Słoneczny", 7.5)
+    label(105, 72, "Zwierzoszachy", 24, True)
+
+    # Place outward-facing art so it stands upright once the walls fold up.
+    with TemporaryDirectory() as temp_dir:
+        for x, y, angle, keys in (
+            (47, 184.5, 90, ("lion", "giraffe")),
+            (163, 184.5, -90, ("elephant", "chick")),
+        ):
+            c.saveState()
+            c.translate(*pt(x, y))
+            c.rotate(angle)
+            for offset, key in zip((-15, 15), keys):
+                source = Path(temp_dir) / f"{key}.svg"
+                target = source.with_suffix(".png")
+                source.write_text(svg(character(key), 32, 32, "-16 -16 32 32"),
+                                  encoding="utf-8")
+                subprocess.run(["inkscape", str(source), "--export-width=320",
+                                "--export-filename=" + str(target)], check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+                c.setFillColor(HexColor(tints[key]))
+                c.circle(offset * mm, 0, 10.5 * mm, fill=1, stroke=0)
+                c.drawImage(ImageReader(str(target)), (offset - 10) * mm,
+                            -10 * mm, 20 * mm, 20 * mm, mask="auto")
+            c.restoreState()
+
+    def side_text(x, y, angle, value, size, hyperlink=None):
+        c.saveState()
+        c.translate(*pt(x, y))
+        c.rotate(angle)
+        c.setFillColor(HexColor(INK))
+        c.setFont("Bold", size)
+        c.drawCentredString(0, -size * .34, value)
+        if hyperlink:
+            half = pdfmetrics.stringWidth(value, "Bold", size) / 2
+            c.linkURL(hyperlink, (-half, -size, half, size), relative=1, thickness=0)
+        c.restoreState()
+
+    side_text(105, 242.5, 180, "2 graczy  ·  ok. 10 min", 11)
+    side_text(105, 126.5, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
     for x in (45.5, 164.5):
         for y in (136, 236.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)
 
-    label(105, 247, "ZWIERZOSZACHY", 9, True)
     label(105, 269, "1. Wytnij po ciągłej linii.  2. Zagnij po przerywanej.", 8.4)
     label(105, 275, "3. Przyklej cztery zakładki od środka do przedniej i tylnej ścianki.", 8.4)
     label(105, 281, "4. Zagnij boczne klapki wieczka do środka i wsuń górny języczek.", 8.4)

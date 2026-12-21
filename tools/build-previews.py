@@ -134,6 +134,9 @@ def main():
 
     html = (ROOT / "docs/podglad-3d/pudelko.html").read_text(encoding="utf-8")
     pdf_preview(ROOT / "print/Pudelko/pudelko-A4.pdf").save(OUT / "pudelko-papierowe.png", optimize=True)
+    pdf_preview(ROOT / "print/Pudelko/plansza-do-pudelka-A4.pdf").save(
+        OUT / "plansza-do-pudelka.png", optimize=True
+    )
     board = tuple(float(re.search(f'data-{key}="([0-9.]+)"', html)[1])
                   for key in ("board-width", "half-depth", "hinge-height"))
     model_preview(ROOT / "models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf",

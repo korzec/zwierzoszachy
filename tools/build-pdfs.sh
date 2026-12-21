@@ -12,6 +12,7 @@ inkscape "$root/src/layout/board-mikolaj.svg" --export-type=pdf \
   --export-filename="deliver/Zwierzoszachy-Lap-Mikolaja-plansza-A4.pdf"
 python3 "$root/src/documents.py"
 python3 "$root/src/paper_box.py" deliver/Zwierzoszachy-pudelko-A4.pdf
+python3 "$root/src/pocket_board.py" deliver/Zwierzoszachy-plansza-do-pudelka-A4.pdf
 python3 "$root/src/preview.py" assets deliver/podglad.png
 for variant in Lap-Lwa Lap-Mikolaja Uklad-Sloneczny; do
   out="deliver/Zwierzoszachy-${variant}-kolorowanka-A4.pdf"

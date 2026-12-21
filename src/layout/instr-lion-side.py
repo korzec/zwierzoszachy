@@ -69,7 +69,7 @@ art['shrub'](340,715,14,2)
 for i,x,y,sz in [(1,390,754,1.68),(0,439,756,2.12),(2,491,747,1.65),(3,535,742,1.36)]:
     disk(x,y,24 if i==0 else 20,badges[i]); icon(i,x,y,sz)
 label(1,'Rozstawcie pionki',32,671)
-body('Usiądźcie naprzeciwko siebie. Ustawcie pionki przodem do rywala, jak na rysunku.',35,649,233)
+body('Usiądźcie naprzeciwko siebie. Ustawcie pionki jak na rysunku. Słoń i żyrafa patrzą w stronę lwa.',35,649,233)
 body('W rzędzie najbliżej siebie ustaw lwa, żyrafę i słonia. Na środkowym polu o rząd bliżej rywala ustaw kurczaka.',35,592,233)
 body('Przy papierowych pionkach przyklej kurę z tyłu kurczaka.',35,548,233,9.3,13,muted)
 bx=351; by=503; d=37

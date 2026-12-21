@@ -9,7 +9,7 @@ P=Path(__file__).resolve().parents[1]/'build'
 # Approved, original SVGs; pass the interior strokes through without scaling or skewing.
 APPROVED_ART = {k: (Path(__file__).parent / "layout" / "zwierzaki" / filename).read_text(encoding="utf-8").split("</title>", 1)[1].rsplit("</svg>", 1)[0].strip()
                 for k, filename in {"elephant": "slon.svg", "giraffe": "zyrafa.svg"}.items()}
-# Explicit human-facing profiles: giraffe's muzzle reaches +X; the elephant's trunk curls to -X.
+# Explicit human-facing profiles: giraffe looks left, elephant right; both face the centre in the starting row.
 for a,b in [('lion','santa'),('giraffe','reindeer'),('elephant','elf'),('chick','gift'),('hen','star')]: moves[a]=moves[b]
 sets={'Lap-Lwa':['lion','giraffe','elephant','chick','hen'],'Lap-Mikolaja':['santa','reindeer','elf','gift','star']}
 names=dict(zip(['lion','giraffe','elephant','chick','hen','santa','reindeer','elf','gift','star'],['Lew','Żyrafa','Słoń','Kurczak','Kura','Mikołaj','Renifer','Elf','Prezent','Gwiazdka']))

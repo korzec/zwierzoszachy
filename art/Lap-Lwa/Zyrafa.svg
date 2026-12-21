@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40"><g transform="translate(20 20)"><rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="3" fill="#FBE3AA" stroke="#242C2A" stroke-width=".38"/><g fill="none" stroke="#181817" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="40mm" viewBox="0 0 40 40"><g transform="translate(20 20)"><rect x="-19.8" y="-19.8" width="39.6" height="39.6" rx="3" fill="#FBE3AA" stroke="#242C2A" stroke-width=".38"/><g transform="scale(-1 1)">
+  <g fill="none" stroke="#181817" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round">
     <!-- The rightward muzzle has its own outline; the face is not skewed. -->
     <path d="M-4.5 -4.28 Q-1.72 -6.9 1.94 -6.45 Q4.4 -6.17 5.65 -4.42 Q6.55 -3.07 6.72 -1.42 Q10.28 -1.45 11.07 .17 Q11.87 1.9 10.14 2.95 Q8.49 3.94 4.36 3.35 Q3.77 3.95 3.08 4.25 L2.87 10.53 H-4.6 L-4.45 2.16 Q-6.22 .63 -5.85 -2.4 Z"/>
     <!-- Large near ear and a partly hidden far ear. -->
@@ -13,4 +14,5 @@
     <circle cx="9.05" cy="-.24" r=".47"/>
     <circle cx="-2.05" cy="4.58" r="1.07"/>
     <circle cx=".58" cy="7.82" r="1.09"/>
-  </g><circle cx="0.0" cy="-15.15" r="1.48" fill="#B61F31"/><circle cx="-15.15" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="15.15" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="15.15" r="1.48" fill="#B61F31"/></g></svg>
+  </g>
+</g><circle cx="0.0" cy="-15.15" r="1.48" fill="#B61F31"/><circle cx="-15.15" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="15.15" cy="0.0" r="1.48" fill="#B61F31"/><circle cx="0.0" cy="15.15" r="1.48" fill="#B61F31"/></g></svg>

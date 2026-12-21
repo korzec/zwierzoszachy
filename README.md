@@ -27,7 +27,10 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 
 Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem pionków. Dwie połówki ze zintegrowanym zatrzaskiem i drukowane zawiasy mieszczą się na jednej płycie, bez śrub i kleju.
 
-[Plik 3MF do druku 3D](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf) · [Montaż i źródła](models/Plansza-Skladana/README.md)
+| Plansza–pudełko 3D | Papierowe pudełko A4 |
+| :---: | :---: |
+| [![Obracany podgląd planszy–pudełka](docs/previews/pudelko-3mf.png)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/korzec/zwierzoszachy/bb165dd2194405dc2f62dd9a0445fd1d806e60c7/docs/podglad-3d/pudelko.html) | [![Szablon papierowego pudełka](docs/previews/pudelko-papierowe.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/pudelko-A4.pdf) |
+| [Podgląd 3D](https://htmlpreview.github.io/?https://raw.githubusercontent.com/korzec/zwierzoszachy/bb165dd2194405dc2f62dd9a0445fd1d806e60c7/docs/podglad-3d/pudelko.html)<br>[Plik 3MF do druku 3D](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf) · [Montaż i źródła](models/Plansza-Skladana/README.md) | [Pobierz PDF A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/pudelko-A4.pdf)<br>Jedna kartka, cztery zakładki do sklejenia, miejsce na osiem pionków. |
 
 Podstawą jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
 

@@ -132,7 +132,8 @@ def generate(path):
         c.restoreState()
 
     side_text(105, 242.5, 180, "2 graczy  ·  ok. 10 min", 11)
-    side_text(105, 126.5, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
+    side_text(105, 122.8, 0, "Wydrukuj swoją własną kopię", 9.5)
+    side_text(105, 129.5, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
     for x in (45.5, 164.5):
         for y in (136, 236.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)

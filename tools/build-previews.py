@@ -1,6 +1,7 @@
 """Generate README thumbnails from the published PDFs and source 3MFs."""
 import io
 import json
+from math import cos, sin, hypot
 from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
@@ -45,8 +46,22 @@ def model_preview(path):
     objects = {obj.get("id"): obj for obj in model.findall("m:resources/m:object", NS)}
     objects_config = {obj.get("id"): obj for obj in cfg.findall("./object")}
 
-    # Top view: only upward-facing surfaces can be visible. Depth order keeps
-    # the colored inlays in front of lower surfaces of the same piece.
+    # Match the default camera and lighting in docs/podglad-3d/viewer.js.
+    # This is just the viewport: no page chrome, plate grid, or labels.
+    yaw, elevation = .20, 1.02
+    right = (cos(yaw), sin(yaw), 0)
+    up = (-right[1] * sin(elevation), right[0] * sin(elevation), cos(elevation))
+
+    def dot(v, w):
+        return sum(a * b for a, b in zip(v, w))
+
+    def cross(a, b):
+        return tuple(a[(i + 1) % 3] * b[(i + 2) % 3] - a[(i + 2) % 3] * b[(i + 1) % 3]
+                     for i in range(3))
+
+    toward = cross(right, up)
+    light = tuple(t * .72 - r * .35 + u * .57 for t, r, u in zip(toward, right, up))
+    light_length = hypot(*light)
     faces = []
     items = model.findall("m:build/m:item", NS)
     assert len(items) == 8
@@ -66,18 +81,25 @@ def model_preview(path):
             ]
             for t in mesh.findall("m:triangles/m:triangle", NS):
                 a, b, c = points = [v[int(t.get("v" + str(i)))] for i in (1, 2, 3)]
-                facing = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-                if facing > 1e-8:
-                    faces.append((sum(p[2] for p in points) / 3, points, color))
+                normal = cross(tuple(y-x for x,y in zip(a,b)), tuple(y-x for x,y in zip(a,c)))
+                if dot(normal, toward) <= 1e-8:
+                    continue
+                brightness = .60 + .40 * max(0, dot(normal, light) / (hypot(*normal) * light_length))
+                rgb = tuple(round(int(color[i:i+2],16) * brightness) for i in (1,3,5))
+                projected = [(dot(p, right), -dot(p, up)) for p in points]
+                depth = sum(dot(p, toward) for p in points) / 3
+                faces.append((depth, projected, rgb))
 
-    plate = Image.new("RGB", (512, 512), "#343d41")
-    draw = ImageDraw.Draw(plate)
-    for p in range(0, 512, 32):
-        draw.line((p, 0, p, 511), fill="#414c50", width=1)
-        draw.line((0, p, 511, p), fill="#414c50", width=1)
+    width, height, margin, supersampling = 220, 136, 13, 3
+    xs, ys = zip(*(p for _, poly, _ in faces for p in poly))
+    cx, cy = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
+    scale = min((width-2*margin)/(max(xs)-min(xs)), (height-2*margin)/(max(ys)-min(ys)))
+    scene = Image.new("RGB", (width*supersampling, height*supersampling), "#1d2826")
+    draw = ImageDraw.Draw(scene)
     for _, polygon, color in sorted(faces, key=lambda face: face[0]):
-        draw.polygon([(2 * x, 512 - 2 * y) for x, y, _ in polygon], fill=color)
-    return framed(plate.crop((47, 134, 465, 378)))
+        draw.polygon([((width/2+(x-cx)*scale)*supersampling, (height/2+(y-cy)*scale)*supersampling)
+                      for x,y in polygon], fill=color)
+    return scene.resize((width, height), Image.Resampling.LANCZOS)
 
 
 def main():

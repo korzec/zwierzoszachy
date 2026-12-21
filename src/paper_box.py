@@ -7,12 +7,13 @@ from tempfile import TemporaryDirectory
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
+from reportlab.lib.utils import simpleSplit
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
-from artwork import character, svg, tints
+from artwork import character, svg, tile, tints
 
 REPO_URL = "https://github.com/korzec/zwierzoszachy"
 FONTS = Path("/usr/share/fonts/truetype/dejavu")
@@ -158,6 +159,53 @@ def generate(path):
                     c.linkURL(hyperlink, (text_x-half, baseline-2, text_x+half, baseline+size),
                               relative=1, thickness=0)
             c.restoreState()
+    # Put the quick rules on the outside of the bottom, not on a cut-off tab.
+    label(X0+7, BASE_TOP+12, "Jak grać", 18, True, align="left")
+    label(X0+25, BASE_TOP+23, "Ustawienie na start", 8.3, True)
+    cell = 12
+    grid = []
+    setup = (("giraffe", "lion", "elephant"), (None, "chick", None),
+             (None, "chick", None), ("elephant", "lion", "giraffe"))
+    for row, pieces in enumerate(setup):
+        color = ("#d5e7f5", "#f7f5ec", "#f7f5ec", "#dcebd7")[row]
+        for col, key in enumerate(pieces):
+            x, y = col*cell, row*cell
+            grid.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" '
+                        f'fill="{color}" stroke="#47616a" stroke-width=".27"/>')
+            if key:
+                angle = 180 if row < 2 else 0
+                grid.append(f'<g transform="translate({x+cell/2} {y+cell/2}) '
+                            f'rotate({angle}) scale(.245)">{tile(key, "color", 0, 0)}</g>')
+    with TemporaryDirectory() as temp_dir:
+        source = Path(temp_dir) / "setup.svg"
+        target = source.with_suffix(".png")
+        source.write_text(svg("".join(grid), 37, 49, "-.5 -.5 37 49"), encoding="utf-8")
+        subprocess.run(["inkscape", str(source), "--export-width=700",
+                        "--export-filename=" + str(target)], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        c.drawImage(ImageReader(str(target)), (X0+6.5)*mm, height(BASE_TOP+76),
+                    37*mm, 49*mm, mask="auto")
+    label(X0+25, BASE_TOP+82, "Przykład: Łap Lwa", 8.3, color=FOLD)
+
+    rules = (
+        ("Ruch lub wystawienie",
+         "Na zmianę: przesuń pionek o jedno pole w kierunku kropki albo wystaw zbity pionek na puste pole."),
+        ("Zbijanie",
+         "Wejdź na pole rywala, a jego pionek zabierz. Na własny pionek nie wchodzisz."),
+        ("Promocja",
+         "Kurczak po ruchu do ostatniego rzędu staje się kurą. Zbitą kurę wystaw jako kurczaka."),
+        ("Wygrana",
+         "Złap lwa rywala albo dojdź swoim lwem do ostatniego rzędu, tak by nie dało się go zbić w następnym ruchu."),
+    )
+    y = BASE_TOP+24
+    for heading, paragraph in rules:
+        label(X0+50, y, heading, 10.1, True, align="left")
+        for value in simpleSplit(paragraph, "Body", 9.2, (BOX_WIDTH-57)*mm):
+            y += 3.9
+            label(X0+50, y, value, 9.2, align="left")
+        y += 5.8
+    assert y-5.8 < BASE_BOTTOM-5
+
     for x in ((L+X0)/2, (X1+R)/2):
         for y in (BASE_TOP-7, BASE_BOTTOM+10.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)

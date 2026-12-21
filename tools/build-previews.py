@@ -1,6 +1,7 @@
 """Generate README thumbnails from the published PDFs and source 3MFs."""
 import io
 import json
+import re
 from math import cos, sin, hypot
 from pathlib import Path
 import subprocess
@@ -37,7 +38,7 @@ def pdf_preview(path):
         return framed(image.convert("RGB"))
 
 
-def model_preview(path):
+def model_preview(path, board=None):
     with ZipFile(path) as archive:
         model = ET.fromstring(archive.read("3D/3dmodel.model"))
         cfg = ET.fromstring(archive.read("Metadata/model_settings.config"))
@@ -48,7 +49,7 @@ def model_preview(path):
 
     # Match the default camera and lighting in docs/podglad-3d/viewer.js.
     # This is just the viewport: no page chrome, plate grid, or labels.
-    yaw, elevation = .20, 1.02
+    yaw, elevation = (.48 if board else .20), 1.02
     right = (cos(yaw), sin(yaw), 0)
     up = (-right[1] * sin(elevation), right[0] * sin(elevation), cos(elevation))
 
@@ -64,23 +65,41 @@ def model_preview(path):
     light_length = hypot(*light)
     faces = []
     items = model.findall("m:build/m:item", NS)
-    assert len(items) == 8
-    for item in items:
+    assert len(items) == (6 if board else 8)
+    for index, item in enumerate(items):
         oid = item.get("objectid")
         mat = list(map(float, item.get("transform").split()))
         assert mat[:9] == [1, 0, 0, 0, 1, 0, 0, 0, 1]
         parts = {p.get("id"): p for p in objects_config[oid].findall("part")}
+        pids = []
+        if objects[oid].find("m:mesh", NS) is not None:
+            pids.append(oid)
         for component in objects[oid].findall("m:components/m:component", NS):
             assert not component.get("transform")
-            pid = component.get("objectid")
+            pids.append(component.get("objectid"))
+        for pid in pids:
             color = colors[int(parts[pid].find("./metadata[@key='extruder']").get("value")) - 1][:7]
             mesh = objects[pid].find("m:mesh", NS)
-            v = [
-                tuple(float(p.get(axis)) + offset for axis, offset in zip("xyz", mat[9:]))
-                for p in mesh.findall("m:vertices/m:vertex", NS)
-            ]
+            v = [tuple(float(p.get(axis)) for axis in "xyz")
+                 for p in mesh.findall("m:vertices/m:vertex", NS)]
+            if board:
+                width, half, hinge = board
+                def assemble(x, y, z):
+                    poses = (
+                        (x, y, z),
+                        (width - x, 2 * half - y, z),
+                        (22 - 11.72 + x, half + y, hinge - 1.15 + z),
+                        (width - 22 + 11.72 - x, half + y, hinge - 1.15 + z),
+                        (22 + 10.70 + z, half - y, hinge + x),
+                        (width - 22 - 10.70 - z, half + y, hinge + x),
+                    )
+                    px, py, pz = poses[index]
+                    return px, 2 * half - py, -pz
+                v = [assemble(*p) for p in v]
+            else:
+                v = [tuple(x + offset for x, offset in zip(p, mat[9:])) for p in v]
             for t in mesh.findall("m:triangles/m:triangle", NS):
-                a, b, c = points = [v[int(t.get("v" + str(i)))] for i in (1, 2, 3)]
+                a, b, c = points = [v[int(t.get("v" + str(i)))] for i in ((1, 3, 2) if board and index == 3 else (1, 2, 3))]
                 normal = cross(tuple(y-x for x,y in zip(a,b)), tuple(y-x for x,y in zip(a,c)))
                 if dot(normal, toward) <= 1e-8:
                     continue
@@ -112,6 +131,13 @@ def main():
         model_preview(ROOT / "models" / variant / "Pionki-A1-2-kolory.3mf").save(
             OUT / f"{prefix}-3mf.png", optimize=True
         )
+
+    html = (ROOT / "docs/podglad-3d/pudelko.html").read_text(encoding="utf-8")
+    pdf_preview(ROOT / "print/Pudelko/pudelko-A4.pdf").save(OUT / "pudelko-papierowe.png", optimize=True)
+    board = tuple(float(re.search(f'data-{key}="([0-9.]+)"', html)[1])
+                  for key in ("board-width", "half-depth", "hinge-height"))
+    model_preview(ROOT / "models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf",
+                  board).save(OUT / "pudelko-3mf.png", optimize=True)
 
 
 if __name__ == "__main__":

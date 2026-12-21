@@ -12,11 +12,13 @@ python3 -m venv .venv
 pip install -r requirements.txt
 ```
 
-Potem uruchom **`make pdf`**. Dla każdej wersji powstaną trzy pliki A4 w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane.
+Potem uruchom **`make pdf`**. Dla każdej wersji powstaną trzy pliki A4 w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane. Powstanie też wspólna siatka pudełka: `Zwierzoszachy-pudelko-A4.pdf`.
 
 1. [`src/artwork.py`](../src/artwork.py) łączy rysunki postaci z kolorami i kropkami ruchu. Powstają osobne SVG/PNG, ich ZIP-y oraz arkusze do kolorowania. Motywy świąteczne i kosmiczne są w [`src/holiday_art.py`](../src/holiday_art.py) i [`src/solar_art.py`](../src/solar_art.py).
 2. [`src/layout/`](../src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](../src/documents.py) składa instrukcje i plansze dla Łap Lwa i Układu Słonecznego w ReportLab. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
 3. [`tools/build-pdfs.sh`](../tools/build-pdfs.sh) uruchamia całość i sprawdza format oraz liczbę stron.
+
+Źródłem papierowego pudełka jest [`src/paper_box.py`](../src/paper_box.py). Po sprawdzeniu przenieś wynik do `print/Pudelko/pudelko-A4.pdf`. Podgląd składanego modelu 3D używa wymiarów montażowych z `Plansza.scad`; przy zmianie zawiasu lub wymiarów sprawdź ustawienia montażu w `docs/podglad-3d/pudelko.html` i `viewer.js`, a następnie odśwież miniaturę.
 
 ## Odtworzenie modeli
 

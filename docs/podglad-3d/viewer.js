@@ -50,7 +50,7 @@ async function unpack(buffer, names) {
   return results;
 }
 
-function readPieces(model, cfg, profile) {
+function readPieces(model, cfg, profile, position) {
   const root=readXML(model).documentElement;
   const conf=readXML(cfg).documentElement;
   const objects=new Map(children(first(root,'resources'),'object').map(x=>[attr(x,'id'),x]));
@@ -60,7 +60,7 @@ function readPieces(model, cfg, profile) {
     const hex=palette[n-1] || '#fff1d9';
     return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
   };
-  return children(first(root,'build'),'item').map(item=>{
+  return children(first(root,'build'),'item').map((item,i)=>{
     const id=attr(item,'objectid'), confObject=settings.get(id);
     const parts=new Map(children(confObject,'part').map(part=>{
       const slot=children(part,'metadata').find(x=>attr(x,'key')==='extruder');
@@ -75,7 +75,7 @@ function readPieces(model, cfg, profile) {
         const verts=children(first(mesh,'vertices'),'vertex').map(v=>apply(nums(v,['x','y','z'])));
         const rgb=parts.get(objectID) || color(1);
         for(const t of children(first(mesh,'triangles'),'triangle')){
-          const points=nums(t,['v1','v2','v3']).map(i=>verts[i]);
+          const points=nums(t,position && i===3 ? ['v1','v3','v2'] : ['v1','v2','v3']).map(j=>verts[j]);
           const normal=cross(subtract(points[1],points[0]),subtract(points[2],points[0]));
           const length=Math.hypot(...normal);
           if(length>0) for(const q of points) arrays.push(...q,...normal.map(x=>x/length),...rgb);
@@ -85,7 +85,7 @@ function readPieces(model, cfg, profile) {
         append(attr(c,'objectid'),p=>apply(step(p)),depth+1);
       }
     }
-    append(id,transform(item));
+    append(id,position ? p=>position(i,p) : transform(item));
     return {name:attr(objects.get(id),'name'), data:new Float32Array(arrays)};
   });
 }
@@ -171,13 +171,32 @@ function webGLRenderer(gl,pieces) {
   };
 }
 
-function start(pieces) {
+// The box 3MF uses print-plate transforms. Show the same meshes in the
+// assembled positions from Plansza.scad; this never changes the download.
+function boxPosition(mode) {
+  const {boardWidth,halfDepth,hingeHeight}=pick.dataset;
+  const [w,l,z0]=[boardWidth,halfDepth,hingeHeight].map(Number);
+  const c=w-22;
+  return (i,[x,y,z])=>{
+    let p;
+    if(i===0) p=[x,y,z];
+    else if(i===1) p=mode==='closed' ? [w-x,y,2*z0-z] : [w-x,2*l-y,z];
+    else if(i===2) p=[22-11.72+x,l+y,z0-1.15+z];
+    else if(i===3) p=[c+11.72-x,l+y,z0-1.15+z];
+    else if(i===4) p=[22+10.70+z,l-y,z0+x];
+    else p=[c-10.70-z,l+y,z0+x];
+    return mode==='game' ? [p[0],2*l-p[1],-p[2]] : p;
+  };
+}
+function start(pieces, views) {
   const gl=canvas.getContext('webgl',{antialias:true});
-  const paint=gl ? webGLRenderer(gl,pieces) : softwareRenderer(pieces);
-  for(const [i,p] of pieces.entries()){
+  const renderPieces=views ? Object.values(views).flat() : pieces;
+  const paint=gl ? webGLRenderer(gl,renderPieces) : softwareRenderer(renderPieces);
+  if(!views) for(const [i,p] of pieces.entries()){
     pick.add(new Option(p.name.replace('Zyrafa','Żyrafa').replace('Slon','Słoń').replace('Mikolaj','Mikołaj'),String(i)));
   }
-  let yaw=.20, elevation=1.02, zoom=1, active=pieces, centre, radius, moved=null, frame=0;
+  const initialYaw=views ? .48 : .20;
+  let yaw=initialYaw, elevation=1.02, zoom=1, active=views ? views[pick.value] : pieces, centre, radius, moved=null, frame=0;
   const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
   function fit() {
     const low=[Infinity,Infinity,Infinity], high=[-Infinity,-Infinity,-Infinity];
@@ -199,7 +218,7 @@ function start(pieces) {
   const queue=()=>{if(!frame) frame=requestAnimationFrame(draw);};
   function turn(dx,dy){yaw+=dx;elevation=clamp(elevation+dy,-1.56,1.56);queue();}
   function magnify(ratio){zoom=clamp(zoom*ratio,.55,4);queue();}
-  function reset(){yaw=.20;elevation=1.02;zoom=1;queue();}
+  function reset(){yaw=initialYaw;elevation=1.02;zoom=1;queue();}
   canvas.onpointerdown = e=>{if(moved)return;canvas.setPointerCapture(e.pointerId);moved=e;};
   canvas.onpointermove = e=>{if(moved?.pointerId!==e.pointerId)return;turn((e.clientX-moved.clientX)*.013,(moved.clientY-e.clientY)*.013);moved=e;};
   canvas.onlostpointercapture=()=>{moved=null;};
@@ -209,10 +228,15 @@ function start(pieces) {
     if(keys[e.key]){e.preventDefault();keys[e.key]();}
   };
   $('plus').onclick=()=>magnify(1.20);$('minus').onclick=()=>magnify(1/1.20);$('reset').onclick=reset;
-  pick.onchange=()=>{active=pick.value===''?pieces:[pieces[Number(pick.value)]];fit();zoom=1;status.textContent=active.length===1 ? pick.selectedOptions[0].textContent : pieces.length+' pionków z pliku 3MF';queue();};
+  const describe=()=>views ? pick.selectedOptions[0].textContent+' · model z pliku 3MF'
+    : active.length===1 ? pick.selectedOptions[0].textContent : pieces.length+' pionków z pliku 3MF';
+  pick.onchange=()=>{
+    active=views ? views[pick.value] : pick.value==='' ? pieces : [pieces[Number(pick.value)]];
+    fit(); reset(); status.textContent=describe();
+  };
   new ResizeObserver(queue).observe(canvas);
   fit();draw();
-  status.textContent=pieces.length+' pionków z pliku 3MF';
+  status.textContent=describe();
 }
 
 (async()=>{
@@ -222,6 +246,13 @@ function start(pieces) {
     const files=['3D/3dmodel.model','Metadata/model_settings.config','Metadata/project_settings.config'];
     const zip=await unpack(await response.arrayBuffer(),new Set(files));
     if(files.some(k=>!zip.has(k))) throw Error('Brak wymaganych danych w 3MF');
-    start(readPieces(...files.map(k=>zip.get(k))));
+    const source=files.map(k=>zip.get(k)), pieces=readPieces(...source);
+    const views=pick.dataset.boardWidth ? {
+      game:readPieces(...source,boxPosition('game')),
+      inside:readPieces(...source,boxPosition('inside')),
+      closed:readPieces(...source,boxPosition('closed')),
+      plate:pieces
+    } : null;
+    start(pieces,views);
   }catch(e){status.textContent='Nie można wyświetlić modelu: '+e.message;console.error(e);}
 })();

@@ -13,6 +13,7 @@ P = ROOT / "src/print"
 TILES = {
     "Lap-Lwa": ("Lew", "Zyrafa", "Slon", "Kurczak-Kura"),
     "Lap-Mikolaja": ("Mikolaj", "Renifer", "Elf", "Prezent-Gwiazdka"),
+    "Uklad-Sloneczny": ("Slonce", "Merkury", "Wenus", "Rakieta-Ksiezyc"),
 }
 STL_NAMES = ("lion", "giraffe", "elephant", "chick")
 TYPES = """<?xml version="1.0" encoding="UTF-8"?>
@@ -67,7 +68,7 @@ def make(variant, stl_dir, output, two_colour=False, settings=None):
                                 "xmlns": "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"})
     for key, value in {"Application": "BambuStudio-02.09.02.65",
                        "BambuStudio:3mfVersion": "1",
-                       "Title": "Zwierzoszachy | " + ("Łap Lwa" if variant == "Lap-Lwa" else "Łap Mikołaja")}.items():
+                       "Title": "Zwierzoszachy | " + {"Lap-Lwa": "Łap Lwa", "Lap-Mikolaja": "Łap Mikołaja", "Uklad-Sloneczny": "Układ Słoneczny"}[variant]}.items():
         ET.SubElement(model, "metadata", name=key).text = value
     resources = ET.SubElement(model, "resources")
     build = ET.SubElement(model, "build")

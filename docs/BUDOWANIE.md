@@ -12,10 +12,10 @@ python3 -m venv .venv
 pip install -r requirements.txt
 ```
 
-Potem uruchom **`make pdf`**. Sześć plików A4 pojawi się w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane.
+Potem uruchom **`make pdf`**. Dla każdej wersji powstaną trzy pliki A4 w `build/deliver/`; pliki do pobrania w `print/` nie zostaną nadpisane.
 
-1. [`src/artwork.py`](../src/artwork.py) i [`src/holiday_art.py`](../src/holiday_art.py) zawierają rysunki postaci, kolory oraz pozycje kropek ruchu. Powstają osobne SVG/PNG i dwa arkusze SVG do pokolorowania.
-2. [`src/layout/`](../src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](../src/documents.py) składa w ReportLab obie instrukcje z grafik pionków i planszę zwierzęcą z samych ilustracji postaci. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
+1. [`src/artwork.py`](../src/artwork.py) łączy rysunki postaci z kolorami i kropkami ruchu. Powstają osobne SVG/PNG, ich ZIP-y oraz arkusze do kolorowania. Motywy świąteczne i kosmiczne są w [`src/holiday_art.py`](../src/holiday_art.py) i [`src/solar_art.py`](../src/solar_art.py).
+2. [`src/layout/`](../src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](../src/documents.py) składa instrukcje i plansze dla Łap Lwa i Układu Słonecznego w ReportLab. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
 3. [`tools/build-pdfs.sh`](../tools/build-pdfs.sh) uruchamia całość i sprawdza format oraz liczbę stron.
 
 ## Odtworzenie modeli
@@ -27,6 +27,12 @@ Zainstaluj dodatkowo OpenSCAD i uruchom **`make models`**. SVG grawerunku jest p
 - **Druk 3D:** edytowalne projekty 3MF **nie zawierają G-code’u**. Otwórz projekt w Bambu Studio i potnij płytę. Każdy projekt zawiera 8 pionków 40 × 40 × 15 mm. Profil: A1 0,4 mm, PETG HF, Textured PEI, warstwa 0,28 mm, po 2 warstwy góra/dół, bez podpór. W folderach `models/` są też poszczególne STL-e. Kropki na modelach są zagłębione, do wypełnienia kolorem.
 
 - **Dwa kolory:** projekt ma dwa materiały PETG HF: jasny korpus oraz czerwony wzór postaci razem z kropkami. Promocja ma czerwony dwustronny wzór. Do automatycznej zmiany filamentu użyj AMS lite i sprawdź przypisanie obu kolorów przed cięciem. Jeśli drukujesz bez AMS lite, otwórz plik `Pionki-A1.3mf` w folderze wybranego wariantu w `models/`.
+
+## Publikacja wariantu
+
+Przenieś sprawdzone PDF-y z `build/deliver/` do `print/<wariant>/`, grafiki z `build/assets/<wariant>/` wraz z ZIP-em do `art/<wariant>/`, a 3MF-y i STL-e do `models/<wariant>/`. Opublikuj też odpowiednie źródła. Nie dodawaj pociętych projektów ani G-code’u.
+
+Podgląd 3D jest w [`docs/podglad-3d/`](podglad-3d). Wszystkie wersje używają tego samego skryptu; strona wariantu wskazuje jego surowy plik 3MF. Dodaj do tabeli README link do strony podglądu oraz osobne linki pobierania PDF i 3MF.
 
 ## Miniatury w README
 

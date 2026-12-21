@@ -12,9 +12,9 @@ inkscape "$root/src/layout/board-mikolaj.svg" --export-type=pdf \
   --export-filename="deliver/Zwierzoszachy-Lap-Mikolaja-plansza-A4.pdf"
 python3 "$root/src/documents.py"
 python3 "$root/src/preview.py" assets deliver/podglad.png
-for variant in Lap-Lwa Lap-Mikolaja; do
+for variant in Lap-Lwa Lap-Mikolaja Uklad-Sloneczny; do
   out="deliver/Zwierzoszachy-${variant}-kolorowanka-A4.pdf"
   inkscape "${variant}-kolorowanka.svg" --export-type=pdf --export-filename="$out"
 done
 for f in deliver/*.pdf; do pdfinfo "$f" | grep -Eq '^Pages: +1$'; pdfinfo "$f" | grep -q '(A4)'; done
-printf '%s\n' "Sześć sprawdzonych PDF-ów A4: build/deliver/"
+printf '%s\n' "Sprawdzone PDF-y A4: build/deliver/"

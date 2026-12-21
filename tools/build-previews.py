@@ -104,7 +104,7 @@ def model_preview(path):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for variant, prefix in [("Lap-Lwa", "lwa"), ("Lap-Mikolaja", "mikolaja")]:
+    for variant, prefix in [("Lap-Lwa", "lwa"), ("Lap-Mikolaja", "mikolaja"), ("Uklad-Sloneczny", "uklad-sloneczny")]:
         for stem in ["instrukcja", "plansza", "kolorowanka"]:
             pdf_preview(ROOT / "print" / variant / f"{stem}-A4.pdf").save(
                 OUT / f"{prefix}-{stem}.png", optimize=True

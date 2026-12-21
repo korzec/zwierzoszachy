@@ -16,5 +16,9 @@ Lap-Mikolaja santa lion
 Lap-Mikolaja reindeer giraffe
 Lap-Mikolaja elf elephant
 Lap-Mikolaja gift chick star
+Uklad-Sloneczny sun lion
+Uklad-Sloneczny mercury giraffe
+Uklad-Sloneczny venus elephant
+Uklad-Sloneczny rocket chick moon
 LINES
 wait

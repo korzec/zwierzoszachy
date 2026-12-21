@@ -2,6 +2,7 @@ from io import BytesIO
 from pathlib import Path
 from PIL import Image
 from artwork import sets, files, character, svg
+from layout.board_solar import make_board
 import subprocess
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
@@ -11,7 +12,8 @@ root=src_dir.parent/"build"
 illustrations = root/'board-illustrations'
 illustrations.mkdir(exist_ok=True)
 keys = sets['Lap-Lwa'][:4]
-for k in keys:
+solar_keys = sets['Uklad-Sloneczny']
+for k in keys + solar_keys:
     vector = illustrations/f'{k}.svg'
     vector.write_text(svg(character(k),32,32,'-16 -16 32 32'), encoding='utf-8')
     subprocess.run(['inkscape',str(vector),'--export-width=420',
@@ -30,12 +32,14 @@ for i,xx,yy,angle in [(0,20.3,185,-5),(2,189.5,185,5),(3,20.3,93,3),(1,189.5,93,
 '''+src[b:]
 images=[ImageReader(str(illustrations/f'{k}.png')) for k in keys]
 exec(src,{'__file__':str(root/'documents.py'),'images':images})
+make_board(root/'deliver/Zwierzoszachy-Uklad-Sloneczny-plansza-A4.pdf',
+           {k: ImageReader(str(illustrations/f'{k}.png')) for k in solar_keys})
 
 
 # Use the actual printable board surface, without the A4 title/footer.
 # Bounds are in millimetres. The playable grid starts at x=33 in both PDFs.
 def board_surface(variant):
-    grid_y = 39 if variant == 'Lap-Lwa' else 48
+    grid_y = 48 if variant == 'Lap-Mikolaja' else 39
     bounds = (9, grid_y-12, 201, grid_y+192+10)
     path = root/'deliver'/f'Zwierzoszachy-{variant}-plansza-A4.pdf'
     pdf = subprocess.check_output(['pdftoppm', '-r', '144', '-singlefile', '-png', str(path)])
@@ -71,6 +75,25 @@ def draw_setup_board(c, image, x, y, cell):
 for variant,keys in sets.items():
     animal=variant=='Lap-Lwa'
     src=(src_dir/'layout'/('instr-lion-side.py' if animal else 'instr-santa-illustrated.py')).read_text()
+    if variant == 'Uklad-Sloneczny':
+        # Reuse the same rule and movement layout; only the theme and wording change.
+        for old, new in (
+            ('Lap-Mikolaja', 'Uklad-Sloneczny'), ('Łap Mikołaja', 'Układ Słoneczny'),
+            ("'Mikołaj','Renifer','Elf','Prezent','Gwiazdka'",
+             "'Słońce','Merkury','Wenus','Rakieta','Księżyc'"),
+            ('Elf i renifer patrzą w stronę Mikołaja.', 'Wenus i Merkury patrzą w stronę Słońca.'),
+            ('Mikołaja, renifera i elfa', 'Słońce, Merkurego i Wenus'),
+            ('ustaw prezent.', 'ustaw Rakietę.'),
+            ('przyklej gwiazdkę z tyłu prezentu.', 'przyklej Księżyc z tyłu Rakiety.'),
+            ('Prezent zmienia się w gwiazdkę', 'Rakieta zmienia się w Księżyc'),
+            ('Odwróć go po dojściu', 'Odwróć ją po dojściu'),
+            ('Złapaną gwiazdkę wystawiasz jako prezent.', 'Zdobyty Księżyc wystawiasz jako Rakietę.'),
+            ('Mikołaja przeciwnika', 'Słońce przeciwnika'), ('swoim Mikołajem', 'swoim Słońcem'),
+            ('twojego Mikołaja', 'twojego Słońca'),
+            ('#FAF0D8', '#F6E9CE'), ('#F1F6EC', '#EDF2FA'), ('#F9F4E7', '#F6F1FB'),
+            ("#284D3F", "#2B3E68"), ("#254E40", "#2B3E68"),
+        ):
+            src=src.replace(old, new)
     src=src.replace('from profiles import profile_art','').replace("c=canvas.Canvas(str(base/", "c=canvas.Canvas(str(base/'deliver'/")
     a=src.index("art={'C'")
     b=src.index("names=[",a)

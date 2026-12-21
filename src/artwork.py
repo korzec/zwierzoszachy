@@ -4,6 +4,7 @@ import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 from holiday_art import draw, moves
 from animal_art import PATHS as ANIMAL_PATHS
+from solar_art import SOLAR_DRAW
 P=Path(__file__).resolve().parents[1]/'build'
 
 # Approved, original SVGs; pass the interior strokes through without scaling or skewing.
@@ -11,10 +12,20 @@ APPROVED_ART = {k: (Path(__file__).parent / "layout" / "zwierzaki" / filename).r
                 for k, filename in {"elephant": "slon.svg", "giraffe": "zyrafa.svg"}.items()}
 # Explicit human-facing profiles: giraffe looks left, elephant right; both face the centre in the starting row.
 for a,b in [('lion','santa'),('giraffe','reindeer'),('elephant','elf'),('chick','gift'),('hen','star')]: moves[a]=moves[b]
-sets={'Lap-Lwa':['lion','giraffe','elephant','chick','hen'],'Lap-Mikolaja':['santa','reindeer','elf','gift','star']}
+draw.update(SOLAR_DRAW)
+for new, original in zip(SOLAR_DRAW, ('santa', 'reindeer', 'elf', 'gift', 'star')):
+    moves[new] = moves[original]
+titles = {'Lap-Lwa': 'Łap Lwa', 'Lap-Mikolaja': 'Łap Mikołaja', 'Uklad-Sloneczny': 'Układ Słoneczny'}
+promotion = {'Lap-Lwa': 'Przyklej kurę z tyłu kurczaka.', 'Lap-Mikolaja': 'Przyklej gwiazdkę z tyłu prezentu.',
+             'Uklad-Sloneczny': 'Przyklej Księżyc z tyłu Rakiety.'}
+sets={'Lap-Lwa':['lion','giraffe','elephant','chick','hen'],'Lap-Mikolaja':['santa','reindeer','elf','gift','star'],
+      'Uklad-Sloneczny': list(SOLAR_DRAW)}
 names=dict(zip(['lion','giraffe','elephant','chick','hen','santa','reindeer','elf','gift','star'],['Lew','Żyrafa','Słoń','Kurczak','Kura','Mikołaj','Renifer','Elf','Prezent','Gwiazdka']))
 files=dict(zip(names,['Lew','Zyrafa','Slon','Kurczak','Kura','Mikolaj','Renifer','Elf','Prezent','Gwiazdka']))
 tints=dict(zip(names,['#F7D89C','#FBE3AA','#CDE6E9','#FAE9AC','#F2D1B9','#F3D0C7','#E8CFAB','#D0E6D0','#F3D2D1','#F7E5A8']))
+names.update(zip(SOLAR_DRAW, ('Słońce', 'Merkury', 'Wenus', 'Rakieta', 'Księżyc')))
+files.update(zip(SOLAR_DRAW, ('Slonce', 'Merkury', 'Wenus', 'Rakieta', 'Ksiezyc')))
+tints.update(zip(SOLAR_DRAW, ('#FCE0A2', '#D6E4F2', '#F3D0C1', '#C9E9E7', '#E4DCF4')))
 red='#B61F31'; ink='#242C2A'
 def svg(content,w=40,h=40,view=None):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="{view or f"0 0 {w} {h}"}">{content}</svg>'
@@ -46,15 +57,14 @@ def line(x,y,x2,y2):
 def text(s,x,y,size=3.5,b=False,centre=False,serif=False):
     return f'<text x="{x}" y="{y}" text-anchor="{"middle" if centre else "start"}" font-size="{size}" font-weight="{"bold" if b else "normal"}" font-family="DejaVu {"Serif" if serif else "Sans"}" fill="#222222">{s}</text>'
 def paper(variant,keys):
-    h='Łap Lwa' if variant=='Lap-Lwa' else 'Łap Mikołaja'
-    animal=variant=='Lap-Lwa'
+    h=titles[variant]
     stuff=[text('WYTNIJ I ZAGRAJ  /  KOLOROWANKA',13,15,3.05,True), text('Zwierzoszachy',13,28,10,True,serif=True),text(h,13,37,5,True),line(13,44,197,44)]
     for i,y in enumerate((77,140),1):
         stuff.append(text(f'GRACZ {i}',13,y-23,3.4,True))
         for x,k in zip((33,81,129,177),keys[:4]):
             stuff.extend((tile(k,'paper',x,y),text(names[k],x,y+25.8,3.5,True,True)))
     stuff.extend((line(13,175,197,175),text('DWUSTRONNY PIONEK',13,187,3.2,True),
-        text('Przyklej kurę z tyłu kurczaka.' if animal else 'Przyklej gwiazdkę z tyłu prezentu.',13,197,3.25),
+        text(promotion[variant],13,197,3.25),
         text('Pokoloruj zestawy na różne kolory.',13,208,3.25),
         text('Kółka kierunku pokoloruj na czerwono.',13,215,3.1),
         text('Wytnij po przerywanej linii.',13,222,3.25)))
@@ -77,4 +87,4 @@ if __name__=='__main__':
         pp=P/f'{variant}-kolorowanka.svg';pp.write_text(paper(variant,keys))
         with ZipFile(P/'deliver'/f'Zwierzoszachy-{variant}-grafiki-SVG-PNG.zip','w',ZIP_DEFLATED) as z:
             for f in sorted(out.iterdir()):z.write(f,f.name)
-            z.writestr('Czytaj.txt','Osobny pionek w SVG i PNG. Kropki w kolorze czerwonym pokazują ruch. Promocja: odwróć kurczaka na kurę lub prezent na gwiazdkę.')
+            z.writestr('Czytaj.txt','Osobny pionek w SVG i PNG. Kropki w kolorze czerwonym pokazują ruch. Promocja: '+promotion[variant])

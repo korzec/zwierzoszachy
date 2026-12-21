@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Układ Słoneczny · Podgląd 3D · Zwierzoszachy</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<main>
+<header><div class="kicker">Zwierzoszachy · Podgląd 3D</div><h1>Układ Słoneczny</h1>
+<p>Przeciągnij palcem lub myszą, żeby obrócić model. Użyj +/−, żeby przybliżyć.</p></header>
+<canvas id="view" tabindex="0" aria-label="Obrotowy model pionków. Strzałki obracają, plus i minus przybliżają."></canvas>
+<div class="tools" aria-label="Sterowanie podglądem">
+<label for="piece">Pionki:</label><select id="piece"><option value="">Wszystkie</option></select>
+<button type="button" id="plus" aria-label="Powiększ">+</button>
+<button type="button" id="minus" aria-label="Pomniejsz">−</button>
+<button type="button" id="reset">Resetuj widok</button></div>
+<footer><span id="status" role="status">Wczytuję model z GitHuba…</span>
+<a id="download" href="https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Uklad-Sloneczny/Pionki-A1-2-kolory.3mf">Pobierz plik 3MF</a></footer>
+<noscript>Podgląd 3D wymaga JavaScriptu. Nadal możesz pobrać model.</noscript>
+</main>
+<script src="viewer.js" defer></script>
+</body>
+</html>

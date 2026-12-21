@@ -10,7 +10,7 @@ Krótka gra strategiczna dla dwóch osób. Każdy zaczyna z czterema pionkami na
 
 ## Wybierz wersję do druku
 
-Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 100%** i wybierz **pionki papierowe albo 3D**.
+Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 100%** albo użyj składanej planszy 3D opisanej niżej. Wybierz **pionki papierowe albo 3D**.
 
 | Plik | Łap Lwa | Łap Mikołaja |
 | --- | :---: | :---: |
@@ -22,6 +22,12 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 - **Pionki papierowe:** pokoloruj i wytnij. Najlepiej naklej je na tekturę, żeby były sztywniejsze. Kurę przyklej z tyłu kurczaka, a gwiazdkę z tyłu prezentu.
 - **Pionki 3D:** każdy projekt to osiem pionków. Pliki 3MF są edytowalne, bez G-code’u. [Jednokolorowy Łap Lwa](models/Lap-Lwa/Pionki-A1.3mf) · [Jednokolorowy Łap Mikołaja](models/Lap-Mikolaja/Pionki-A1.3mf)
 - **Osobne ilustracje:** [Łap Lwa](art/Lap-Lwa) · [Łap Mikołaja](art/Lap-Mikolaja) (SVG i PNG).
+
+## Składana plansza z pudełkiem
+
+Dwukolorowa plansza 3 × 4 do obu wariantów. Po złożeniu mieści osiem pionków. Obie połówki, zasuwkę i zawiasy można wydrukować razem, bez śrub i kleju.
+
+[Plik 3MF do druku 3D](models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf) · [Montaż i źródła](models/Plansza-Skladana/README.md)
 
 Podstawą jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
 

@@ -114,44 +114,50 @@ def generate(path):
             c.circle((x + 4.5) * mm, height(y + 4.5), 1 * mm, fill=1, stroke=0)
     label(105, lid_centre + 14, "Zwierzoszachy", 24, True)
 
-    # Place outward-facing art so it stands upright once the walls fold up.
+    # Orient one animal on each wall so it is upright when the box is folded.
+    walls = (
+        ((L+X0)/2, (BASE_TOP+BASE_BOTTOM)/2, 90, "giraffe", ()),
+        ((X1+R)/2, (BASE_TOP+BASE_BOTTOM)/2, -90, "elephant", ()),
+        (105, (BASE_BOTTOM+FRONT_BOTTOM)/2, 180, "lion",
+         (("2 graczy  ·  ok. 10 min", 11, 0, None),)),
+        (105, (LID_BOTTOM+BASE_TOP)/2, 0, "chick",
+         (("Wydrukuj swoją własną kopię", 9.5, 3.7, None),
+          ("github.com/korzec/zwierzoszachy", 8.7, -3, REPO_URL))),
+    )
+    radius = 10.5 * mm
     with TemporaryDirectory() as temp_dir:
-        for x, y, angle, keys in (
-            ((L+X0)/2, (BASE_TOP+BASE_BOTTOM)/2, 90, ("lion", "giraffe")),
-            ((X1+R)/2, (BASE_TOP+BASE_BOTTOM)/2, -90, ("elephant", "chick")),
-        ):
+        for x, y, angle, key, lines in walls:
+            source = Path(temp_dir) / f"{key}.svg"
+            target = source.with_suffix(".png")
+            source.write_text(svg(character(key), 32, 32, "-16 -16 32 32"),
+                              encoding="utf-8")
+            subprocess.run(["inkscape", str(source), "--export-width=320",
+                            "--export-filename=" + str(target)], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             c.saveState()
             c.translate(*pt(x, y))
             c.rotate(angle)
-            for offset, key in zip((-15, 15), keys):
-                source = Path(temp_dir) / f"{key}.svg"
-                target = source.with_suffix(".png")
-                source.write_text(svg(character(key), 32, 32, "-16 -16 32 32"),
-                                  encoding="utf-8")
-                subprocess.run(["inkscape", str(source), "--export-width=320",
-                                "--export-filename=" + str(target)], check=True,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-                c.setFillColor(HexColor(tints[key]))
-                c.circle(offset * mm, 0, 10.5 * mm, fill=1, stroke=0)
-                c.drawImage(ImageReader(str(target)), (offset - 10) * mm,
-                            -10 * mm, 20 * mm, 20 * mm, mask="auto")
+
+            # Centre the badge alone, or the badge and its adjacent text together.
+            text_width = max((pdfmetrics.stringWidth(value, "Bold", size)
+                              for value, size, _, _ in lines), default=0)
+            gap = 7 * mm if lines else 0
+            art_x = -(text_width + gap) / 2
+            text_x = radius + gap / 2
+            c.setFillColor(HexColor(tints[key]))
+            c.circle(art_x, 0, radius, fill=1, stroke=0)
+            c.drawImage(ImageReader(str(target)), art_x - 10 * mm,
+                        -10 * mm, 20 * mm, 20 * mm, mask="auto")
+            for value, size, dy, hyperlink in lines:
+                c.setFillColor(HexColor(INK))
+                c.setFont("Bold", size)
+                baseline = dy * mm - size * .34
+                c.drawCentredString(text_x, baseline, value)
+                if hyperlink:
+                    half = pdfmetrics.stringWidth(value, "Bold", size) / 2
+                    c.linkURL(hyperlink, (text_x-half, baseline-2, text_x+half, baseline+size),
+                              relative=1, thickness=0)
             c.restoreState()
-
-    def side_text(x, y, angle, value, size, hyperlink=None):
-        c.saveState()
-        c.translate(*pt(x, y))
-        c.rotate(angle)
-        c.setFillColor(HexColor(INK))
-        c.setFont("Bold", size)
-        c.drawCentredString(0, -size * .34, value)
-        if hyperlink:
-            half = pdfmetrics.stringWidth(value, "Bold", size) / 2
-            c.linkURL(hyperlink, (-half, -size, half, size), relative=1, thickness=0)
-        c.restoreState()
-
-    side_text(105, (BASE_BOTTOM+FRONT_BOTTOM)/2, 180, "2 graczy  ·  ok. 10 min", 11)
-    side_text(105, (LID_BOTTOM+BASE_TOP)/2-3.7, 0, "Wydrukuj swoją własną kopię", 9.5)
-    side_text(105, (LID_BOTTOM+BASE_TOP)/2+3, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
     for x in ((L+X0)/2, (X1+R)/2):
         for y in (BASE_TOP-7, BASE_BOTTOM+10.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)

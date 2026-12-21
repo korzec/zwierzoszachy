@@ -18,7 +18,7 @@ Potem uruchom **`make pdf`**. Dla każdej wersji powstaną trzy pliki A4 w `buil
 2. [`src/layout/`](../src/layout) zawiera układy instrukcji i plansz. [`src/documents.py`](../src/documents.py) składa instrukcje i plansze dla Łap Lwa i Układu Słonecznego w ReportLab. Świąteczna plansza i kolorowanki przechodzą z SVG do PDF przez Inkscape.
 3. [`tools/build-pdfs.sh`](../tools/build-pdfs.sh) uruchamia całość i sprawdza format oraz liczbę stron.
 
-Źródłem papierowego pudełka jest [`src/paper_box.py`](../src/paper_box.py). Po sprawdzeniu przenieś wynik do `print/Pudelko/pudelko-A4.pdf`. Planszę generuje [`src/pocket_board.py`](../src/pocket_board.py); opublikuj ją jako `print/Pudelko/plansza-do-pudelka-A4.pdf`. Przy zmianie pudełka sprawdź, czy plansza 72 × 48 mm po złożeniu nadal mieści się razem z ośmioma pionkami 40 × 40 × 15 mm. Podgląd składanego modelu 3D używa wymiarów montażowych z `Plansza.scad`; przy zmianie zawiasu lub wymiarów sprawdź ustawienia montażu w `docs/podglad-3d/pudelko.html` i `viewer.js`, a następnie odśwież miniaturę.
+Źródłem papierowego pudełka jest [`src/paper_box.py`](../src/paper_box.py). Po sprawdzeniu przenieś wynik do `print/Pudelko/pudelko-A4.pdf`. Planszę generuje [`src/pocket_board.py`](../src/pocket_board.py); opublikuj ją jako `print/Pudelko/plansza-do-pudelka-A4.pdf`. Przy zmianie pudełka sprawdź, czy plansza 129 × 86 mm po jednym złożeniu nadal mieści się razem z ośmioma pionkami 40 × 40 × 15 mm. Podgląd składanego modelu 3D używa wymiarów montażowych z `Plansza.scad`; przy zmianie zawiasu lub wymiarów sprawdź ustawienia montażu w `docs/podglad-3d/pudelko.html` i `viewer.js`, a następnie odśwież miniaturę.
 
 ## Odtworzenie modeli
 

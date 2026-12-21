@@ -19,28 +19,38 @@ FONTS = Path("/usr/share/fonts/truetype/dejavu")
 CUT, FOLD, INK = "#253533", "#47616a", "#243a33"
 BASE, WALL, LID, FLAP = "#f3f6f2", "#e7f0e9", "#edf3ee", "#dce9df"
 
+# Nominal inside sizes, measured between fold lines, in millimetres.
+BOX_WIDTH, BOX_LENGTH, BOX_DEPTH = 132, 90, 33
+X0, X1 = 105 - BOX_WIDTH / 2, 105 + BOX_WIDTH / 2
+L, R = X0 - BOX_DEPTH, X1 + BOX_DEPTH
+TONGUE, LID_TOP = 7, 24
+LID_BOTTOM = LID_TOP + BOX_LENGTH
+BASE_TOP = LID_BOTTOM + BOX_DEPTH
+BASE_BOTTOM = BASE_TOP + BOX_LENGTH
+FRONT_BOTTOM = BASE_BOTTOM + BOX_DEPTH
+
 # All coordinates are millimetres from the top left of A4.
-OUTLINE = [(67,10),(143,10),(146.5,15),(146.5,27),
-           (158.5,32),(158.5,104),(146.5,110),
-           (146.5,143),(155.5,126),(177.5,126),(179.5,143),
-           (179.5,226),(177.5,243),(155.5,243),(146.5,226),
-           (146.5,259),(63.5,259),
-           (63.5,226),(54.5,243),(32.5,243),(30.5,226),
-           (30.5,143),(32.5,126),(54.5,126),(63.5,143),
-           (63.5,110),(51.5,104),(51.5,32),(63.5,27),
-           (63.5,15)]
+OUTLINE = [(X0+3.5,TONGUE),(X1-3.5,TONGUE),(X1,TONGUE+5),(X1,LID_TOP),
+           (X1+12,LID_TOP+5),(X1+12,LID_BOTTOM-6),(X1,LID_BOTTOM),
+           (X1,BASE_TOP),(X1+9,BASE_TOP-17),(R-2,BASE_TOP-17),(R,BASE_TOP),
+           (R,BASE_BOTTOM),(R-2,BASE_BOTTOM+17),(X1+9,BASE_BOTTOM+17),(X1,BASE_BOTTOM),
+           (X1,FRONT_BOTTOM),(X0,FRONT_BOTTOM),
+           (X0,BASE_BOTTOM),(X0-9,BASE_BOTTOM+17),(L+2,BASE_BOTTOM+17),(L,BASE_BOTTOM),
+           (L,BASE_TOP),(L+2,BASE_TOP-17),(X0-9,BASE_TOP-17),(X0,BASE_TOP),
+           (X0,LID_BOTTOM),(X0-12,LID_BOTTOM-6),(X0-12,LID_TOP+5),(X0,LID_TOP),
+           (X0,TONGUE+5)]
 CREASES = [
-    (63.5,27,146.5,27), (63.5,110,146.5,110),
-    (63.5,143,146.5,143), (63.5,226,146.5,226),
-    (63.5,27,63.5,110), (146.5,27,146.5,110),
-    (63.5,143,63.5,226), (146.5,143,146.5,226),
-    (30.5,143,63.5,143), (146.5,143,179.5,143),
-    (30.5,226,63.5,226), (146.5,226,179.5,226),
+    (X0,LID_TOP,X1,LID_TOP), (X0,LID_BOTTOM,X1,LID_BOTTOM),
+    (X0,BASE_TOP,X1,BASE_TOP), (X0,BASE_BOTTOM,X1,BASE_BOTTOM),
+    (X0,LID_TOP,X0,LID_BOTTOM), (X1,LID_TOP,X1,LID_BOTTOM),
+    (X0,BASE_TOP,X0,BASE_BOTTOM), (X1,BASE_TOP,X1,BASE_BOTTOM),
+    (L,BASE_TOP,X0,BASE_TOP), (X1,BASE_TOP,R,BASE_TOP),
+    (L,BASE_BOTTOM,X0,BASE_BOTTOM), (X1,BASE_BOTTOM,R,BASE_BOTTOM),
 ]
-TABS = [((30.5,143),(63.5,143),(54.5,126),(32.5,126)),
-        ((146.5,143),(179.5,143),(177.5,126),(155.5,126)),
-        ((30.5,226),(63.5,226),(54.5,243),(32.5,243)),
-        ((146.5,226),(179.5,226),(177.5,243),(155.5,243))]
+TABS = [((L,y),(X0,y),(X0-9,y+dy),(L+2,y+dy)) for y,dy in
+        ((BASE_TOP,-17),(BASE_BOTTOM,17))]
+TABS += [((X1,y),(R,y),(R-2,y+dy),(X1+9,y+dy)) for y,dy in
+         ((BASE_TOP,-17),(BASE_BOTTOM,17))]
 
 
 def generate(path):
@@ -79,8 +89,8 @@ def generate(path):
         c.line(*pt(x1, y1), *pt(x2, y2))
 
     polygon(OUTLINE, WALL)
-    rect(63.5, 27, 83, 83, LID)
-    rect(63.5, 143, 83, 83, BASE)
+    rect(X0, LID_TOP, BOX_WIDTH, BOX_LENGTH, LID)
+    rect(X0, BASE_TOP, BOX_WIDTH, BOX_LENGTH, BASE)
     for tab in TABS:
         polygon(tab, FLAP)
     c.setStrokeColor(HexColor(CUT))
@@ -93,14 +103,14 @@ def generate(path):
         line(*crease)
     c.setDash()
 
-    label(105, 21, "WSUŃ DO ŚRODKA", 6.7, True, color=FOLD)
-    label(105, 72, "Zwierzoszachy", 24, True)
+    label(105, LID_TOP-6, "WSUŃ DO ŚRODKA", 6.7, True, color=FOLD)
+    label(105, (LID_TOP+LID_BOTTOM)/2+3, "Zwierzoszachy", 24, True)
 
     # Place outward-facing art so it stands upright once the walls fold up.
     with TemporaryDirectory() as temp_dir:
         for x, y, angle, keys in (
-            (47, 184.5, 90, ("lion", "giraffe")),
-            (163, 184.5, -90, ("elephant", "chick")),
+            ((L+X0)/2, (BASE_TOP+BASE_BOTTOM)/2, 90, ("lion", "giraffe")),
+            ((X1+R)/2, (BASE_TOP+BASE_BOTTOM)/2, -90, ("elephant", "chick")),
         ):
             c.saveState()
             c.translate(*pt(x, y))
@@ -131,17 +141,17 @@ def generate(path):
             c.linkURL(hyperlink, (-half, -size, half, size), relative=1, thickness=0)
         c.restoreState()
 
-    side_text(105, 242.5, 180, "2 graczy  ·  ok. 10 min", 11)
-    side_text(105, 122.8, 0, "Wydrukuj swoją własną kopię", 9.5)
-    side_text(105, 129.5, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
-    for x in (45.5, 164.5):
-        for y in (136, 236.5):
+    side_text(105, (BASE_BOTTOM+FRONT_BOTTOM)/2, 180, "2 graczy  ·  ok. 10 min", 11)
+    side_text(105, (LID_BOTTOM+BASE_TOP)/2-3.7, 0, "Wydrukuj swoją własną kopię", 9.5)
+    side_text(105, (LID_BOTTOM+BASE_TOP)/2+3, 0, "github.com/korzec/zwierzoszachy", 8.7, REPO_URL)
+    for x in ((L+X0)/2, (X1+R)/2):
+        for y in (BASE_TOP-7, BASE_BOTTOM+10.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)
 
-    label(105, 269, "1. Wytnij po ciągłej linii.  2. Zagnij po przerywanej.", 8.4)
-    label(105, 275, "3. Przyklej cztery zakładki od środka do przedniej i tylnej ścianki.", 8.4)
-    label(105, 281, "4. Zagnij boczne klapki wieczka do środka i wsuń górny języczek.", 8.4)
-    label(105, 287, "A4, skala 100% · papier 160–220 g/m² · 83 × 83 × 33 mm", 7.6, color=FOLD)
+    label(105, 276, "1. Wytnij po ciągłej linii.  2. Zagnij po przerywanej.", 8.4)
+    label(105, 281, "3. Przyklej cztery zakładki od środka do przedniej i tylnej ścianki.", 8.4)
+    label(105, 286, "4. Zagnij boczne klapki wieczka do środka i wsuń górny języczek.", 8.4)
+    label(105, 291, f"A4, skala 100% · papier 160–220 g/m² · {BOX_WIDTH} × {BOX_LENGTH} × {BOX_DEPTH} mm", 7.6, color=FOLD)
     c.showPage()
     c.save()
 

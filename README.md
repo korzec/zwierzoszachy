@@ -25,7 +25,7 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 
 ## Składana plansza z pudełkiem
 
-Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem pionków. Obie połówki, zasuwkę i zawiasy można wydrukować razem, bez śrub i kleju.
+Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem pionków. Dwie połówki ze zintegrowanym zatrzaskiem i drukowane zawiasy mieszczą się na jednej płycie, bez śrub i kleju.
 
 [Plik 3MF do druku 3D](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf) · [Montaż i źródła](models/Plansza-Skladana/README.md)
 

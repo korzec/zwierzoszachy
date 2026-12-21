@@ -1,4 +1,4 @@
-"""Pack the independently validated tray, line inlay and clip meshes as an editable 3MF."""
+"""Pack the independently validated tray, line inlay and hinge hardware meshes as an editable 3MF."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -58,7 +58,7 @@ p=ET.Element("plate")
 for k,v in {"plater_id":1,"plater_name":"Pudełko, 2 kolory","locked":False}.items():
     meta(p,k,str(v).lower())
 actual={}
-for i,name,fil in [(1,"A.stl",1),(2,"grid.stl",2),(4,"B.stl",1),(7,"clip.stl",1),(8,"pin.stl",1),(9,"retainer.stl",1)]:
+for i,name,fil in [(1,"A.stl",1),(2,"grid.stl",2),(4,"B.stl",1),(8,"pin.stl",1),(9,"retainer.stl",1)]:
     points,faces=mesh_data(name)
     actual[i]=points
     o=ET.SubElement(r,"object",id=str(i),name=name[:-4],type="model")
@@ -67,7 +67,7 @@ for i,name,fil in [(1,"A.stl",1),(2,"grid.stl",2),(4,"B.stl",1),(7,"clip.stl",1)
     for pt in points: ET.SubElement(vs,"vertex",dict(zip("xyz",map(str,pt))))
     ts=ET.SubElement(me,"triangles")
     for f in faces: ET.SubElement(ts,"triangle",dict(zip(("v1","v2","v3"),map(str,f))))
-for idx,(i,label,parts,tx,ty) in enumerate([(3,"Połówka A",[1,2],58,19),(5,"Połówka B",[4,2],58,128),(7,"Zasuwka",[7],222,90),
+for idx,(i,label,parts,tx,ty) in enumerate([(3,"Połówka A",[1,2],58,19),(5,"Połówka B",[4,2],58,123),
     (10,"Sworzeń 1",[8],216,128),(11,"Sworzeń 2",[8],216,142),
     (12,"Klips 1",[9],225,156),(13,"Klips 2",[9],239,156)],1):
     if i not in parts:
@@ -88,7 +88,7 @@ for idx,(i,label,parts,tx,ty) in enumerate([(3,"Połówka A",[1,2],58,19),(5,"Po
     for k,v in {"object_id":i,"instance_id":0,"identify_id":idx}.items():meta(ins,k,v)
 c.append(p)
 cfg=json.loads((ROOT/"profil-A1-PETG-HF.json").read_text())
-cfg.update({"layer_height":"0.2","initial_layer_print_height":"0.2","filament_map_mode":"Manual","wall_loops":"3",
+cfg.update({"layer_height":"0.2","initial_layer_print_height":"0.2","filament_map_mode":"Manual","wall_loops":"3","bottom_shell_layers":"3","top_shell_layers":"3","bottom_shell_thickness":"0.6","top_shell_thickness":"0.6",
             "filament_colour":["#F6EFE0","#2E576B"],"enable_support":"0","wipe_tower_y":["65"],
             "wipe_tower_x":["8"],"print_settings_id":"0.20mm Plansza skladana @BBL A1"})
 with zipfile.ZipFile(ROOT/"Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf","w",zipfile.ZIP_DEFLATED) as z:

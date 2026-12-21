@@ -1,18 +1,18 @@
-// Zwierzoszachy: 144 x 192 mm, 3 x 4, split across the middle line.
+// Zwierzoszachy: 141 x 188 mm, 3 x 4, split across the middle line.
 // Export: openscad -D 'part="A"' -o A.stl Plansza.scad
-// Parts: A, B, grid, clip, open, closed. Millimetres.
+// Parts: A, B, grid, pin, retainer, open, closed. Millimetres.
 part="open";
-W=144; L=96; wall=1.6; floor=0.4; lip=17.6;
-axis=18.1; R=3.45; space=0.42; pin=3.25;
-ink=0.32; line=1.4; eps=0.022; angle=0; gap=0.16;
+W=141; L=94; wall=1.6; floor=0.6; lip=15.65;
+axis=16.25; R=3.35; space=0.65; pin=3.65;
+ink=0.32; line=1.4; eps=0.022; angle=0; gap=0.80;
 module box(x,y,z,dx,dy,dz) { translate([x,y,z]) cube([dx,dy,dz]); }
 module grid(h=ink) {
   intersection() {
     box(0,0,0,W,L-gap,h);
     union() {
-      for(x=[line/2,48,96,W-line/2])
+      for(x=[line/2,W/3,2*W/3,W-line/2])
         box(x-line/2,0,0,line,L,h);
-      for(y=[line/2,48,L])
+      for(y=[line/2,L/2,L-gap])
         box(0,y-line/2,0,W,line,h);
     }
   }
@@ -44,54 +44,65 @@ module hinge(x0,x1) {
     bore(x0-eps,x1-x0+2*eps);
   }
 }
-module ledge(){
-  // Mating rail for the removable closure clip.
-  for(x=[62]) hull(){
-    box(x,0.06,12.95,20,0.72,0.38);
-    box(x,-2.35,15.55,20,2.85,1.85);
+// A single integrated spring tongue in a recessed front edge.
+// Both the spring and its receiving ramp stay behind the outer board edge.
+module latch(b){
+  if (!b) {
+    box(W/2-5,0.2,floor-eps,10,1.35,18.75-floor+eps);
+    hull(){
+      box(W/2-5,0.2,18.55,10,1.35,0.18);
+      box(W/2-5,0.2,18.76,10,2.18,0.18);
+      box(W/2-5,0.2,19.65,10,1.35,0.18);
+    }
+  } else hull(){
+    box(W/2-5.5,2.55,13.58,11,0.6,0.15);
+    box(W/2-5.5,1.78,14.88,11,1.37,0.55);
+  }
+}
+// 40 mm tiles seat on the flat floor. Guides are open at both Y ends.
+// Ramped X fingers narrow the entrance to 39.8 mm, with 40.7 mm below.
+module keeper(x,y,s){
+  x0=x+s*20.35;
+  translate([x0,y,0]) scale([s,1,1]) {
+    box(0,-5,floor-eps,1.15,10,8.2);
+    hull(){
+      box(0,-5,7.40,1.15,10,0.12);
+      box(-0.45,-5,8.05,1.60,10,0.24);
+      box(0,-5,8.60,1.15,10,0.18);
+    }
   }
 }
 module tray(b=false) {
   difference() {
     union() {
       box(0,0,0,W,L-gap,floor);
-      box(0,0,0,W,wall,lip);
-      box(0,L-wall,0,W,wall-gap,lip);
+      box(0,0,0,W/2-8,wall,lip);
+      box(W/2+8,0,0,W/2-8,wall,lip);
+      box(W/2-8.05,2.7,0,16.1,wall,lip);
+      for(x=[W/2-8.8,W/2+7.2]) box(x,0,0,1.6,3.8,lip);
+      box(0,L-wall-0.8,0,W,wall+0.8-gap,lip);
       box(0,0,0,wall,L-gap,lip);
       box(W-wall,0,0,wall,L-gap,lip);
-      for(x=[18,48,72,96,126]) box(x-0.6,0.5,floor-eps,1.2,L-1,0.82);
-      for(y=[12,24,48,72,84]) box(0.5,y-0.6,floor-eps,W-1,1.2,0.82);
-      // 42 mm locating envelope for each 40 mm square; interrupted guides leave finger room.
-      for(x=[48,96],y=[24,72]){
-        for(s=[-1,1]){
-          xx=s<0?x-22.3:x+21;
-          box(xx,y-13,floor-eps,1.3,26,4.2);
-          yy=s<0?y-22.3:y+21;
-          box(x-12,yy,floor-eps,24,1.3,4.2);
-        }
+      // Stiffening cross sits between, never beneath, the tiles.
+      box(W/2-0.5,4,floor-eps,1,L-7,1);
+      box(0.5,L/2-0.5,floor-eps,W-1,1,1);
+      for(x=[W/2-22,W/2+22],y=[25,69]){
+        for(side=[-1,1],dy=[-12,12]) keeper(x,y+dy,side);
+        for(side=[-1,1])
+          box(x-8,side<0?y-21.75:y+20.55,floor-eps,16,1.2,3.8);
       }
-      // Short ribs stiffen the long walls without thickening the board.
-      for(x=[0.6,W-3.0],y=[17,46,76]) hull(){
-        box(x,y,floor-eps,2.4,1.6,0.7);
-        box(x<W/2?x:x+1.6,y,10,0.8,1.6,0.4);
-      }
-      ledge();
-      for(c=[22,122],s=spans(c,b)) hinge(s[0],s[1]);
+      // Seating pads square up the two rims, leaving 0.30 mm running clearance.
+      for(x=[0,W-6]) box(x,0,lip-eps,6,wall,0.45+eps);
+      latch(b);
+      for(c=[22,W-22],seg=spans(c,b)) hinge(seg[0],seg[1]);
     }
-    // Bore through the union: the rim must not block the lower sector.
-    for(c=[22,122]) bore(c-10.08,20.16);
-    // Clearance for the opposite leaf in both the flat and folded positions.
-    for(c=[22,122],s=spans(c,!b)) disc_x(s[0]-0.17,s[1]-s[0]+0.34,R+0.38);
-    for(s=[[-0.1,12],[32,38],[106,112],[132,144.1]]) disc_x(s[0],s[1]-s[0],3.72);
-    // Inlay volume shares a flat, non-overlapping interface with the base.
+    for(c=[22,W-22]) bore(c-10.08,20.16);
+    for(c=[22,W-22],seg=spans(c,!b)) disc_x(seg[0]-0.33,seg[1]-seg[0]+0.66,R+0.72);
+    for(seg=[[-0.1,12],[32,38],[W-38,W-32],[W-12,W+0.1]])
+      disc_x(seg[0],seg[1]-seg[0],4.15);
+    // Flat two-colour inlay; total thickness remains 0.60 mm on the lines.
     translate([0,0,-eps]) grid(ink+eps);
   }
-}
-module clip(h=17) {
-  // Printing orientation: flat C-shaped profile on the plate.
-  linear_extrude(height=h)
-    polygon([[0,0],[2.85,0],[2.85,1.25],[1.40,1.25],
-      [1.40,7.73],[2.85,7.73],[2.85,8.98],[0,8.98]]);
 }
 module solidleaf(b=false){
   union(){ tray(b); grid(); }
@@ -104,23 +115,17 @@ module fold(a=0){
   translate([0,L,axis]) rotate([a,0,0]) translate([0,-L,-axis])
     translate([W,2*L,0]) rotate([0,0,180]) children();
 }
-module assembled_clip(x=63.5) {
-  multmatrix([[0,0,1,x],[1,0,0,-4.8],[0,1,0,13.61],[0,0,0,1]]) clip();
-}
-if(part=="testclip") intersection(){
-  union(){solidleaf();fold(180) solidleaf(true);}
-  assembled_clip();
-}
 if(part=="A") tray(false);
 if(part=="B") tray(true);
 if(part=="grid") grid();
-if(part=="clip") clip();
 if(part=="open"){leaf(); fold() leaf(true);}
-if(part=="closed"){leaf();fold(180) leaf(true);color("#2e576b") assembled_clip();}
-if(part=="testcollision"){
-  intersection(){solidleaf();fold(angle) solidleaf(true);}
+if(part=="closed"){leaf(); fold(180) leaf(true);}
+if(part=="testcollision") intersection(){solidleaf();fold(angle) solidleaf(true);}
+module tiles(){
+  for(x=[W/2-22,W/2+22],y=[25,69]) box(x-20,y-20,floor,40,40,15);
 }
-
+if(part=="testtiles") intersection(){tiles(); fold(angle) solidleaf(true);}
+if(part=="testretainer") intersection(){tiles();solidleaf();}
 // Replacement for M3 hardware. Lay the D-flat of each shaft on the plate.
 pin_axis_from_plate=1.15;
 groove_start=22.05; groove_end=23.70;
@@ -165,9 +170,9 @@ if(part=="pin") printed_pin();
 if(part=="retainer") retaining_clip();
 if(part=="assembled_hardware") {
   leaf(); fold(angle) leaf(true);
-  for(c=[22,122]) color("#b6dbd8") mounted_axle(c,c>72);
+  for(c=[22,W-22]) color("#b6dbd8") mounted_axle(c,c>72);
 }
 if(part=="testhardware") intersection(){
   union(){solidleaf();fold(angle) solidleaf(true);}
-  union(){mounted_axle(22,false);mounted_axle(122,true);}
+  union(){mounted_axle(22,false);mounted_axle(W-22,true);}
 }

@@ -57,21 +57,34 @@ def line(x,y,x2,y2):
 def text(s,x,y,size=3.5,b=False,centre=False,serif=False):
     return f'<text x="{x}" y="{y}" text-anchor="{"middle" if centre else "start"}" font-size="{size}" font-weight="{"bold" if b else "normal"}" font-family="DejaVu {"Serif" if serif else "Sans"}" fill="#222222">{s}</text>'
 def paper(variant,keys):
-    h=titles[variant]
-    stuff=[text('WYTNIJ I ZAGRAJ  /  KOLOROWANKA',13,15,3.05,True), text('Zwierzoszachy',13,28,10,True,serif=True),text(h,13,37,5,True),line(13,44,197,44)]
-    for i,y in enumerate((77,140),1):
-        stuff.append(text(f'GRACZ {i}',13,y-23,3.4,True))
-        for x,k in zip((33,81,129,177),keys[:4]):
-            stuff.extend((tile(k,'paper',x,y),text(names[k],x,y+25.8,3.5,True,True)))
-    stuff.extend((line(13,175,197,175),text('DWUSTRONNY PIONEK',13,187,3.2,True),
-        text(promotion[variant],13,197,3.25),
-        text('Pokoloruj zestawy na różne kolory.',13,208,3.25),
-        text('Kółka kierunku pokoloruj na czerwono.',13,215,3.1),
-        text('Wytnij po przerywanej linii.',13,222,3.25)))
-    for i,x in enumerate((129,177),1):
-        stuff.extend((tile(keys[4],'paper',x,211),text(names[keys[4]]+f' gracza {i}',x,236.8,3.5,True,True)))
-    stuff.extend((line(13,247,197,247),text('A4  •  DRUKUJ W SKALI 100%  •  PIONKI 40 × 40 MM',13,258,3.3,True),
-        text('Wyłącz dopasowanie do strony.',13,267,3.2),line(157,274,197,274),line(157,272.6,157,275.4),line(197,272.6,197,275.4),text('40 mm po wydruku',177,281,3.1,centre=True)))
+    h = titles[variant]
+    stuff = [text('WYTNIJ I ZAGRAJ  /  KOLOROWANKA',13,12,3.05,True),
+             text('Zwierzoszachy',13,25,10,True,serif=True),text(h,13,34,5,True)]
+    # A rectangle of ten 40 mm faces needs only three vertical and six
+    # horizontal straight cutting guides, including the outer perimeter.
+    # No rounded corners, spaces, or duplicated shared edges.
+    x, y, cell = 65, 47, 40
+    for col in range(2):
+        cx = x + (col+.5)*cell
+        stuff.append(text(f'GRACZ {col+1}',cx,y-4,3.4,True,True))
+        for row,k in enumerate(keys):
+            cy = y + (row+.5)*cell
+            stuff.append(f'<g transform="translate({cx} {cy})">{glyph(k,"paper")}</g>')
+    for row,k in enumerate(keys):
+        cy = y + (row+.5)*cell
+        stuff.append(text(names[k],15,cy+1,3.6,True))
+    stuff.append(text('TYŁ',150,y+4.5*cell+1,3.2,True))
+    grid = ' '.join(
+        [f'M{x+c*cell} {y}V{y+5*cell}' for c in range(3)] +
+        [f'M{x} {y+r*cell}H{x+2*cell}' for r in range(6)]
+    )
+    stuff.append(f'<path d="{grid}" fill="none" stroke="{ink}" stroke-width=".9" stroke-linecap="square"/>')
+    stuff.extend((
+        text(promotion[variant],13,255,3.35,True),
+        text('Pokoloruj zestawy na różne kolory, a kółka kierunku na czerwono.',13,262,3.2),
+        text('Wycinaj środkiem grubych, ciągłych linii.',13,269,3.2),
+        text('A4  •  DRUKUJ W SKALI 100%  •  PIONKI 40 × 40 MM',13,278,3.3,True),
+        text('Wyłącz dopasowanie do strony.',13,285,3.2)))
     return svg(''.join(stuff),210,297)
 if __name__=='__main__':
     for dirname in ('assets','engrave','deliver'):

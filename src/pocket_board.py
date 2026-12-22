@@ -9,13 +9,14 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
+from board_colors import ROW_FILLS
 from paper_box import BOX_DEPTH, BOX_LENGTH, BOX_WIDTH, FONTS
 
 CELL = 43
 PIECE = 40
 FOLDED = (3 * CELL, 2 * CELL)
 INK, GUIDE = "#253533", "#566a70"
-ROWS = ("#d5e7f5", "#f7f5ec", "#f7f5ec", "#dcebd7")
+ROWS = ROW_FILLS[::-1]  # PDF layout is top-down; shared palette is bottom-up.
 
 
 def generate(path):
@@ -50,8 +51,9 @@ def generate(path):
 
     x, y = (210 - 3 * CELL) / 2, 35
     w, h = 3 * CELL, 4 * CELL
-    for row, color in enumerate(ROWS):
-        rect(x, y + row * CELL, w, CELL, color)
+    for row, colors in enumerate(ROWS):
+        for col, color in enumerate(colors):
+            rect(x + col * CELL, y + row * CELL, CELL, CELL, color)
 
     c.setStrokeColor(HexColor(INK))
     c.setLineWidth(1)

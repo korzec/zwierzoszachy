@@ -14,6 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from artwork import character, svg, tile, tints
+from board_colors import ROW_FILLS
 
 REPO_URL = "https://github.com/korzec/zwierzoszachy"
 FONTS = Path("/usr/share/fonts/truetype/dejavu")
@@ -167,8 +168,8 @@ def generate(path):
     setup = (("giraffe", "lion", "elephant"), (None, "chick", None),
              (None, "chick", None), ("elephant", "lion", "giraffe"))
     for row, pieces in enumerate(setup):
-        color = ("#d5e7f5", "#f7f5ec", "#f7f5ec", "#dcebd7")[row]
         for col, key in enumerate(pieces):
+            color = ROW_FILLS[3-row][col]
             x, y = col*cell, row*cell
             grid.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" '
                         f'fill="{color}" stroke="#47616a" stroke-width=".27"/>')

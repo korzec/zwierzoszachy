@@ -99,11 +99,10 @@ def generate(path):
     c.setLineWidth(.9)
     polygon(OUTLINE)
     c.setStrokeColor(HexColor(FOLD))
-    c.setLineWidth(.65)
-    c.setDash(2.4, 2.2)
+    # Thin, continuous fold lines are distinct from the 0.9 pt cut outline.
+    c.setLineWidth(.22)
     for crease in CREASES:
         line(*crease)
-    c.setDash()
 
     label(105, LID_TOP-6, "WSUŃ DO ŚRODKA", 6.7, True, color=FOLD)
     # Original four-square logo, centred above the title.
@@ -211,7 +210,7 @@ def generate(path):
         for y in (BASE_TOP-7, BASE_BOTTOM+10.5):
             label(x, y, "KLEJ", 7, True, color=FOLD)
 
-    label(105, 276, "1. Wytnij po ciągłej linii.  2. Zagnij po przerywanej.", 8.4)
+    label(105, 276, "1. Wytnij po grubej linii.  2. Zagnij po cienkich liniach.", 8.4)
     label(105, 281, "3. Przyklej cztery zakładki od środka do przedniej i tylnej ścianki.", 8.4)
     label(105, 286, "4. Zagnij boczne klapki wieczka do środka i wsuń górny języczek.", 8.4)
     label(105, 291, f"A4, skala 100% · papier 160–220 g/m² · {BOX_WIDTH} × {BOX_LENGTH} × {BOX_DEPTH} mm", 7.6, color=FOLD)

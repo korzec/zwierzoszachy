@@ -7,6 +7,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+from board_geometry import CELL, begin_compact_art, cut_fold_guides
 
 
 def make_board(output, pictures):
@@ -33,8 +34,6 @@ def make_board(output, pictures):
         c.drawPath(p, fill=1, stroke=0)
 
     navy, indigo, gold = '#26375C', '#454F83', '#A76328'
-    c.setFillColor(HexColor('#F4F4FA'))
-    c.roundRect(11, 25, 188, 219, 7, fill=1, stroke=0)
     label('ZWIERZOSZACHY  /  PLANSZA DO GRY', 17, 279, 'SolarLabel', 3.4, indigo)
     label('Układ Słoneczny', 16, 261, 'SolarTitle', 12.5, navy)
     c.setStrokeColor(HexColor('#CED3E5'))
@@ -43,7 +42,10 @@ def make_board(output, pictures):
     for x, y, size in [(187,272,4.7),(177,278,2.4),(193,281,2.2)]:
         star(x, y, size, gold)
 
-    # Twelve unobstructed 48 mm squares; the bases are blue and green.
+    begin_compact_art(c)
+    c.setFillColor(HexColor('#F4F4FA'))
+    c.roundRect(11, 25, 188, 219, 7, fill=1, stroke=0)
+    # Twelve unobstructed squares; the bases are blue and green.
     rows = (('#A6D8AF','#C5E7C8'),('#FBFAFE','#F2F1F8'),
             ('#FCFDFF','#ECF1FA'),('#9DC8EF','#C3DEF5'))
     for row, colours in enumerate(rows):
@@ -76,6 +78,9 @@ def make_board(output, pictures):
     for k, x, y in [('sun',22,201),('mercury',188,195),('venus',188,76),
                     ('rocket',22,131),('moon',188,129)]:
         c.drawImage(pictures[k],x-8.8,y-8.8,17.6,17.6,mask='auto')
-    label('3 × 4   •   POLA 48 MM   •   PIONKI 40 MM', 105, 13, 'SolarLabel', 3.15, indigo, True)
+    c.restoreState()
+    cut_fold_guides(c)
+    label(f'3 × 4 • POLA {CELL} MM • PIONKI 40 MM • PO ZŁOŻENIU 129 × 86 MM', 105, 18, 'SolarLabel', 3.0, indigo, True)
+    label('Wytnij po grubej ramce; zegnij między rzędami 2 i 3. Drukuj 100%.', 105, 10, 'SolarBody', 2.8, indigo, True)
     c.showPage()
     c.save()

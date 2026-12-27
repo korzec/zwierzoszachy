@@ -3,6 +3,7 @@ from pathlib import Path
 from PIL import Image
 from artwork import sets, files, character, svg
 from layout.board_solar import make_board
+from board_geometry import ART_SCALE
 import subprocess
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
@@ -24,7 +25,7 @@ src=(src_dir/'layout/board-lion.py').read_text()
 src=src.replace("'Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'","'deliver/Zwierzoszachy-Lap-Lwa-plansza-A4.pdf'")
 a=src.index('# Side illustrations')
 b=src.index('for xx,yy,rot,scale',a)
-src=src[:a]+'''# Decorations stay outside the 48 mm playing squares.
+src=src[:a]+'''# Decorations stay outside the playing squares.
 for i,xx,yy,angle in [(0,20.3,185,-5),(2,189.5,185,5),(3,20.3,93,3),(1,189.5,93,-4)]:
     C.saveState();C.translate(xx,yy);C.rotate(angle)
     C.drawImage(images[i],-12,-12,24,24,mask='auto')
@@ -37,10 +38,12 @@ make_board(root/'deliver/Zwierzoszachy-Uklad-Sloneczny-plansza-A4.pdf',
 
 
 # Use the actual printable board surface, without the A4 title/footer.
-# Bounds are in millimetres. The playable grid starts at x=33 in both PDFs.
+# Bounds are in millimetres, transformed with the themed artwork.
 def board_surface(variant):
     grid_y = 48 if variant == 'Lap-Mikolaja' else 39
-    bounds = (9, grid_y-12, 201, grid_y+192+10)
+    center_y = grid_y + 96
+    bounds = (105 + (9-105)*ART_SCALE, center_y-108*ART_SCALE,
+              105+(201-105)*ART_SCALE, center_y+106*ART_SCALE)
     path = root/'deliver'/f'Zwierzoszachy-{variant}-plansza-A4.pdf'
     pdf = subprocess.check_output(['pdftoppm', '-r', '144', '-singlefile', '-png', str(path)])
     with Image.open(BytesIO(pdf)) as page:

@@ -12,9 +12,7 @@ from reportlab.pdfgen import canvas
 from board_colors import ROW_FILLS
 from paper_box import BOX_DEPTH, BOX_LENGTH, BOX_WIDTH, FONTS
 
-CELL = 43
-PIECE = 40
-FOLDED = (3 * CELL, 2 * CELL)
+from board_geometry import CELL, PIECE, FOLDED
 INK, GUIDE = "#253533", "#566a70"
 ROWS = ROW_FILLS[::-1]  # PDF layout is top-down; shared palette is bottom-up.
 

@@ -6,6 +6,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 import random, math
 from board_colors import BLUE_BASE, GREEN_BASE, ROW_FILLS
+from board_geometry import CELL, begin_compact_art, cut_fold_guides
 for name,fn in [('Body','DejaVuSans'),('Bold','DejaVuSans-Bold'),('Title','DejaVuSerif-Bold')]:
     pdfmetrics.registerFont(TTFont(name,f'/usr/share/fonts/truetype/dejavu/{fn}.ttf'))
 C=canvas.Canvas('Zwierzoszachy-Lap-Lwa-plansza-A4.pdf',pagesize=A4,pageCompression=1)
@@ -91,7 +92,8 @@ def chick():
 def sticker(x,y,fn,col,ang=0,sc=1):
     ell(x,y,12.25,12.25,col)
     C.saveState();C.translate(x,y);C.rotate(ang);C.scale(sc,sc);fn();C.restoreState()
-# Board keeps the exact 48 mm cells from the earlier PDF.
+# Scale the existing decorative layout to the shared 43 mm playing squares.
+begin_compact_art(C)
 rect(10,33,190,205,8,'#f8f6ea')
 rect(29.5,35.5,151,199,5,'#ffffff')
 p=48; x=33; y=39
@@ -118,6 +120,8 @@ for xx,yy,rot,scale in [(18,53,-16,.86),(20,119,40,.9),(19,147,-35,1.0),(18,211,
     shrub(xx,yy,rot,scale)
 for row in [54,110,133,157,205,225]:
     for xx in (14,195):ell(xx+R.uniform(-1,1),row,.50,.50,'#dfba71')
+C.restoreState()
+cut_fold_guides(C)
 # Editorial header and print marks.
 txt('D Ō B U T S U   S H Ō G I',105,279,3.0,'Bold',tea)
 txt('Zwierzoszachy',105,261,13.8,'Title')
@@ -127,7 +131,8 @@ for xx,r in [(36,29),(174,-29)]:
     ell(xx+4,273,.6,.6,'#dcb479')
 line(21,27,189,27,'#c9d4c2',.28)
 txt('A4  •  Drukuj w 100% (rozmiar rzeczywisty)',21,18,3.35,'Bold',tea,'left')
-txt('Pola 48 mm  •  pionki 40 mm',21,12.5,2.8,'Body',tea,'left')
+txt(f'Pola {CELL} mm • pionki 40 mm • po złożeniu 129 × 86 mm',21,12.5,2.65,'Body',tea,'left')
+txt('Wytnij po grubej ramce; zegnij między rzędami 2 i 3.',21,6.5,2.65,'Body',tea,'left')
 line(149,17,189,17,tea,.33);line(149,15.8,149,18.2,tea,.33);line(189,15.8,189,18.2,tea,.33)
 txt('Kontrola: 40 mm',169,11.8,2.76,'Body',tea)
 C.showPage();C.save()

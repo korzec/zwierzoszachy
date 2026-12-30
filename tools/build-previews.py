@@ -38,7 +38,23 @@ def pdf_preview(path):
         return framed(image.convert("RGB"))
 
 
-def model_preview(path, board=None):
+def shogi_board_preview(path):
+    # Assemble the four actual printed panels for the README thumbnail.
+    import tempfile
+    with tempfile.TemporaryDirectory() as out:
+        prefix = str(Path(out) / "panel")
+        subprocess.run(["pdftoppm", "-r", "100", "-png", str(path), prefix], check=True)
+        assembled = Image.new("RGB", (760 * 2, 760 * 2), "white")
+        for i in range(4):
+            with Image.open(f"{prefix}-{i+1}.png") as im:
+                x = im.width * (210-193.5)/420
+                y = im.height * (297-193.5)/594
+                tile = im.crop((round(x),round(y),round(im.width-x),round(im.height-y))).convert("RGB")
+                assembled.paste(tile.resize((760,760)), ((i%2)*760,(i//2)*760))
+        return framed(assembled)
+
+
+def model_preview(path, board=None, expected_items=None):
     with ZipFile(path) as archive:
         model = ET.fromstring(archive.read("3D/3dmodel.model"))
         cfg = ET.fromstring(archive.read("Metadata/model_settings.config"))
@@ -65,7 +81,7 @@ def model_preview(path, board=None):
     light_length = hypot(*light)
     faces = []
     items = model.findall("m:build/m:item", NS)
-    assert len(items) == (6 if board else 8)
+    assert len(items) == (expected_items if expected_items is not None else (6 if board else 8))
     for index, item in enumerate(items):
         oid = item.get("objectid")
         mat = list(map(float, item.get("transform").split()))
@@ -131,6 +147,12 @@ def main():
         model_preview(ROOT / "models" / variant / "Pionki-A1-2-kolory.3mf").save(
             OUT / f"{prefix}-3mf.png", optimize=True
         )
+
+    large = ROOT / "print" / "Lap-Lwa-9x9"
+    if large.exists():
+        for stem, name in [("instrukcja-A4.pdf", "instrukcja"), ("plansza-4xA4.pdf", "plansza"), ("kolorowanka-4xA4.pdf", "kolorowanka")]:
+            (shogi_board_preview(large / stem) if name == 'plansza' else pdf_preview(large / stem)).save(OUT / f"9x9-{name}.png", optimize=True)
+        model_preview(ROOT / "models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf", expected_items=20).save(OUT / "9x9-3mf.png", optimize=True)
 
     html = (ROOT / "docs/podglad-3d/pudelko.html").read_text(encoding="utf-8")
     pdf_preview(ROOT / "print/Pudelko/pudelko-A4.pdf").save(OUT / "pudelko-papierowe.png", optimize=True)

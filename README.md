@@ -1,14 +1,18 @@
 # Zwierzoszachy
 
-Krótka gra strategiczna dla dwóch osób. Każdy zaczyna z czterema pionkami na planszy **3 × 4**. Wybierz zwierzaki w **Łap Lwa**, świąteczne pionki w **Łap Mikołaja** albo planety i Rakietę w **Układzie Słonecznym**. Zasady są te same.
+Dwie gry strategiczne dla dwóch osób: kieszonkowa 3 × 4 i pełne shōgi 9 × 9.
 
-## Jak grać
+## Wersja 3 × 4 – mała gra
+
+Każdy zaczyna z czterema pionkami na planszy **3 × 4**. Wybierz zwierzaki w **Łap Lwa**, świąteczne pionki w **Łap Mikołaja** albo planety i Rakietę w **Układzie Słonecznym**. Zasady są te same.
+
+### Jak grać (3 × 4)
 
 1. **Rozstawcie pionki** według obrazka w instrukcji.
 2. **W swojej kolejce** przesuń jeden pionek o jedno pole w kierunku czerwonej kropki albo wystaw wcześniej zbity pionek na puste pole. Gdy wchodzisz na pole zajęte przez pionek rywala, zbijasz go.
 3. **Złap główny pionek rywala**: lwa, Mikołaja albo Słońce. Możesz też doprowadzić swój główny pionek do ostatniego rzędu, jeśli rywal nie może go zbić w następnym ruchu.
 
-## Wybierz wersję do druku
+### Pliki do druku (3 × 4)
 
 Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 100%**. Każda plansza papierowa ma pola 43 × 43 mm: wytnij po grubej ramce (129 × 172 mm), złóż raz między rzędami 2 i 3 (129 × 86 mm) i włóż do papierowego pudełka (132 × 90 mm nominalnie wewnątrz). Wybierz **pionki papierowe albo 3D**.
 
@@ -23,7 +27,7 @@ Kliknij miniaturę, aby otworzyć plik. Do gry wydrukuj **planszę A4 w skali 10
 - **Pionki 3D:** każdy projekt to osiem pionków. Pliki 3MF są edytowalne, bez G-code’u. [Jednokolorowy Łap Lwa](models/Lap-Lwa/Pionki-A1.3mf) · [Jednokolorowy Łap Mikołaja](models/Lap-Mikolaja/Pionki-A1.3mf) · [Jednokolorowy Układ Słoneczny](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Uklad-Sloneczny/Pionki-A1.3mf)
 - **Osobne ilustracje:** [Łap Lwa](art/Lap-Lwa) · [Łap Mikołaja](art/Lap-Mikolaja) · [Układ Słoneczny](art/Uklad-Sloneczny) (SVG i PNG).
 
-## Składana plansza z pudełkiem
+### Składana plansza z pudełkiem (3 × 4)
 
 Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem pionków. Dwie połówki ze zintegrowanym zatrzaskiem i drukowane zawiasy mieszczą się na jednej płycie, bez śrub i kleju.
 
@@ -32,7 +36,27 @@ Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem
 | [![Obracany podgląd planszy–pudełka](docs/previews/pudelko-3mf.png)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/korzec/zwierzoszachy/bb165dd2194405dc2f62dd9a0445fd1d806e60c7/docs/podglad-3d/pudelko.html) | [![Szablon papierowego pudełka](docs/previews/pudelko-papierowe.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/pudelko-A4.pdf) | [![Składana plansza papierowa](docs/previews/plansza-do-pudelka.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/plansza-do-pudelka-A4.pdf) |
 | [Podgląd 3D](https://htmlpreview.github.io/?https://raw.githubusercontent.com/korzec/zwierzoszachy/bb165dd2194405dc2f62dd9a0445fd1d806e60c7/docs/podglad-3d/pudelko.html)<br>[Plik 3MF do druku 3D](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Plansza-Skladana/Zwierzoszachy-Plansza-Pudelko-bez-srub.3mf) · [Montaż i źródła](models/Plansza-Skladana/README.md) | [Pobierz PDF A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/pudelko-A4.pdf)<br>Jedna kartka A4. W środku mieści się plansza i osiem pionków. Skrót zasad na spodzie. | [Pobierz PDF A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Pudelko/plansza-do-pudelka-A4.pdf)<br>Wytnij i złóż raz na pół do 129 × 86 mm. Pola 43 × 43 mm pasują do pionków 40 × 40 mm. Niebieski i zielony rząd startowy. |
 
-Podstawą jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
+## Wersja 9 × 9 – pełna drużyna (shōgi)
+
+Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza: 1 lew, 1 żyrafa, 1 słoń, 2 psy, 2 koty, 2 zające, 2 warchlaki i 9 kurczaków. Obie armie różnią się orientacją, nie kolorem.
+
+- **Plansza:** 387 × 387 mm; pola 43 × 43 mm, pionki bez zmian: 40 × 40 mm (3D: 15 mm wysokości). Dwie A4 nie wystarczą nawet bez marginesów; wydrukuj cztery arkusze A4 w skali 100%, wytnij i sklej taśmą od spodu w układzie 2 × 2. Linia kontrolna na każdym arkuszu ma 50 mm.
+- **Zasady:** mat lwa, zrzutki zbitych pionków, promocja w trzech rzędach przeciwnika. Kropki oznaczają krok o jedno pole, strzałki dowolny zasięg, zając skacze. Mały czarny trójkąt wskazuje przód. Wariant 9 × 9 nie korzysta z małego pudełka 3 × 4.
+- **Pionki papierowe:** cztery A4 – przody i tyły promocji obu drużyn. Pokoloruj, wytnij i naklej tył o tym samym zwierzaku, zachowując wspólny kierunek przodu.
+- **Pionki 3D:** jedna płyta Bambu Lab A1 zawiera kompletną drużynę 20 pionków, więc wydrukuj ją dwukrotnie. Do wyboru modele grawerowane jednokolorowe lub dwukolorowe. Nie zawierają G-code’u.
+
+| Plansza | Instrukcja | Pionki papierowe | Pionki 3D |
+| :---: | :---: | :---: | :---: |
+| [![Cała plansza 9 × 9](docs/previews/9x9-plansza.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/plansza-4xA4.pdf) | [![Instrukcja 9 × 9](docs/previews/9x9-instrukcja.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/instrukcja-A4.pdf) | [![Pionki 9 × 9](docs/previews/9x9-kolorowanka.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/kolorowanka-4xA4.pdf) | [![Model drużyny 9 × 9](docs/previews/9x9-3mf.png)](https://htmlpreview.github.io/?https://raw.githubusercontent.com/korzec/zwierzoszachy/main/docs/podglad-3d/lap-lwa-9x9.html) |
+| [PDF: cztery A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/plansza-4xA4.pdf) | [PDF: zasady i ruchy](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/instrukcja-A4.pdf) | [PDF: cztery A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/kolorowanka-4xA4.pdf) | [3MF: 2 kolory](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf)<br>[3MF: 1 kolor](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Lap-Lwa-9x9/Pionki-A1.3mf) |
+
+[Grafiki SVG i PNG](art/Lap-Lwa-9x9) · [ZIP z grafikami](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/art/Lap-Lwa-9x9/grafiki-SVG-PNG.zip) · [Modele STL](models/Lap-Lwa-9x9)
+
+Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Japan Shogi Association – zasady (PDF)](https://www.shogi.or.jp/event/english-pamphlet.pdf).
+
+---
+
+Podstawą małej wersji jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilustracjami Maiko Fujity. Ilustracje i modele w tym repozytorium opracowano osobno.
 
 [Źródła, budowanie plików i ustawienia druku](docs/BUDOWANIE.md)
 

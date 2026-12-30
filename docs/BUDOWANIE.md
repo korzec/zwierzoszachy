@@ -41,3 +41,7 @@ Podgląd 3D jest w [`docs/podglad-3d/`](podglad-3d). Wszystkie wersje używają 
 Uruchom `python3 tools/build-previews.py`, aby odświeżyć miniatury w `docs/previews/` po podmianie plików w `print/` lub `models/`. PDF-y renderuje Poppler, a widok płyty 3MF powstaje z geometrii modeli i przypisań kolorów. Skrypt nie tnie modeli ani nie zmienia plików do druku.
 
 [Instrukcja polskiego wydawcy „Złapmy lwa!”](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)
+
+## Wersja 9 × 9 (pełne shōgi)
+
+`make shogi9` tworzy planszę 4 × A4 (387 × 387 mm, pola 43 mm), instrukcję 2 × A4, dwustronne papierowe pionki 4 × A4 (40 mm) i oddzielne grafiki SVG/PNG. `make shogi9-models` generuje dodatkowo STL-e i oba edytowalne projekty 3MF z 20 pionkami na płycie A1; wydrukuj tę płytę dwa razy. Zestaw 40 pionków nie mieści się na jednej płycie. Generator: [`src/shogi9.py`](../src/shogi9.py), korzysta z istniejących ilustracji, profili druku i generatora fazowanych pionków. Wyniki w `build/shogi9/print`, `build/shogi9/art` i `build/shogi9/models` publikuj do odpowiednich folderów `Lap-Lwa-9x9`; miniatury odtwarza `tools/build-previews.py`. Nie nadpisuj mniejszych wersji.

@@ -38,8 +38,8 @@ MOVES={'lion':(DIRECTIONS,[]),'giraffe':([],ORTH),'elephant':([],DIAG),'dog':(GO
 NEW={
 'dog':'<path d="M-5 -7 Q0 -10 5 -7 L9 -3 Q12 1 9 7 L5 4 Q3 9 0 9 Q-3 9 -5 4 L-9 7 Q-12 1 -9 -3Z"/><path d="M-3 3 Q0 1 3 3 L0 5Z M0 5v1.5 M-3 7Q-1 8 0 6.5Q1 8 3 7"/><circle cx="-3.8" cy="-1.5" r=".7"/><circle cx="3.8" cy="-1.5" r=".7"/>',
 'cat':'<path d="M-9 0 L-10 -10 L-3 -6 Q0 -8 3 -6 L10 -10 L9 0 Q11 8 0 9 Q-11 8 -9 0Z M-2 3 L0 4.5 L2 3 M0 4.5v2 M-10 2l-3 -1 M-10 4l-3 1 M10 2l3 -1 M10 4l3 1"/><circle cx="-4" cy="-1" r=".8"/><circle cx="4" cy="-1" r=".8"/>',
-'hare':'<path d="M-5 -3 Q-10 -12 -6 -13 Q-2 -13 -1 -5 M2 -5 Q3 -14 7 -13 Q11 -12 6 -3 Q10 0 9 5 Q8 10 0 10 Q-8 10 -9 5 Q-10 0 -5 -3 M-2 4 L0 5.5 L2 4 M0 5.5v2"/><circle cx="-3.5" cy=".5" r=".75"/><circle cx="3.5" cy=".5" r=".75"/>',
-'boar':'<path d="M-8 -4 L-10 -10 L-4 -7 Q0 -9 4 -7 L10 -10 L8 -4 Q11 0 9 5 L7 9 L-7 9 L-9 5 Q-11 0 -8 -4Z M-7 6 L-11 0 L-11 6 Q-9 9 -7 7 M7 6 L11 0 L11 6 Q9 9 7 7"/><ellipse cx="0" cy="4.2" rx="5.5" ry="3.5"/><circle cx="-2" cy="4.2" r=".7"/><circle cx="2" cy="4.2" r=".7"/><circle cx="-4" cy="-1.5" r=".8"/><circle cx="4" cy="-1.5" r=".8"/>'
+'hare':'<path d="M-6 0 Q-9 -4 -12 -11 Q-12.8 -14 -10 -13.5 Q-6.8 -13 -3.6 -6.5 Q-4.8 -11 -3.4 -13.2 Q-1.6 -14.5 .1 -11 Q2 -7.5 1.6 -4.9 Q5 -5.5 7.5 -2.8 Q9.3 -1 11 .1 Q13 1.8 11 3.2 L8.7 4.3 Q8.2 7.5 5.2 9.2 Q.6 12 -5.8 8.2 Q-9 6 -6 0Z M8.8 4.2 Q10 4.4 11 3.2 M-4.9 -6.8 Q-7 -10.8 -9.2 -11.4"/><circle cx="4.9" cy="-1" r=".85"/><path d="M9 1.5l2.2 -.4 M8.9 5.1l3 1" stroke-width=".8"/>',
+'boar':'<path d="M-10 3 L-12.7 1.1 L-12 -2 L-7 -3.8 Q-5.8 -6 -2.5 -6.9 L-2 -11 Q1 -12 4.7 -7.2 L7 -10 L8 -6.6 L11 -7.3 L10.3 -4.2 Q13 -.8 10.9 4.8 Q9.2 9.6 4 10 Q-1 10.6 -4.5 6.5 L-10 5.8 Z M-10 3 L-12 5.8 Q-10.8 8.2 -8.7 6.5 L-7.5 4.5 M-1.7 -8.4 Q0 -7.5 .6 -5.8 M-10.6 -.4l1.1 .4 M-6.5 3 Q-3.3 4 -2.4 3"/><circle cx="-3.7" cy="-2.3" r=".8"/>',
 }
 def face(k):
     if k not in NEW: return character(k)
@@ -50,19 +50,22 @@ def glyph(k, promoted=False, mode='color'):
     move=RED if mode=='color' else '#222222'
     dotfill=move if mode!='paper' else 'none'
     step,slide=MOVES[k] if not promoted else ((DIAG,ORTH) if k=='giraffe' else (ORTH,DIAG) if k=='elephant' else (GOLD,[]))
-    frag=['<g transform="scale(.72)">'+face(k)+'</g>',
-          '<path d="M-7.8 -17.6 L-10.1 -14.2 L-5.5 -14.2Z" fill="#222222"/>']
+    frag=['<g transform="scale(.72)">'+face(k)+'</g>']
     if promoted: frag.append('<path d="M7.9 9.8h3.6 M9.7 8v3.6" fill="none" stroke="#222222" stroke-width="1.3" stroke-linecap="round"/>')
     for x,y in step:
         frag.append(f'<circle cx="{x*14.8}" cy="{y*14.8}" r="1.45" fill="{dotfill}" stroke="{move}" stroke-width=".35"/>')
     for x,y in slide:
-        # At the perimeter, an outward arrow instead of a dot.
+        # Equilateral triangle: tip faces the sliding direction; no orientation mark.
         ux,uy=x/math.hypot(x,y),y/math.hypot(x,y)
         px,py=-uy,ux
-        ex,ey=15.9*x,15.9*y
-        bx,by=ex-3.7*ux,ey-3.7*uy
-        sx,sy=ex-6.0*ux,ey-6.0*uy
-        frag.append(f'<path d="M{sx:.3f} {sy:.3f}L{ex:.3f} {ey:.3f} M{bx+2*px:.3f} {by+2*py:.3f}L{ex:.3f} {ey:.3f}L{bx-2*px:.3f} {by-2*py:.3f}" fill="none" stroke="{move}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        cx,cy=14.8*x,14.8*y
+        side=4.1
+        height=side*math.sqrt(3)/2
+        tip=(cx+ux*height*2/3,cy+uy*height*2/3)
+        base=(cx-ux*height/3,cy-uy*height/3)
+        corners=[tip,(base[0]+px*side/2,base[1]+py*side/2),(base[0]-px*side/2,base[1]-py*side/2)]
+        points=' '.join(f'{xx:.3f},{yy:.3f}' for xx,yy in corners)
+        frag.append(f'<polygon points="{points}" fill="{dotfill}" stroke="{move}" stroke-width=".35" stroke-linejoin="round"/>')
     if k=='hare' and not promoted:
         for x in [-1,1]:
             frag.append(f'<path d="M{x*12.4} -8.7 V-14.7 H{x*16.1}" fill="none" stroke="{move}" stroke-width="1.1" stroke-linecap="round"/><circle cx="{x*16.1}" cy="-14.7" r="1.3" fill="{dotfill}" stroke="{move}" stroke-width=".35"/>')
@@ -146,8 +149,8 @@ def pawns_pdf():
                 rect(c,xx,yy,PIECE,PIECE,'#ffffff',lw=.85)
                 if not back or k in PROMOTED:image(c,k,back,xx,yy,PIECE,mode='paper')
                 else:txt(c,xx+20,yy+20,'bez promocji',7,center=True)
-            txt(c,12,31,'Wytnij po liniach. Przyklej tył tego samego zwierzaka, tak aby znaczniki góry się pokrywały.',8)
-            txt(c,12,23,'Puste kropki oznaczają jedno pole; strzałki – dowolny dystans. Mały trójkąt wskazuje przód.',8)
+            txt(c,12,31,'Wytnij po liniach. Przyklej tył tego samego zwierzaka, aby obie ilustracje miały wspólną górę.',8)
+            txt(c,12,23,'Puste kropki oznaczają jedno pole; trójkąty – dowolny dystans. Góra rysunku wskazuje przód.',8)
             c.showPage()
     c.save()
 
@@ -174,7 +177,7 @@ def rules_pdf():
     c=canvas.Canvas(str(P/'instrukcja-A4.pdf'),pagesize=A4)
     head(c,'Zwierzoszachy 9 × 9','Pełna drużyna • tradycyjne shōgi • 2 graczy • 20 pionków na osobę')
     setup(c,51,160,12)
-    txt(c,105,153,'Ustawienie startowe: widok z góry. Trójkąty obu drużyn skieruj ku rywalowi.',8,center=True)
+    txt(c,105,153,'Ustawienie startowe: widok z góry. Górę rysunków obu drużyn skieruj ku rywalowi.',8,center=True)
     y=143
     for title,s in [
         ('1. Cel','Daj mata lwu rywala: zaatakuj go tak, aby nie miał legalnego ratunku. Nie wolno zostawić własnego lwa pod atakiem. Samo dojście lwa do końca planszy nie wygrywa.'),
@@ -185,7 +188,7 @@ def rules_pdf():
         txt(c,12,y,title,11,True);y-=6;y=para(c,12,y,s,9.7,185,4.4)-4
     txt(c,12,12,'Inspirowane tradycyjnym shōgi i zwierzęcą wersją opisaną na GamesFanatic.pl.',7)
     c.showPage()
-    head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • strzałka = dowolny zasięg • zając = skok • + = promocja')
+    head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • trójkąt = dowolny zasięg • zając = skok • + = promocja')
     desc={
         'lion':'Po jednym polu w każdym kierunku.',
         'giraffe':'Dowolnie w pionie lub poziomie. Po awansie także 1 po skosie.',
@@ -258,3 +261,4 @@ def build_models():
 if __name__=='__main__':
     write_art();board_pdf();pawns_pdf();rules_pdf()
     if '--models' in sys.argv:build_models()
+

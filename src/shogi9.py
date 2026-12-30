@@ -42,9 +42,22 @@ NEW={
 'hare':'<path d="M-6.7 -3.6 Q-10.5 -7.4 -8.9 -11.6 Q-7.8 -14.1 -5.7 -12.4 Q-3.4 -10.4 -2.2 -5.2 Q0 -5.9 2.2 -5.2 Q3.4 -10.4 5.7 -12.4 Q7.8 -14.1 8.9 -11.6 Q10.5 -7.4 6.7 -3.6 Q10.5 -.6 10.1 4.1 Q9.7 9.7 0 10 Q-9.7 9.7 -10.1 4.1 Q-10.5 -.6 -6.7 -3.6Z M-7.1 -10.1 Q-5.7 -8.3 -4.9 -5.3 M7.1 -10.1 Q5.7 -8.3 4.9 -5.3 M0 3.2 V5 M-2.6 5 Q-1.3 6.5 0 5 Q1.3 6.5 2.6 5"/><circle cx="-4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><circle cx="4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><path d="M-1.6 2.7 Q0 1.9 1.6 2.7 Q0 4.4 -1.6 2.7Z" fill="#181817" stroke="none"/>',
 'boar':'<path d="M-12.7 -1.5 Q-9.3 -1.7 -7.5 -4.2 Q-6.1 -6.3 -3.6 -6.4 Q-4.1 -9.2 -1.4 -8.7 Q.4 -8.3 1.7 -6.4 Q6.5 -7.3 10.1 -4.6 Q13.3 -2.4 12.6 1.7 Q12.3 4.5 9.5 5.4 L8.9 7.8 Q8.5 9 6.5 8.9 L5.6 6.2 Q2.6 7.3 -.2 6.6 L-1.2 8.6 Q-1.9 9.6 -3.4 8.8 L-4.1 6.5 Q-5.5 6.3 -6.6 5.5 L-7.5 7.9 Q-8.2 8.7 -9.6 8.1 L-10.1 4.5 Q-10.8 3.9 -12.9 3.4 Q-14.6 2.6 -14.4 .6 Q-14.4 -1.5 -12.7 -1.5Z M12.8 .7 Q15 -1 13.8 -3 Q13 -4 12.6 -3 M-2.1 -7.1 Q-.6 -6.4 -.5 -5.1 M-10.8 3.6 Q-10.3 4.6 -8.9 3.6 M-.2 -3.1 Q3 -4.1 6.7 -3.5 M.6 -.2 Q4.2 -1.4 7.5 -.8"/><circle cx="-6.4" cy="-1.1" r=".9" fill="#181817" stroke="none"/><circle cx="-12.1" cy=".6" r=".65" fill="#181817" stroke="none"/>',
 }
-def face(k):
-    if k not in NEW: return character(k)
-    return '<g fill="none" stroke="#181817" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+NEW[k]+'</g>'
+# The three growing animals change appearance on the promoted face.
+TUSKS='M-11.7 3.1 Q-10.6 1.4 -11.2 -.6 Q-13.1 1.5 -13.1 3.7 Q-12.8 4.4 -11.7 3.1Z M-9.4 4.1 Q-12.5 4.2 -14.5 -1.1 Q-15.2 3.8 -12.9 6 Q-10.9 7.5 -9.4 4.1Z'
+PROMO_NEW={
+'hare':'<path d="M-6.7 -3.6 Q-11 -9.1 -9.9 -15.3 Q-9.3 -18 -6.7 -16.6 Q-3.8 -14 -2.2 -5.2 Q0 -5.9 2.2 -5.2 Q3.8 -14 6.7 -16.6 Q9.3 -18 9.9 -15.3 Q11 -9.1 6.7 -3.6 Q10.5 -.6 10.1 4.1 Q9.7 9.7 0 10 Q-9.7 9.7 -10.1 4.1 Q-10.5 -.6 -6.7 -3.6Z M-8.1 -14.3 Q-6.5 -11 -4.9 -5.3 M8.1 -14.3 Q6.5 -11 4.9 -5.3 M0 3.2 V5 M-2.6 5 Q-1.3 6.5 0 5 Q1.3 6.5 2.6 5"/><circle cx="-4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><circle cx="4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><path d="M-1.6 2.7 Q0 1.9 1.6 2.7 Q0 4.4 -1.6 2.7Z" fill="#181817" stroke="none"/>',
+'boar':'<path d="M-13.1 -1.8 Q-10.5 -2.4 -8.4 -4.9 Q-6.4 -6.4 -4.1 -6.6 Q-4.5 -10.4 -1.2 -9.4 Q.8 -8.8 1.7 -6.9 L3.5 -8.2 L6.1 -6.6 Q10.3 -6.8 12.3 -3.3 Q14.2 .2 11.2 4.6 L9 5.5 L8.8 8.7 H6.1 L5.6 6 Q2.8 7.2 -.2 6.2 L-1.4 9 H-4 L-4.6 6.1 L-6.8 5.4 L-8 8.6 H-10.6 L-10.8 4.7 Q-12.6 4.6 -14 3.1 Q-15.4 1.5 -14.9 -.1 Q-14.7 -1.6 -13.1 -1.8Z M12.4 -.1 Q14.7 -1.1 13.8 -3.4 M-2.6 -8 Q-1.2 -7.6 -.7 -5.7"/><circle cx="-6.8" cy="-1.8" r=".98" fill="#181817" stroke="none"/><circle cx="-12.6" cy=".3" r=".7" fill="#181817" stroke="none"/>',
+}
+def face(k,promoted=False,mode='color'):
+    if promoted and k=='chick':return character('hen')
+    art=PROMO_NEW.get(k) if promoted else None
+    if art is None:art=NEW.get(k)
+    if art is None:return character(k)
+    rendered='<g fill="none" stroke="#181817" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+art+'</g>'
+    if k=='boar' and promoted:
+        tusk_fill='#fff4d7' if mode=='color' else 'none'
+        rendered+=f'<path d="{TUSKS}" fill="{tusk_fill}" stroke="#181817" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'
+    return rendered
 
 # Palette inspired by the photographed 9x9 game: the background families
 # distinguish king, generals, sliders, knight/lance and pawns.
@@ -60,8 +73,15 @@ PALETTE={
 }
 YELLOW='#ffda35'
 
-def color_underlay(k):
+def color_underlay(k,promoted=False):
     tint=PALETTE[k][1]
+    if promoted and k=='chick':
+        outline=ANIMAL_PATHS['hen'].split('Z',1)[0]+'Z'
+        return f'<path d="{outline}" fill="{tint}"/><path d="M-1.0 -10.3 L.2 -11.7 L1.8 -10.1 L3.1 -11.6 L4.8 -9.8 L5.5 -10 L5.6 -7.9 Q2.4 -8.6 -1 -7.8Z" fill="#d95b49"/>'
+    if promoted and k in PROMO_NEW:
+        outline=PROMO_NEW[k].split('d="',1)[1].split('Z',1)[0]+'Z'
+        if k=='boar':return f'<path d="{outline}" fill="#c58e59"/>'
+        return f'<path d="{outline}" fill="{tint}"/>'
     if k in NEW:
         # The first closed outline is the same path as the visible linework.
         outline=NEW[k].split('d="',1)[1].split('Z',1)[0]+'Z'
@@ -96,7 +116,7 @@ def glyph(k, promoted=False, mode='color'):
     scale=.8 if k=='boar' else .72
     frag=[]
     if mode=='color':frag.append(f'<rect x="-20" y="-20" width="40" height="40" fill="{PALETTE[k][0]}"/>')
-    frag.append(f'<g transform="scale({scale})">'+(color_underlay(k) if mode=='color' else '')+face(k)+'</g>')
+    frag.append(f'<g transform="scale({scale})">'+(color_underlay(k,promoted) if mode=='color' else '')+face(k,promoted,mode)+'</g>')
     if promoted: frag.append(promotion_star(mode))
     for x,y in step:
         frag.append(f'<circle cx="{x*14.8}" cy="{y*14.8}" r="1.45" fill="{dotfill}" stroke="{move}" stroke-width=".35"/>')
@@ -196,7 +216,7 @@ def pawns_pdf(mode='paper'):
                 rect(c,xx,yy,PIECE,PIECE,'#ffffff',lw=.85)
                 if not back or k in PROMOTED:image(c,k,back,xx+.25,yy+.25,PIECE-.5,mode=mode)
                 else:txt(c,xx+20,yy+20,'bez promocji',7,center=True)
-            txt(c,12,31,'Wytnij po liniach. Przyklej tył tego samego zwierzaka, aby obie ilustracje miały wspólną górę.',8)
+            txt(c,12,31,'Wytnij po liniach. Przyklej tył z tej samej pozycji na drugim arkuszu; zachowaj wspólną górę rysunków.',8)
             txt(c,12,23,'Kropka: 1 pole. Trójkąt: dowolny zasięg. Gwiazdka: promocja. Góra rysunku wskazuje przód.',8)
             c.showPage()
     c.save()
@@ -242,9 +262,9 @@ def rules_pdf():
         'elephant':'Dowolnie po skosie. Po awansie także 1 prosto.',
         'dog':'1 pole prosto lub po skosie do przodu.',
         'cat':'1 pole po skosie w każdą stronę albo prosto do przodu. Awans: jak pies.',
-        'hare':'2 pola naprzód i 1 w bok; może przeskoczyć inne figury. Awans: jak pies.',
-        'boar':'Dowolnie prosto do przodu. Awans: jak pies.',
-        'chick':'1 pole prosto do przodu (również bicie). Awans: jak pies.'}
+        'hare':'2 pola naprzód i 1 w bok; przeskakuje figury. Awans: dłuższe uszy, ruchy psa.',
+        'boar':'Dowolnie prosto do przodu. Awans: dzik z kłami, ruchy psa.',
+        'chick':'1 pole prosto do przodu (również bicie). Awans: kura, ruchy psa.'}
     for i,k in enumerate(KEYS):
         yy=240-i*26
         image(c,k,False,12,yy,24)
@@ -308,6 +328,7 @@ def build_models():
 if __name__=='__main__':
     write_art();board_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
+
 
 
 

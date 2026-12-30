@@ -43,7 +43,7 @@ NEW={
 'boar':'<path d="M-12.7 -1.5 Q-9.3 -1.7 -7.5 -4.2 Q-6.1 -6.3 -3.6 -6.4 Q-4.1 -9.2 -1.4 -8.7 Q.4 -8.3 1.7 -6.4 Q6.5 -7.3 10.1 -4.6 Q13.3 -2.4 12.6 1.7 Q12.3 4.5 9.5 5.4 L8.9 7.8 Q8.5 9 6.5 8.9 L5.6 6.2 Q2.1 7.1 -1.8 6.1 L-2.7 8.5 Q-3.4 9.2 -4.8 8.6 L-5.1 5.8 Q-8.8 5.3 -10.1 4.5 Q-10.8 3.9 -12.9 3.4 Q-14.6 2.6 -14.4 .6 Q-14.4 -1.5 -12.7 -1.5Z M12.8 .7 Q15 -1 13.8 -3 Q13 -4 12.6 -3 M-2.1 -7.1 Q-.6 -6.4 -.5 -5.1 M-10.8 3.6 Q-10.3 4.6 -8.9 3.6 M-.2 -3.1 Q3 -4.1 6.7 -3.5 M.6 -.2 Q4.2 -1.4 7.5 -.8"/><circle cx="-6.4" cy="-1.1" r=".9" fill="#181817" stroke="none"/><circle cx="-12.1" cy=".6" r=".65" fill="#181817" stroke="none"/>',
 }
 # The three growing animals change appearance on the promoted face.
-TUSKS='M-11.7 3.1 Q-10.6 1.4 -11.2 -.6 Q-13.1 1.5 -13.1 3.7 Q-12.8 4.4 -11.7 3.1Z M-9.4 4.1 Q-12.5 4.2 -14.5 -1.1 Q-15.2 3.8 -12.9 6 Q-10.9 7.5 -9.4 4.1Z'
+TUSK='M-11.7 3.1 Q-10.6 1.4 -11.2 -.6 Q-13.1 1.5 -13.1 3.7 Q-12.8 4.4 -11.7 3.1Z'
 PROMO_NEW={
 'hare':'<path d="M-6.7 -3.6 Q-11 -9.1 -9.9 -15.3 Q-9.3 -18 -6.7 -16.6 Q-3.8 -14 -2.2 -5.2 Q0 -5.9 2.2 -5.2 Q3.8 -14 6.7 -16.6 Q9.3 -18 9.9 -15.3 Q11 -9.1 6.7 -3.6 Q10.5 -.6 10.1 4.1 Q9.7 9.7 0 10 Q-9.7 9.7 -10.1 4.1 Q-10.5 -.6 -6.7 -3.6Z M-8.1 -14.3 Q-6.5 -11 -4.9 -5.3 M8.1 -14.3 Q6.5 -11 4.9 -5.3 M0 3.2 V5 M-2.6 5 Q-1.3 6.5 0 5 Q1.3 6.5 2.6 5"/><circle cx="-4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><circle cx="4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><path d="M-1.6 2.7 Q0 1.9 1.6 2.7 Q0 4.4 -1.6 2.7Z" fill="#181817" stroke="none"/>',
 'boar':'<path d="M-13.1 -1.8 Q-10.5 -2.4 -8.4 -4.9 Q-6.4 -6.4 -4.1 -6.6 Q-4.5 -10.4 -1.2 -9.4 Q.8 -8.8 1.7 -6.9 L3.5 -8.2 L6.1 -6.6 Q10.3 -6.8 12.3 -3.3 Q14.2 .2 11.2 4.6 L9 5.5 L8.8 8.7 H6.1 L5.6 6 Q2.1 7.2 -2.1 6.2 L-3.3 8.6 H-5.9 L-6.1 5.7 Q-9.4 5.4 -10.8 4.7 Q-12.6 4.6 -14 3.1 Q-15.4 1.5 -14.9 -.1 Q-14.7 -1.6 -13.1 -1.8Z M12.4 -.1 Q14.7 -1.1 13.8 -3.4 M-2.6 -8 Q-1.2 -7.6 -.7 -5.7"/><circle cx="-6.8" cy="-1.8" r=".98" fill="#181817" stroke="none"/><circle cx="-12.6" cy=".3" r=".7" fill="#181817" stroke="none"/>',
@@ -56,7 +56,7 @@ def face(k,promoted=False,mode='color'):
     rendered='<g fill="none" stroke="#181817" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+art+'</g>'
     if k=='boar' and promoted:
         tusk_fill='#fff4d7' if mode=='color' else 'none'
-        rendered+=f'<path d="{TUSKS}" fill="{tusk_fill}" stroke="#181817" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'
+        rendered+=f'<path d="{TUSK}" fill="{tusk_fill}" stroke="#181817" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>'
     return rendered
 
 # Palette inspired by the photographed 9x9 game: the background families
@@ -277,7 +277,7 @@ def rules_pdf():
         'dog':'1 pole prosto lub po skosie do przodu.',
         'cat':'1 pole po skosie w każdą stronę albo prosto do przodu. Awans: jak pies.',
         'hare':'Białe kropki pokazują skok do czerwonej: 2 pola naprzód i 1 w bok. Awans: dłuższe uszy, ruchy psa.',
-        'boar':'Dowolnie prosto do przodu. Awans: dzik z kłami, ruchy psa.',
+        'boar':'Dowolnie prosto do przodu. Awans: dzik z kłem, ruchy psa.',
         'chick':'1 pole prosto do przodu (również bicie). Awans: kura, ruchy psa.'}
     for i,k in enumerate(KEYS):
         yy=240-i*26

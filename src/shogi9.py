@@ -134,7 +134,13 @@ def glyph(k, promoted=False, mode='color'):
         frag.append(f'<polygon points="{points}" fill="{dotfill}" stroke="{move}" stroke-width=".35" stroke-linejoin="round"/>')
     if k=='hare' and not promoted:
         for x in [-1,1]:
-            frag.append(f'<path d="M{x*12.4} -8.7 V-14.7 H{x*16.1}" fill="none" stroke="{move}" stroke-width="1.1" stroke-linecap="round"/><circle cx="{x*16.1}" cy="-14.7" r="1.3" fill="{dotfill}" stroke="{move}" stroke-width=".35"/>')
+            # Three equal-size guide dots; the solid outer dot is the landing square.
+            for y in (-8.4,-11.65,-14.9):
+                if mode=='color':
+                    frag.append(f'<circle cx="{x*12.4}" cy="{y}" r="1.475" fill="#ffffff" stroke="none"/>')
+                else:
+                    frag.append(f'<circle cx="{x*12.4}" cy="{y}" r="1.1" fill="none" stroke="{move}" stroke-width=".75"/>')
+            frag.append(f'<circle cx="{x*16.1}" cy="-14.9" r="1.475" fill="{move}" stroke="none"/>')
     return ''.join(frag)
 
 def write_art():
@@ -263,14 +269,14 @@ def rules_pdf():
     txt(c,12,12,'Inspiracja:',7)
     link(c,26,12,'Złapmy Lwa! Pełna drużyna – GamesFanatic.pl','https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/',7)
     c.showPage()
-    head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • trójkąt = dowolny zasięg • zając = skok • gwiazdka = promocja')
+    head(c,'Jak poruszają się zwierzęta?','Czerwona kropka = cel • trójkąt = dowolny zasięg • gwiazdka = promocja')
     desc={
         'lion':'Po jednym polu w każdym kierunku.',
         'giraffe':'Dowolnie w pionie lub poziomie. Po awansie także 1 po skosie.',
         'elephant':'Dowolnie po skosie. Po awansie także 1 prosto.',
         'dog':'1 pole prosto lub po skosie do przodu.',
         'cat':'1 pole po skosie w każdą stronę albo prosto do przodu. Awans: jak pies.',
-        'hare':'2 pola naprzód i 1 w bok; przeskakuje figury. Awans: dłuższe uszy, ruchy psa.',
+        'hare':'Białe kropki pokazują skok do czerwonej: 2 pola naprzód i 1 w bok. Awans: dłuższe uszy, ruchy psa.',
         'boar':'Dowolnie prosto do przodu. Awans: dzik z kłami, ruchy psa.',
         'chick':'1 pole prosto do przodu (również bicie). Awans: kura, ruchy psa.'}
     for i,k in enumerate(KEYS):

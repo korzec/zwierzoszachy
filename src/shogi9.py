@@ -39,8 +39,8 @@ MOVES={'lion':(DIRECTIONS,[]),'giraffe':([],ORTH),'elephant':([],DIAG),'dog':(GO
 NEW={
 'dog':'<path d="M-5 -7 Q0 -10 5 -7 L9 -3 Q12 1 9 7 L5 4 Q3 9 0 9 Q-3 9 -5 4 L-9 7 Q-12 1 -9 -3Z"/><path d="M-3 3 Q0 1 3 3 L0 5Z M0 5v1.5 M-3 7Q-1 8 0 6.5Q1 8 3 7"/><circle cx="-3.8" cy="-1.5" r=".7"/><circle cx="3.8" cy="-1.5" r=".7"/>',
 'cat':'<path d="M-9 0 L-10 -10 L-3 -6 Q0 -8 3 -6 L10 -10 L9 0 Q11 8 0 9 Q-11 8 -9 0Z M-2 3 L0 4.5 L2 3 M0 4.5v2 M-10 2l-3 -1 M-10 4l-3 1 M10 2l3 -1 M10 4l3 1"/><circle cx="-4" cy="-1" r=".8"/><circle cx="4" cy="-1" r=".8"/>',
-'hare':'<path d="M-6.1 -3.6 Q-11.4 -9.6 -8.4 -12.4 Q-5.9 -14.5 -1.8 -5.5 Q-3.9 -11.4 -1.1 -13 Q1.8 -14.1 3.6 -5.7 Q7.1 -5.9 9.5 -2.5 Q11.5 -1.1 12 .6 Q12.5 2.1 10.4 2.8 L8.6 3.2 Q7.6 8.8 1.2 9.7 Q-6.7 10.6 -8.2 4.8 Q-9 -.5 -6.1 -3.6Z M-6.8 -10.1 Q-4.7 -8.5 -3.4 -5.4 M8.9 4.9 Q7.5 5.7 6.5 4.8"/><circle cx="5.5" cy="-1.4" r="1.02" fill="#181817" stroke="none"/><circle cx="10" cy=".4" r=".65" fill="#181817" stroke="none"/>',
-'boar':'<path d="M-7.5 -3.9 Q-6.2 -5.4 -3.5 -6.4 Q-3.7 -11 .1 -9.7 Q2.5 -9 3.6 -6.2 Q10.9 -5.8 11 1.5 Q11.1 8.8 3.2 9.9 Q-3.6 10.3 -7.2 5.2 L-10.2 4.7 Q-13 4.4 -13 1.6 Q-13 -1.1 -10.3 -1.6 L-8.7 -2.1 Q-8.4 -3.1 -7.5 -3.9Z M-10.6 4.3 Q-11.6 6 -9.9 6.1 Q-8.2 6 -7.5 3.9 M-.9 -8.5 Q.8 -7.9 1.2 -5.4 M-6.4 5.4 Q-4.7 6.4 -3.3 5.3"/><circle cx="-4.5" cy="-1.8" r="1" fill="#181817" stroke="none"/><circle cx="-10.5" cy="1.1" r=".9" fill="#181817" stroke="none"/>',
+'hare':'<path d="M-6.7 -3.6 Q-10.5 -7.4 -8.9 -11.6 Q-7.8 -14.1 -5.7 -12.4 Q-3.4 -10.4 -2.2 -5.2 Q0 -5.9 2.2 -5.2 Q3.4 -10.4 5.7 -12.4 Q7.8 -14.1 8.9 -11.6 Q10.5 -7.4 6.7 -3.6 Q10.5 -.6 10.1 4.1 Q9.7 9.7 0 10 Q-9.7 9.7 -10.1 4.1 Q-10.5 -.6 -6.7 -3.6Z M-7.1 -10.1 Q-5.7 -8.3 -4.9 -5.3 M7.1 -10.1 Q5.7 -8.3 4.9 -5.3 M0 3.2 V5 M-2.6 5 Q-1.3 6.5 0 5 Q1.3 6.5 2.6 5"/><circle cx="-4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><circle cx="4.1" cy=".1" r="1.13" fill="#181817" stroke="none"/><path d="M-1.6 2.7 Q0 1.9 1.6 2.7 Q0 4.4 -1.6 2.7Z" fill="#181817" stroke="none"/>',
+'boar':'<path d="M-12.7 -1.5 Q-9.3 -1.7 -7.5 -4.2 Q-6.1 -6.3 -3.6 -6.4 Q-4.1 -9.2 -1.4 -8.7 Q.4 -8.3 1.7 -6.4 Q6.5 -7.3 10.1 -4.6 Q13.3 -2.4 12.6 1.7 Q12.3 4.5 9.5 5.4 L8.9 7.8 Q8.5 9 6.5 8.9 L5.6 6.2 Q2.6 7.3 -.2 6.6 L-1.2 8.6 Q-1.9 9.6 -3.4 8.8 L-4.1 6.5 Q-5.5 6.3 -6.6 5.5 L-7.5 7.9 Q-8.2 8.7 -9.6 8.1 L-10.1 4.5 Q-10.8 3.9 -12.9 3.4 Q-14.6 2.6 -14.4 .6 Q-14.4 -1.5 -12.7 -1.5Z M12.8 .7 Q15 -1 13.8 -3 Q13 -4 12.6 -3 M-2.1 -7.1 Q-.6 -6.4 -.5 -5.1 M-10.8 3.6 Q-10.3 4.6 -8.9 3.6 M-.2 -3.1 Q3 -4.1 6.7 -3.5 M.6 -.2 Q4.2 -1.4 7.5 -.8"/><circle cx="-6.4" cy="-1.1" r=".9" fill="#181817" stroke="none"/><circle cx="-12.1" cy=".6" r=".65" fill="#181817" stroke="none"/>',
 }
 def face(k):
     if k not in NEW: return character(k)
@@ -93,7 +93,7 @@ def glyph(k, promoted=False, mode='color'):
     move=RED if mode=='color' else '#222222'
     dotfill=move if mode!='paper' else 'none'
     step,slide=MOVES[k] if not promoted else ((DIAG,ORTH) if k=='giraffe' else (ORTH,DIAG) if k=='elephant' else (GOLD,[]))
-    scale=.72
+    scale=.8 if k=='boar' else .72
     frag=[]
     if mode=='color':frag.append(f'<rect x="-20" y="-20" width="40" height="40" fill="{PALETTE[k][0]}"/>')
     frag.append(f'<g transform="scale({scale})">'+(color_underlay(k) if mode=='color' else '')+face(k)+'</g>')
@@ -308,6 +308,7 @@ def build_models():
 if __name__=='__main__':
     write_art();board_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
+
 
 
 

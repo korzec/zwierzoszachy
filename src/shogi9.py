@@ -134,6 +134,11 @@ def glyph(k, promoted=False, mode='color'):
         frag.append(f'<polygon points="{points}" fill="{dotfill}" stroke="{move}" stroke-width=".35" stroke-linejoin="round"/>')
     if k=='hare' and not promoted:
         for x in [-1,1]:
+            # Paper color-in version: all four circles match the other figures.
+            if mode=='paper':
+                for xx,y in [(x*12.4,-7.9),(x*12.4,-11.4),(x*12.4,-14.9),(x*16.1,-14.9)]:
+                    frag.append(f'<circle cx="{xx}" cy="{y}" r="1.45" fill="none" stroke="{move}" stroke-width=".35"/>')
+                continue
             # Three equal-size guide dots; the solid outer dot is the landing square.
             for y in (-8.4,-11.65,-14.9):
                 if mode=='color':

@@ -159,6 +159,13 @@ def col(x):return HexColor(x)
 def txt(c,x,y,s,size=10,b=False,center=False,color=INK):
     c.setFont('DB' if b else 'D',size);c.setFillColor(col(color))
     (c.drawCentredString if center else c.drawString)(x*mm,y*mm,s)
+def link(c,x,y,label,url,size=8):
+    txt(c,x,y,label,size,color='#155a9c')
+    width=pdfmetrics.stringWidth(label,'D',size)
+    c.setStrokeColor(col('#155a9c'));c.setLineWidth(.45)
+    c.line(x*mm,y*mm-1,x*mm+width,y*mm-1)
+    c.linkURL(url,(x*mm,y*mm-2,x*mm+width,y*mm+size),relative=0,thickness=0)
+
 def head(c,title,sub):
     txt(c,12,281,title,21,True);txt(c,12,272,sub,10)
 def rect(c,x,y,w,h,fill,stroke=INK,lw=.65):
@@ -253,7 +260,8 @@ def rules_pdf():
         ('4. Zrzutka','Zbitą figurę wystaw niepromowaną, przodem ku rywalowi. Nie wystawiaj na pole, z którego nie mogłaby nigdy ruszyć. Nie możesz mieć dwóch swoich niepromowanych kurczaków w jednej kolumnie ani dać mata samą zrzutką kurczaka.'),
         ('5. Remis','Czterokrotne powtórzenie identycznej pozycji zwykle kończy grę remisem; przy nieustannym szachu przegrywa szachujący. W profesjonalnym shōgi obowiązują także szczególne zasady impasu.')]:
         txt(c,12,y,title,11,True);y-=6;y=para(c,12,y,s,9.7,185,4.4)-4
-    txt(c,12,12,'Inspirowane tradycyjnym shōgi i zwierzęcą wersją opisaną na GamesFanatic.pl.',7)
+    txt(c,12,12,'Inspiracja:',7)
+    link(c,26,12,'Złapmy Lwa! Pełna drużyna – GamesFanatic.pl','https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/',7)
     c.showPage()
     head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • trójkąt = dowolny zasięg • zając = skok • gwiazdka = promocja')
     desc={
@@ -272,7 +280,8 @@ def rules_pdf():
         txt(c,65,yy+17,f'{NAMES[k]}  × {COUNT[k]} / gracza',11,True)
         para(c,65,yy+10,desc[k],9,132,4.5)
     txt(c,12,26,'Tylko zając przeskakuje. Pozostałe figury nie mogą przechodzić przez inne pionki.',8.5)
-    txt(c,12,17,'Źródło zasad: Japan Shogi Association • shogi.or.jp/event/english-pamphlet.pdf',8)
+    txt(c,12,17,'Źródło zasad:',8)
+    link(c,34,17,'Japan Shogi Association • shogi.or.jp/event/english-pamphlet.pdf','https://www.shogi.or.jp/event/english-pamphlet.pdf',8)
     c.showPage();c.save()
 
 def build_models():

@@ -17,6 +17,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from artwork import character, svg
+from animal_art import PATHS as ANIMAL_PATHS
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'build'/'shogi9'
@@ -38,21 +39,65 @@ MOVES={'lion':(DIRECTIONS,[]),'giraffe':([],ORTH),'elephant':([],DIAG),'dog':(GO
 NEW={
 'dog':'<path d="M-5 -7 Q0 -10 5 -7 L9 -3 Q12 1 9 7 L5 4 Q3 9 0 9 Q-3 9 -5 4 L-9 7 Q-12 1 -9 -3Z"/><path d="M-3 3 Q0 1 3 3 L0 5Z M0 5v1.5 M-3 7Q-1 8 0 6.5Q1 8 3 7"/><circle cx="-3.8" cy="-1.5" r=".7"/><circle cx="3.8" cy="-1.5" r=".7"/>',
 'cat':'<path d="M-9 0 L-10 -10 L-3 -6 Q0 -8 3 -6 L10 -10 L9 0 Q11 8 0 9 Q-11 8 -9 0Z M-2 3 L0 4.5 L2 3 M0 4.5v2 M-10 2l-3 -1 M-10 4l-3 1 M10 2l3 -1 M10 4l3 1"/><circle cx="-4" cy="-1" r=".8"/><circle cx="4" cy="-1" r=".8"/>',
-'hare':'<path d="M-10.7 5.9 Q-14 6.6 -13.8 3.5 Q-13.5 .9 -10.6 1.6 M-10.5 6.1 Q-13 2.9 -10.1 -.7 Q-7.8 -3.9 -3.2 -2.8 Q-1.3 -4.7 1.3 -5.2 Q-1.4 -9 -2.3 -12.3 Q-2.8 -14  -.6 -13.6 Q2.3 -13 4.6 -6.2 Q4.5 -10.6 6.3 -12.8 Q7.9 -14.2 8.1 -10.8 Q8.5 -7.4 7.2 -4.4 Q9.4 -3.2 10.6 -1.6 L13 -.7 Q14.1 .6 12.2 2.1 L9.9 2.5 Q8.7 4.9 6 5.2 L7.3 8.3 Q8 10.1 6.4 10.4 L3.5 10.4 Q2.8 12 -1.2 12.2 L-8.2 12.2 Q-10.1 11.9 -9.1 10.3 L-5.4 8.8 Q-9.4 8.6 -10.5 6.1 Z M-4.9 8.9 Q-1.6 8.7 -.8 6.1 Q0 2.4 -3 1.2 M4.5 5.9 L4.2 8.5 M9.9 2.5 Q11.1 2.8 12.2 2.1 M.2 -11.2 L2.4 -6.6"/><circle cx="8.1" cy="-1.4" r=".78"/>',
-'boar':'<path d="M-8.1 -4.1 L-7.6 -8.2 Q-5 -10.4 -2.8 -6.4 L-.7 -8.5 L1.4 -6.9 L3.8 -8.1 L5.3 -6.6 Q11.1 -6.1 11.4 -1.4 Q13.1 2.1 9.3 5 L8.3 9.4 L5.8 9.4 L5.4 5.5 Q1.2 7.1 -3.3 5.5 L-4.5 9.4 L-7 9.4 L-7.5 4.9 Q-10.5 4.4 -11.5 2 L-14 1.7 L-14 -1.7 L-10.3 -2.5 Q-9.3 -3.5 -8.1 -4.1 Z M-13.9 -1.7 L-13.9 1.7 M-11.1 2.4 L-12.5 4.9 Q-10.7 6.2 -9 3.3 M-7.1 -7 Q-5.8 -7.1 -5 -5.4 M-3.1 5.6 L-2.2 8.6 L-.2 8.6 L.4 6.4 M2.7 6.1 L3.3 8.6 L5.1 8.6 M11.4 -1.4 Q15 -2.2 14.2 -5 Q13.7 -6.5 12.8 -5.6 Q12 -4.6 13.3 -4.5"/><circle cx="-7.1" cy="-1.9" r=".8"/>',
+'hare':'<path d="M-6.1 -3.6 Q-11.4 -9.6 -8.4 -12.4 Q-5.9 -14.5 -1.8 -5.5 Q-3.9 -11.4 -1.1 -13 Q1.8 -14.1 3.6 -5.7 Q7.1 -5.9 9.5 -2.5 Q11.5 -1.1 12 .6 Q12.5 2.1 10.4 2.8 L8.6 3.2 Q7.6 8.8 1.2 9.7 Q-6.7 10.6 -8.2 4.8 Q-9 -.5 -6.1 -3.6Z M-6.8 -10.1 Q-4.7 -8.5 -3.4 -5.4 M8.9 4.9 Q7.5 5.7 6.5 4.8"/><circle cx="5.5" cy="-1.4" r="1.02" fill="#181817" stroke="none"/><circle cx="10" cy=".4" r=".65" fill="#181817" stroke="none"/>',
+'boar':'<path d="M-7.5 -3.9 Q-6.2 -5.4 -3.5 -6.4 Q-3.7 -11 .1 -9.7 Q2.5 -9 3.6 -6.2 Q10.9 -5.8 11 1.5 Q11.1 8.8 3.2 9.9 Q-3.6 10.3 -7.2 5.2 L-10.2 4.7 Q-13 4.4 -13 1.6 Q-13 -1.1 -10.3 -1.6 L-8.7 -2.1 Q-8.4 -3.1 -7.5 -3.9Z M-10.6 4.3 Q-11.6 6 -9.9 6.1 Q-8.2 6 -7.5 3.9 M-.9 -8.5 Q.8 -7.9 1.2 -5.4 M-6.4 5.4 Q-4.7 6.4 -3.3 5.3"/><circle cx="-4.5" cy="-1.8" r="1" fill="#181817" stroke="none"/><circle cx="-10.5" cy="1.1" r=".9" fill="#181817" stroke="none"/>',
 }
 def face(k):
     if k not in NEW: return character(k)
     return '<g fill="none" stroke="#181817" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+NEW[k]+'</g>'
+
+# Palette inspired by the photographed 9x9 game: the background families
+# distinguish king, generals, sliders, knight/lance and pawns.
+PALETTE={
+    'lion':('#ee9caa','#f9d34f'),
+    'dog':('#f4b36b','#f8d879'),
+    'cat':('#f4b36b','#f9da78'),
+    'elephant':('#bca1d8','#e6e4ea'),
+    'giraffe':('#bca1d8','#f9d34c'),
+    'boar':('#89cee2','#f2ab62'),
+    'hare':('#89cee2','#f1b9d3'),
+    'chick':('#c9dc7a','#f7d43d'),
+}
+YELLOW='#ffda35'
+
+def color_underlay(k):
+    tint=PALETTE[k][1]
+    if k in NEW:
+        # The first closed outline is the same path as the visible linework.
+        outline=NEW[k].split('d="',1)[1].split('Z',1)[0]+'Z'
+        return f'<path d="{outline}" fill="{tint}"/>'
+    if k in ('lion','chick'):
+        outline=ANIMAL_PATHS[k].split('Z',1)[0]+'Z'
+        base=f'<path d="{outline}" fill="{tint if k=="chick" else "#e6a847"}"/>'
+        if k=='lion':base+='<circle cx="0" cy="0" r="8.5" fill="#f9d34f"/>'
+        return base
+    if k=='giraffe':
+        return '<g transform="scale(-1 1)" fill="'+tint+'"><path d="M-4.5 -4.28 Q-1.72 -6.9 1.94 -6.45 Q4.4 -6.17 5.65 -4.42 Q6.55 -3.07 6.72 -1.42 Q10.28 -1.45 11.07 .17 Q11.87 1.9 10.14 2.95 Q8.49 3.94 4.36 3.35 Q3.77 3.95 3.08 4.25 L2.87 10.53 H-4.6 L-4.45 2.16 Q-6.22 .63 -5.85 -2.4 Z"/><path d="M-4.5 -4.28 L-8.08 -6.03 L-11.32 -6.22 L-9.94 -3.75 L-7.84 -2.91 L-5.87 -3.21 Z M5.65 -4.42 L8.27 -6.36 L10.5 -6.5 L9.7 -4.54 L6.57 -3.33Z"/></g>'
+    if k=='elephant':
+        return '<g transform="scale(-1 1)" fill="'+tint+'"><path d="M-6.1 -6.5 L-9.4 -8 L-11.9 -6.2 L-12.5 -3.2 L-11.3 .8 L-9.45 2.45 L-7.9 1.4Z"/><path d="M4.6 -6.15 Q1.55 -8.65 -2.05 -8.05 Q-5.8 -7.55 -7.55 -4.5 Q-8.47 -2.75 -8.05 -.55 L-8.07 3.75 Q-8.13 5.63 -9.61 5.72 Q-11.01 5.77 -11.42 4.27 Q-13.35 4.45 -13.1 6.46 Q-12.64 9.02 -9.92 9.52 Q-6.69 10.1 -5.33 7.65 Q-4.48 6.1 -4.67 3.76 Q-1.6 5.35 1.45 3.86 Q3.01 3.1 3.66 1.9Z"/><path d="M2.8 -4.7 Q4.56 -7.27 8.44 -8.04 L11.38 -6.57 L12.34 -3.34 L11.65 .69 L9.52 4.18 L6.44 5.18 L4.27 3.82 Q3.07 2.8 2.76 .99Z"/></g>'
+    return ''
+
+def promotion_star(mode):
+    cx,cy=9.7,9.8
+    points=[]
+    for i in range(10):
+        a=-math.pi/2+i*math.pi/5
+        r=2.5 if i%2==0 else 1.14
+        points.append(f'{cx+r*math.cos(a):.3f},{cy+r*math.sin(a):.3f}')
+    fill=YELLOW if mode=='color' else 'none' if mode=='paper' else '#222222'
+    stroke='#6f561b' if mode=='color' else '#222222'
+    return f'<polygon points="{" ".join(points)}" fill="{fill}" stroke="{stroke}" stroke-width=".35" stroke-linejoin="round"/>'
 
 def glyph(k, promoted=False, mode='color'):
     assert not promoted or k in PROMOTED
     move=RED if mode=='color' else '#222222'
     dotfill=move if mode!='paper' else 'none'
     step,slide=MOVES[k] if not promoted else ((DIAG,ORTH) if k=='giraffe' else (ORTH,DIAG) if k=='elephant' else (GOLD,[]))
-    scale=.8 if k in ('hare','boar') else .72
-    frag=[f'<g transform="scale({scale})">'+face(k)+'</g>']
-    if promoted: frag.append('<path d="M7.9 9.8h3.6 M9.7 8v3.6" fill="none" stroke="#222222" stroke-width="1.3" stroke-linecap="round"/>')
+    scale=.72
+    frag=[]
+    if mode=='color':frag.append(f'<rect x="-20" y="-20" width="40" height="40" fill="{PALETTE[k][0]}"/>')
+    frag.append(f'<g transform="scale({scale})">'+(color_underlay(k) if mode=='color' else '')+face(k)+'</g>')
+    if promoted: frag.append(promotion_star(mode))
     for x,y in step:
         frag.append(f'<circle cx="{x*14.8}" cy="{y*14.8}" r="1.45" fill="{dotfill}" stroke="{move}" stroke-width=".35"/>')
     for x,y in slide:
@@ -138,20 +183,21 @@ def image(c,k,p,x,y,size,mode='color',rot=0):
     c.restoreState()
 army=[k for k in KEYS for i in range(COUNT[k])]
 assert len(army)==20
-def pawns_pdf():
-    c=canvas.Canvas(str(P/'kolorowanka-4xA4.pdf'),pagesize=A4)
+def pawns_pdf(mode='paper'):
+    filename='pionki-kolor-4xA4.pdf' if mode=='color' else 'kolorowanka-4xA4.pdf'
+    c=canvas.Canvas(str(P/filename),pagesize=A4)
     for player in (1,2):
         for back in (False,True):
-            head(c,f'Pionki 9 × 9 • gracz {player}',('TYŁY PROMOCJI' if back else 'PRZODY')+'  •  40 × 40 mm  •  Drukuj 100%')
+            head(c,f'Pionki 9 × 9 • gracz {player}',('TYŁY PROMOCJI' if back else 'PRZODY')+(' • KOLOR' if mode=='color' else ' • KOLOROWANKA')+'  •  40 × 40 mm  •  Drukuj 100%')
             x,y=25,47
             # Same slot order on separate sheets; cut individually and glue matching backs.
             for i,k in enumerate(army):
                 r,j=divmod(i,4);xx=x+j*PIECE;yy=y+(4-r)*PIECE
                 rect(c,xx,yy,PIECE,PIECE,'#ffffff',lw=.85)
-                if not back or k in PROMOTED:image(c,k,back,xx,yy,PIECE,mode='paper')
+                if not back or k in PROMOTED:image(c,k,back,xx+.25,yy+.25,PIECE-.5,mode=mode)
                 else:txt(c,xx+20,yy+20,'bez promocji',7,center=True)
             txt(c,12,31,'Wytnij po liniach. Przyklej tył tego samego zwierzaka, aby obie ilustracje miały wspólną górę.',8)
-            txt(c,12,23,'Puste kropki oznaczają jedno pole; trójkąty – dowolny dystans. Góra rysunku wskazuje przód.',8)
+            txt(c,12,23,'Kropka: 1 pole. Trójkąt: dowolny zasięg. Gwiazdka: promocja. Góra rysunku wskazuje przód.',8)
             c.showPage()
     c.save()
 
@@ -183,13 +229,13 @@ def rules_pdf():
     for title,s in [
         ('1. Cel','Daj mata lwu rywala: zaatakuj go tak, aby nie miał legalnego ratunku. Nie wolno zostawić własnego lwa pod atakiem. Samo dojście lwa do końca planszy nie wygrywa.'),
         ('2. Tura','Przesuń jedną figurę zgodnie z jej ruchem albo wystaw wcześniej zbitą figurę na puste pole. Na polu rywala zbijasz jego figurę i odkładasz ją obok planszy na swoją stronę.'),
-        ('3. Promocja','Gdy ruch zaczyna się lub kończy w trzech ostatnich rzędach (strefa rywala), figurę z tyłem + można odwrócić. Kurczak i warchlak na ostatnim rzędzie oraz zając na dwóch ostatnich muszą awansować. Lew i pies nie awansują.'),
+        ('3. Promocja','Gdy ruch zaczyna się lub kończy w trzech ostatnich rzędach (strefa rywala), figurę z gwiazdką na odwrocie można odwrócić. Kurczak i warchlak na ostatnim rzędzie oraz zając na dwóch ostatnich muszą awansować. Lew i pies nie awansują.'),
         ('4. Zrzutka','Zbitą figurę wystaw niepromowaną, przodem ku rywalowi. Nie wystawiaj na pole, z którego nie mogłaby nigdy ruszyć. Nie możesz mieć dwóch swoich niepromowanych kurczaków w jednej kolumnie ani dać mata samą zrzutką kurczaka.'),
         ('5. Remis','Czterokrotne powtórzenie identycznej pozycji zwykle kończy grę remisem; przy nieustannym szachu przegrywa szachujący. W profesjonalnym shōgi obowiązują także szczególne zasady impasu.')]:
         txt(c,12,y,title,11,True);y-=6;y=para(c,12,y,s,9.7,185,4.4)-4
     txt(c,12,12,'Inspirowane tradycyjnym shōgi i zwierzęcą wersją opisaną na GamesFanatic.pl.',7)
     c.showPage()
-    head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • trójkąt = dowolny zasięg • zając = skok • + = promocja')
+    head(c,'Jak poruszają się zwierzęta?','Kropka = 1 pole • trójkąt = dowolny zasięg • zając = skok • gwiazdka = promocja')
     desc={
         'lion':'Po jednym polu w każdym kierunku.',
         'giraffe':'Dowolnie w pionie lub poziomie. Po awansie także 1 po skosie.',
@@ -260,7 +306,8 @@ def build_models():
         with zipfile.ZipFile(out) as z:assert z.testzip() is None and not any('gcode' in n.lower() for n in z.namelist())
 
 if __name__=='__main__':
-    write_art();board_pdf();pawns_pdf();rules_pdf()
+    write_art();board_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
+
 
 

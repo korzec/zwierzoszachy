@@ -150,7 +150,7 @@ def main():
 
     large = ROOT / "print" / "Lap-Lwa-9x9"
     if large.exists():
-        for stem, name in [("instrukcja-A4.pdf", "instrukcja"), ("plansza-4xA4.pdf", "plansza"), ("kolorowanka-4xA4.pdf", "kolorowanka")]:
+        for stem, name in [("instrukcja-A4.pdf", "instrukcja"), ("plansza-4xA4.pdf", "plansza"), ("kolorowanka-4xA4.pdf", "kolorowanka"), ("pionki-kolor-4xA4.pdf", "kolor")]:
             (shogi_board_preview(large / stem) if name == 'plansza' else pdf_preview(large / stem)).save(OUT / f"9x9-{name}.png", optimize=True)
         model_preview(ROOT / "models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf", expected_items=20).save(OUT / "9x9-3mf.png", optimize=True)
 
@@ -167,3 +167,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

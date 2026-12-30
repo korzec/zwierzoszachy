@@ -77,7 +77,7 @@ def color_underlay(k,promoted=False):
     tint=PALETTE[k][1]
     if promoted and k=='chick':
         outline=ANIMAL_PATHS['hen'].split('Z',1)[0]+'Z'
-        return f'<path d="{outline}" fill="{tint}"/><path d="M-1.0 -10.3 L.2 -11.7 L1.8 -10.1 L3.1 -11.6 L4.8 -9.8 L5.5 -10 L5.6 -7.9 Q2.4 -8.6 -1 -7.8Z" fill="#d95b49"/>'
+        return f'<path d="{outline}" fill="#ffffff"/><path d="M-1.0 -10.3 L.2 -11.7 L1.8 -10.1 L3.1 -11.6 L4.8 -9.8 L5.5 -10 L5.6 -7.9 Q2.4 -8.6 -1 -7.8Z" fill="#d95b49"/>'
     if promoted and k in PROMO_NEW:
         outline=PROMO_NEW[k].split('d="',1)[1].split('Z',1)[0]+'Z'
         if k=='boar':return f'<path d="{outline}" fill="#c58e59"/>'

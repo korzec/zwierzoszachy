@@ -78,15 +78,25 @@ def bottom(a,x,y,w,l):
     a.control((210-50)/2,yy+2)
     assert yy+7<y+l,(yy,y+l)
 
+def short_wall(a,keys,x,y,w,h,angle,lines):
+    for i,k in enumerate(keys):
+        a.photo(k,'animal',x+w*(.16+.68*i),y+h/2,26,angle)
+    c=a.c;c.saveState();c.translate((x+w/2)*mm,(297-y-h/2)*mm);c.rotate(angle)
+    c.setFillColor(INK)
+    if len(lines)==1:
+        c.setFont('Bold',11);c.drawCentredString(0,-3,lines[0])
+    else:
+        c.setFont('Bold',10);c.drawCentredString(0,3*mm,lines[0])
+        c.setFont('Body',8.5);c.drawCentredString(0,-3*mm,lines[1])
+    c.restoreState()
+
 def lid(a,x,y,w,l):
-    a.text(x+w/2,y+13,'Zwierzoszachy',21,True)
-    a.text(x+w/2,y+22,'Łap Lwa • pełna drużyna 9 × 9',10,True)
+    # Nothing but the name and eight base pawn illustrations on the lid face.
+    a.text(x+w/2,y+15,'Zwierzoszachy',23,True)
     for i,k in enumerate(KEYS):
         row,col=divmod(i,2)
-        cx=x+w/2+(col-.5)*48;cy=y+43+row*39
-        a.photo(k,'pawn',cx,cy,29)
-        a.text(cx,cy+18,NAMES[k],8.5,True)
-    a.text(x+w/2,y+l-9,'2 GRACZY  •  40 PIONKÓW',9,True)
+        cx=x+w/2+(col-.5)*49;cy=y+39+row*44
+        a.photo(k,'pawn',cx,cy,35)
 
 def generate(path):
     c=canvas.Canvas(str(path),pagesize=A4,invariant=True)
@@ -96,8 +106,8 @@ def generate(path):
         # Deep illustrated lid first: top of each animal faces the lid's centre,
         # so it is upright on the assembled cover.
         x,y=net(a,LW,LL,LH)
-        a.wall(ANIMALS[2],x,y-LH,LW,LH,180)
-        a.wall(ANIMALS[3],x,y+LL,LW,LH)
+        short_wall(a,ANIMALS[2],x,y-LH,LW,LH,180,("Łap Lwa","pełna drużyna 9 × 9"))
+        short_wall(a,ANIMALS[3],x,y+LL,LW,LH,0,("40 pionków",))
         long_wall(a,ANIMALS[0],x-LH,y,LH,LL,-90,'game')
         long_wall(a,ANIMALS[1],x+LW,y,LH,LL,90,'repo')
         lid(a,x,y,LW,LL)

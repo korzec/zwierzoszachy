@@ -13,3 +13,4 @@ shogi9-box:
 	python3 src/paper_box9.py print/Lap-Lwa-9x9/pudelko-3xA4.pdf --preview docs/previews/9x9-pudelko-papierowe.png
 	python3 models/Pudelko-9x9/build.py
 	python3 models/Pudelko-9x9/preview.py
+	python3 src/paper_box9_compact.py print/Lap-Lwa-9x9/pudelko-2xA4.pdf --preview docs/previews/9x9-pudelko-2xA4.png

@@ -49,3 +49,5 @@ Uruchom `python3 tools/build-previews.py`, aby odświeżyć miniatury w `docs/pr
 ### Pudełko 9 × 9
 
 `make shogi9-box` generuje [PDF 3 × A4](../print/Lap-Lwa-9x9/pudelko-3xA4.pdf), dno i wieczko STL/3MF oraz miniatury. Źródła: [`src/paper_box9.py`](../src/paper_box9.py) i [`models/Pudelko-9x9`](../models/Pudelko-9x9). Wymagane dodatkowo Pillow i NumPy. Sprawdź składanie planszy 193,5 × 193,5 mm, pojemność 40 pionków w dwóch warstwach, skalę 50 mm PDF i dwie płyty A1. Nie nadpisuj pudełka 3 × 4.
+
+Kompaktowe pudełko na dwie kartki A4: [`src/paper_box9_compact.py`](../src/paper_box9_compact.py), [PDF 2 × A4](../print/Lap-Lwa-9x9/pudelko-2xA4.pdf). Dno 197 × 203 × 34,5 mm, wieczko 199 × 205 mm z rantem 5,5 mm. Łączenia taśmą, bez zakładek. Generuje je również `make shogi9-box`.

@@ -292,7 +292,7 @@ def rules_pdf():
         para(c,65,yy+10,desc[k],9,132,4.5)
     txt(c,12,26,'Tylko zając przeskakuje. Pozostałe figury nie mogą przechodzić przez inne pionki.',8.5)
     txt(c,12,17,'Źródło zasad:',8)
-    link(c,34,17,'Japan Shogi Association • shogi.or.jp/event/english-pamphlet.pdf','https://www.shogi.or.jp/event/english-pamphlet.pdf',8)
+    link(c,34,17,'Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)','https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf',8)
     c.showPage();c.save()
 
 def build_models():

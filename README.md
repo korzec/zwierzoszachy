@@ -52,7 +52,7 @@ Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza
 
 [Grafiki SVG i PNG](art/Lap-Lwa-9x9) · [ZIP z grafikami](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/art/Lap-Lwa-9x9/grafiki-SVG-PNG.zip) · [Modele STL](models/Lap-Lwa-9x9)
 
-Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Japan Shogi Association – zasady (PDF)](https://www.shogi.or.jp/event/english-pamphlet.pdf).
+Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)](https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf).
 
 ---
 

@@ -103,5 +103,5 @@ body('W swojej kolejce <b>rusz jednym pionkiem</b> albo <b>wystaw zdobyty pionek
 body('Gdy wejdziesz na pionek rywala, zdejmij go i zachowaj do ponownego wystawienia. Na własny pionek nie wchodzisz. Złapaną gwiazdkę wystawiasz jako prezent.',45,136,233,10.2,14.4)
 body('<b>Złap Mikołaja przeciwnika.</b> Albo dojdź swoim Mikołajem do ostatniego rzędu po stronie rywala. Wygrywasz, jeśli przeciwnik nie może tam złapać twojego Mikołaja w następnym ruchu.',315,189,233,10.2,14.4)
 disk(508,93,20,badges[0]);icon(0,508,93,1.29)
-body('Na podstawie Dōbutsu Shōgi  •  <link href="https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf" color="#245746">Instrukcja polskiego wydawcy</link>',33,46,530,8.5,11,muted)
+body('Na podstawie Dōbutsu Shōgi  •  <link href="https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf" color="#245746">Instrukcja polskiego wydawcy</link> · <link href="https://web.archive.org/web/20261231005333/https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf" color="#245746"><u>kopia</u></link>',33,46,530,8.5,11,muted)
 c.showPage();c.save()

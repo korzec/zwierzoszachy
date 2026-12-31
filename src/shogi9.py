@@ -176,6 +176,7 @@ def link(c,x,y,label,url,size=8):
     c.setStrokeColor(col('#155a9c'));c.setLineWidth(.45)
     c.line(x*mm,y*mm-1,x*mm+width,y*mm-1)
     c.linkURL(url,(x*mm,y*mm-2,x*mm+width,y*mm+size),relative=0,thickness=0)
+    return x+width/mm
 
 def head(c,title,sub):
     txt(c,12,281,title,21,True);txt(c,12,272,sub,10)
@@ -272,7 +273,8 @@ def rules_pdf():
         ('5. Remis','Czterokrotne powtórzenie identycznej pozycji zwykle kończy grę remisem; przy nieustannym szachu przegrywa szachujący. W profesjonalnym shōgi obowiązują także szczególne zasady impasu.')]:
         txt(c,12,y,title,11,True);y-=6;y=para(c,12,y,s,9.7,185,4.4)-4
     txt(c,12,12,'Inspiracja:',7)
-    link(c,26,12,'Złapmy Lwa! Pełna drużyna – GamesFanatic.pl','https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/',7)
+    end=link(c,26,12,'Złapmy Lwa! Pełna drużyna – GamesFanatic.pl','https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/',7)
+    link(c,end+3,12,'kopia','https://web.archive.org/web/20261230223500/https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/',7)
     c.showPage()
     head(c,'Jak poruszają się zwierzęta?','Czerwona kropka = cel • trójkąt = dowolny zasięg • gwiazdka = promocja')
     desc={
@@ -292,7 +294,8 @@ def rules_pdf():
         para(c,65,yy+10,desc[k],9,132,4.5)
     txt(c,12,26,'Tylko zając przeskakuje. Pozostałe figury nie mogą przechodzić przez inne pionki.',8.5)
     txt(c,12,17,'Źródło zasad:',8)
-    link(c,34,17,'Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)','https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf',8)
+    end=link(c,34,17,'Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)','https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf',8)
+    link(c,end+3,17,'kopia','https://web.archive.org/web/20261231005148/https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf',8)
     c.showPage();c.save()
 
 def build_models():

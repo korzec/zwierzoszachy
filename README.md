@@ -52,7 +52,7 @@ Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza
 
 [Grafiki SVG i PNG](art/Lap-Lwa-9x9) · [ZIP z grafikami](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/art/Lap-Lwa-9x9/grafiki-SVG-PNG.zip) · [Modele STL](models/Lap-Lwa-9x9)
 
-Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)](https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf).
+Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [kopia](https://web.archive.org/web/20261230223500/https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)](https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf) · [kopia](https://web.archive.org/web/20261231005148/https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf).
 
 ---
 
@@ -60,4 +60,4 @@ Podstawą małej wersji jest gra Dōbutsu Shōgi autorstwa Madoki Kitao, z ilust
 
 [Źródła, budowanie plików i ustawienia druku](docs/BUDOWANIE.md)
 
-[Oryginalna instrukcja „Złapmy lwa!” (PDF)](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)
+[Oryginalna instrukcja „Złapmy lwa!” (PDF)](https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf) · [kopia](https://web.archive.org/web/20261231005333/https://www.zlapmylwa.pl/wp-content/uploads/2018/04/zlapmy_lwa_instrukcja-2.pdf)

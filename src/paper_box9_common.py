@@ -2,13 +2,15 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
 from PIL import Image
 from reportlab.lib.colors import HexColor
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader, simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from shogi9 import KEYS, NAMES, glyph, face, color_underlay, svg
+from shogi9 import KEYS, NAMES, glyph, face, color_underlay, svg, GREEN, BLUE, CREAM
 
 INK=HexColor('#263b35')
 CUT_WIDTH=1.0
@@ -21,17 +23,27 @@ for name,f in [('Body','DejaVuSans'),('Bold','DejaVuSans-Bold')]:
     pdfmetrics.registerFont(TTFont(name,str(FONTS/(f+'.ttf'))))
 
 class BoxArt:
+    _cache = {}
     def __init__(self,c,folder):
         self.c=c;self.folder=Path(folder)
         self.images={}
+        jobs=[]
         for k in KEYS:
             for mode,content,box,size in (
                 ('pawn',glyph(k),'-20 -20 40 40',40),
                 ('animal',color_underlay(k)+face(k),'-16 -16 32 32',32)):
-                f=self.folder/(k+'-'+mode+'.svg');p=f.with_suffix('.png')
-                f.write_text(svg(content,size,size,box),encoding='utf-8')
+                key=(k,mode)
+                jobs.append((key,svg(content,size,size,box)))
+        def raster(job):
+            key,source=job
+            if source not in self._cache:
+                f=self.folder/('-'.join(key)+'.svg');p=f.with_suffix('.png')
+                f.write_text(source,encoding='utf-8')
                 subprocess.run(['inkscape',str(f),'--export-width=360','--export-filename='+str(p)],check=True,capture_output=True)
-                self.images[k,mode]=ImageReader(str(p))
+                self._cache[source]=p.read_bytes()
+            return key,ImageReader(BytesIO(self._cache[source]))
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            self.images=dict(executor.map(raster,jobs))
     def text(self,x,y,s,size=9,bold=False,center=True):
         c=self.c;c.setFillColor(INK);c.setFont('Bold' if bold else 'Body',size)
         (c.drawCentredString if center else c.drawString)(x*mm,(297-y)*mm,s)
@@ -55,11 +67,25 @@ class BoxArt:
         c=self.c;c.saveState();c.translate(x*mm,(297-y)*mm);c.rotate(angle)
         c.drawImage(self.images[k,mode],-size*mm/2,-size*mm/2,size*mm,size*mm,mask='auto')
         c.restoreState()
-    def wall(self,keys,x,y,w,h,angle=0,vertical=False):
-        # Artwork only: no pawn tiles, coloured squares, movement marks or labels.
+    def wall(self,keys,x,y,w,h,angle=0,vertical=False,branding=None):
+        # Isolated colourful animal art, without pawn backgrounds or motion marks.
         for i,k in enumerate(keys):
             if vertical:self.photo(k,'animal',x+w/2,y+h*(.28+.44*i),min(w-5,30),angle)
-            else:self.photo(k,'animal',x+w*(.28+.44*i),y+h/2,min(h-5,30),angle)
+            else:
+                f=(.18+.64*i) if branding else (.28+.44*i)
+                self.photo(k,'animal',x+w*f,y+h/2,min(h-5,30),angle)
+        if branding:
+            c=self.c;c.saveState();c.translate((x+w/2)*mm,(297-y-h/2)*mm);c.rotate(angle)
+            c.setFillColor(INK)
+            if branding=='game':
+                c.setFont('Bold',11);c.drawCentredString(0,-3, '2 graczy  ·  30–60 min')
+            else:
+                c.setFont('Bold',10);c.drawCentredString(0,4*mm,'Wydrukuj swoją własną kopię')
+                url='github.com/korzec/zwierzoszachy'
+                c.setFont('Body',9);c.drawCentredString(0,-3*mm,url)
+                half=pdfmetrics.stringWidth(url,'Body',9)/2
+                c.linkURL('https://'+url,(-half,-3*mm-2,half,-3*mm+9),relative=1,thickness=0)
+            c.restoreState()
     def lid(self,x,y,w,h):
         self.text(x+w/2,y+24,'Zwierzoszachy',26,True)
         self.text(x+w/2,y+37,'Łap Lwa • pełna drużyna 9 × 9',13,True)
@@ -78,7 +104,7 @@ class BoxArt:
         c=self.c;d=8.7
         for r in range(9):
             for j in range(9):
-                c.setFillColor(HexColor('#dcecf4' if r<3 else '#e2efdc' if r>=6 else '#fffaf0'))
+                c.setFillColor(HexColor(BLUE if r<3 else GREEN if r>=6 else CREAM))
                 c.setStrokeColor(INK);c.setLineWidth(.35)
                 c.rect((x+j*d)*mm,(297-y-(r+1)*d)*mm,d*mm,d*mm,fill=1,stroke=1)
         row=['boar','hare','cat','dog','lion','dog','cat','hare','boar']

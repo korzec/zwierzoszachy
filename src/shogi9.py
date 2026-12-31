@@ -24,7 +24,7 @@ OUT=ROOT/'build'/'shogi9'
 P=OUT/'print'; A=OUT/'art'; M=OUT/'models'; E=OUT/'engrave'
 for d in (P,A,M,E): d.mkdir(parents=True,exist_ok=True)
 CELL=43; DIM=9*CELL; HALF=DIM/2; PIECE=40
-INK='#254639'; RED='#a62538'; GREEN='#e2efdc'; BLUE='#dcecf4'; CREAM='#fffaf0'
+INK='#254639'; RED='#a62538'; GREEN='#99d178'; BLUE='#87c4eb'; CREAM='#fffaf0'
 NAMES={'lion':'Lew','giraffe':'Żyrafa','elephant':'Słoń','dog':'Pies','cat':'Kot','hare':'Zając','boar':'Warchlak','chick':'Kurczak'}
 KEYS=list(NAMES)
 COUNT={'lion':1,'giraffe':1,'elephant':1,'dog':2,'cat':2,'hare':2,'boar':2,'chick':9}
@@ -351,6 +351,7 @@ def build_models():
 if __name__=='__main__':
     write_art();board_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
+
 
 
 

@@ -53,3 +53,5 @@ Uruchom `python3 tools/build-previews.py`, aby odświeżyć miniatury w `docs/pr
 Kompaktowe pudełko na dwie kartki A4: [`src/paper_box9_compact.py`](../src/paper_box9_compact.py), [PDF 2 × A4](../print/Lap-Lwa-9x9/pudelko-2xA4.pdf). Dno 197 × 203 × 34,5 mm, wieczko 199 × 205 mm z rantem 5,5 mm. Łączenia taśmą, bez zakładek. Generuje je również `make shogi9-box`.
 
 Oba papierowe pudełka 9×9 korzystają ze wspólnych ilustracji i układu [`src/paper_box9_common.py`](../src/paper_box9_common.py): osiem podstawowych pionków na wieczku, po dwa same zwierzęta na każdej bocznej ściance, skrót zasad oraz ustawienie startowe na dnie. Cięcie: linia ciągła 1 pt; zgięcia: ciągłe kreski 0,18 pt tylko na końcach (4 mm). Wymiary bez zmian.
+
+Kolory rzędów startowych (zielony i niebieski) są wspólne dla planszy 9×9, instrukcji oraz układu na spodzie obu pudełek. Na dwóch krótkich ściankach pudełka umieszczono także czas 30–60 min i link do repozytorium, jak w małej wersji.

@@ -18,8 +18,8 @@ def generate(path):
         a.cut(3.5,5,203,R);a.cut(3.5,286.5,203,R)
         x=(210-N)/2;y=12.5+H
         a.cut(x,12.5,N,L+2*H);a.fold(x,y,x+N,y);a.fold(x,y+L,x+N,y+L)
-        a.wall(ANIMALS[0],x,12.5,N,H)
-        a.wall(ANIMALS[1],x,y+L,N,H,180)
+        a.wall(ANIMALS[0],x,12.5,N,H,branding="game")
+        a.wall(ANIMALS[1],x,y+L,N,H,180,branding="repo")
         a.bottom(x,y,N,L,'Drukuj 100%. Gruba linia: tnij; cienkie kreski w narożnikach: zagnij do tyłu. Dwie duże ścianki z arkusza 2 oraz dwa cienkie paski z arkusza 1 przyklej taśmą do dna i wieczka; połącz narożniki. Wzmocnij od zewnątrz, zamknij gumką. Planszę złóż dwukrotnie; pionki ułóż 5 × 4 w dwóch warstwach.')
         c.showPage()
         # Page 2: main lid with shallow rims and two detached long base walls.

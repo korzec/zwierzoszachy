@@ -54,12 +54,12 @@ Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza
 
 ### Pudełko na planszę i 40 pionków (9 × 9)
 
-Złóż papierową planszę wzdłuż obu szwów do **193,5 × 193,5 mm**. Ułóż 40 pionków (40 × 40 × 15 mm) po 20 w dwóch warstwach, a planszę połóż na nich.
+Pudełko w wersji 3D lub 3 × A4: złóż planszę wzdłuż obu szwów do **193,5 × 193,5 mm**, ułóż 40 pionków w dwóch warstwach. Kompaktowe pudełko 2 × A4: ustaw pionki na krawędzi w układzie **8 × 5**, złóż planszę jeszcze raz do **96,75 × 193,5 mm** i włóż na wierzch.
 
 | Pudełko 3D | Pudełko papierowe |
 | :---: | :---: |
 | [![Dno i wieczko 3D](docs/previews/9x9-pudelko-3mf.png)](models/Pudelko-9x9/README.md) | [![Szablon pudełka 9 × 9 na 2 A4](docs/previews/9x9-pudelko-2xA4.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-2xA4.pdf) |
-| [3MF: dno](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Pudelko-A1.3mf) · [3MF: wieczko](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Wieczko-A1.3mf)<br>213 × 205 × 39 mm; dwie płyty A1. [Wymiary, STL i ustawienia](models/Pudelko-9x9/README.md) | **[PDF 2 × A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-2xA4.pdf)** · [podgląd](docs/previews/9x9-pudelko-2xA4.png)<br>197 × 203 × 34,5 mm, płytkie wieczko; łączenia taśmą.<br>[PDF 3 × A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-3xA4.pdf) – z zakładkami do klejenia. |
+| [3MF: dno](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Pudelko-A1.3mf) · [3MF: wieczko](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Wieczko-A1.3mf)<br>213 × 205 × 39 mm; dwie płyty A1. [Wymiary, STL i ustawienia](models/Pudelko-9x9/README.md) | **[PDF 2 × A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-2xA4.pdf)** · [podgląd](docs/previews/9x9-pudelko-2xA4.png)<br>122 × 202 × 40,5 mm, tylko dwa elementy do wycięcia (dno i wieczko z zakładkami).<br>[PDF 3 × A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-3xA4.pdf) – z zakładkami do klejenia. |
 
 Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [kopia](https://web.archive.org/web/20261230223500/https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)](https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf) · [kopia](https://web.archive.org/web/20261231005148/https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf).
 

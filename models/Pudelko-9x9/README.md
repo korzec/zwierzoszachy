@@ -10,7 +10,7 @@
 
 ## Wersja papierowa
 
-**[Kompaktowy PDF na 2 A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-2xA4.pdf)** ([podgląd](../../docs/previews/9x9-pudelko-2xA4.png)). 197 × 203 × 34,5 mm między liniami zagięcia, wieczko 199 × 205 × 5,5 mm. Wszystkie łączenia taśmą, bez zakładek. Plansza i dwie warstwy 20 pionków mieszczą się nominalnie; wydrukuj 100%, sprawdź linię kontrolną i marginesy drukarki (3,5 mm po bokach). Wzmocnij dno i wieczko od zewnątrz, zabezpiecz gumką.
+**[Kompaktowy PDF na 2 A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-2xA4.pdf)** ([podgląd](../../docs/previews/9x9-pudelko-2xA4.png)). Dno 122 × 202 × 40,5 mm między liniami zagięcia, wieczko 125 × 205 × 15 mm. Tylko dwa wykroje, każdy z czterema integralnymi zakładkami do sklejenia. Ustaw 40 pionków pionowo w układzie 8 × 5 (120 × 200 × 40 mm); planszę złóż trzeci raz do 96,75 × 193,5 mm i połóż na wierzchu. Wieczko może lekko wystawać, zależnie od grubości planszy. Wydrukuj 100%, sprawdź linię kontrolną i marginesy drukarki (3,5 mm po bokach). Przymierz przed sklejeniem; wzmocnij płaskie powierzchnie tekturą od zewnątrz, zabezpiecz gumką.
 
 
 [PDF na 3 A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-3xA4.pdf). Wewnętrzne wymiary między liniami zagięcia: 197 × 205 × 36 mm; wieczko 200 × 208 × 16 mm. Drukuj 100%, sprawdź linię 50 mm na trzeciej stronie. Wzmocnij dno i wieczko tekturą; do ścianek użyj kartonu ok. 200–300 g/m². Dopasuj pokrywę przed sklejeniem bocznych ścianek, szczególnie jeśli używasz grubej tektury.

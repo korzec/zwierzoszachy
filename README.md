@@ -41,7 +41,7 @@ Dwukolorowa plansza 3 × 4 do wszystkich wariantów. Po złożeniu mieści osiem
 Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza: 1 lew, 1 żyrafa, 1 słoń, 2 psy, 2 koty, 2 zające, 2 warchlaki i 9 kurczaków. Obie armie różnią się orientacją, nie kolorem.
 
 - **Plansza:** 387 × 387 mm; pola 43 × 43 mm, pionki bez zmian: 40 × 40 mm (3D: 15 mm wysokości). Dwie A4 nie wystarczą nawet bez marginesów; wydrukuj cztery arkusze A4 w skali 100%, wytnij i sklej taśmą od spodu w układzie 2 × 2. Linia kontrolna na każdym arkuszu ma 50 mm.
-- **Zasady:** mat lwa, zrzutki zbitych pionków, promocja w trzech rzędach przeciwnika. Czerwone kropki oznaczają cel ruchu, trójkąty równoboczne dowolny zasięg. U zająca trzy białe kropki wskazują drogę skoku do czerwonej kropki (dwa pola naprzód i jedno w bok). Górna krawędź ilustracji zwierzaka wskazuje przód, a żółta gwiazdka oznacza promocję. Kurczak staje się kurą, warchlak dzikiem z kłem, a zając ma dłuższe uszy; wszystkie trzy poruszają się po awansie jak pies. Wariant 9 × 9 nie korzysta z małego pudełka 3 × 4.
+- **Zasady:** mat lwa, zrzutki zbitych pionków, promocja w trzech rzędach przeciwnika. Czerwone kropki oznaczają cel ruchu, trójkąty równoboczne dowolny zasięg. U zająca trzy białe kropki wskazują drogę skoku do czerwonej kropki (dwa pola naprzód i jedno w bok). Górna krawędź ilustracji zwierzaka wskazuje przód, a żółta gwiazdka oznacza promocję. Kurczak staje się kurą, warchlak dzikiem z kłem, a zając ma dłuższe uszy; wszystkie trzy poruszają się po awansie jak pies. Wariant 9 × 9 ma własne pudełko (poniżej).
 - **Pionki papierowe:** cztery A4 – przody i tyły promocji obu drużyn. Wybierz wersję kolorową lub kolorowankę. Wytnij i naklej tył z odpowiadającego pola na arkuszu tyłów, zachowując tę samą górę rysunku.
 - **Pionki 3D:** jedna płyta Bambu Lab A1 zawiera kompletną drużynę 20 pionków, więc wydrukuj ją dwukrotnie. Do wyboru modele grawerowane jednokolorowe lub dwukolorowe. W modelu dwukolorowym gwiazdka ma kolor nadruku (żółta w kolorowym PDF). Nie zawierają G-code’u.
 
@@ -51,6 +51,15 @@ Pełne japońskie szachy z naszymi zwierzakami. **40 pionków**, po 20 na gracza
 | [PDF: cztery A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/plansza-4xA4.pdf) | [PDF: zasady i ruchy](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/instrukcja-A4.pdf) | [Kolorowe: 4 A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pionki-kolor-4xA4.pdf)<br>[Kolorowanka: 4 A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/kolorowanka-4xA4.pdf) | [3MF: 2 kolory](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf)<br>[3MF: 1 kolor](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Lap-Lwa-9x9/Pionki-A1.3mf) |
 
 [Grafiki SVG i PNG](art/Lap-Lwa-9x9) · [ZIP z grafikami](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/art/Lap-Lwa-9x9/grafiki-SVG-PNG.zip) · [Modele STL](models/Lap-Lwa-9x9)
+
+### Pudełko na planszę i 40 pionków (9 × 9)
+
+Złóż papierową planszę wzdłuż obu szwów do **193,5 × 193,5 mm**. Ułóż 40 pionków (40 × 40 × 15 mm) po 20 w dwóch warstwach, a planszę połóż na nich.
+
+| Pudełko 3D | Pudełko papierowe |
+| :---: | :---: |
+| [![Dno i wieczko 3D](docs/previews/9x9-pudelko-3mf.png)](models/Pudelko-9x9/README.md) | [![Szablon pudełka 9 × 9](docs/previews/9x9-pudelko-papierowe.png)](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-3xA4.pdf) |
+| [3MF: dno](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Pudelko-A1.3mf) · [3MF: wieczko](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/models/Pudelko-9x9/Wieczko-A1.3mf)<br>213 × 205 × 39 mm; dwie płyty A1. [Wymiary, STL i ustawienia](models/Pudelko-9x9/README.md) | [PDF 3 × A4](https://raw.githubusercontent.com/korzec/zwierzoszachy/main/print/Lap-Lwa-9x9/pudelko-3xA4.pdf)<br>197 × 205 × 36 mm wewnątrz; wzmocnij tekturą. |
 
 Źródła zasad: [GamesFanatic – Złapmy lwa: pełna drużyna](https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [kopia](https://web.archive.org/web/20261230223500/https://www.gamesfanatic.pl/2019/07/01/zlapmy-lwa-pelna-druzyna-shogi-dla-europejczyka/) · [Oryginalna instrukcja Dobutsu Shogi 9×9 (PDF, EN)](https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf) · [kopia](https://web.archive.org/web/20261231005148/https://shogi.cz/wp-content/uploads/shogidobutsuEN.pdf).
 

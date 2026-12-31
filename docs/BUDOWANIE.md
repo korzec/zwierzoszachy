@@ -45,3 +45,7 @@ Uruchom `python3 tools/build-previews.py`, aby odświeżyć miniatury w `docs/pr
 ## Wersja 9 × 9 (pełne shōgi)
 
 `make shogi9` tworzy planszę 4 × A4 (387 × 387 mm, pola 43 mm), instrukcję 2 × A4, dwustronne papierowe pionki w dwóch wersjach (kolorowej z żółtą gwiazdką promocji i kolorowance, po 4 × A4, 40 mm) i oddzielne grafiki SVG/PNG. `make shogi9-models` generuje dodatkowo STL-e i oba edytowalne projekty 3MF z 20 pionkami na płycie A1; wydrukuj tę płytę dwa razy. Zestaw 40 pionków nie mieści się na jednej płycie. Generator: [`src/shogi9.py`](../src/shogi9.py), korzysta z istniejących ilustracji, profili druku i generatora fazowanych pionków. Wyniki w `build/shogi9/print`, `build/shogi9/art` i `build/shogi9/models` publikuj do odpowiednich folderów `Lap-Lwa-9x9`; miniatury odtwarza `tools/build-previews.py`. Nie nadpisuj mniejszych wersji.
+
+### Pudełko 9 × 9
+
+`make shogi9-box` generuje [PDF 3 × A4](../print/Lap-Lwa-9x9/pudelko-3xA4.pdf), dno i wieczko STL/3MF oraz miniatury. Źródła: [`src/paper_box9.py`](../src/paper_box9.py) i [`models/Pudelko-9x9`](../models/Pudelko-9x9). Wymagane dodatkowo Pillow i NumPy. Sprawdź składanie planszy 193,5 × 193,5 mm, pojemność 40 pionków w dwóch warstwach, skalę 50 mm PDF i dwie płyty A1. Nie nadpisuj pudełka 3 × 4.

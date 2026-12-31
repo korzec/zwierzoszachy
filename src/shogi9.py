@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
-from reportlab.lib.colors import HexColor
+from reportlab.lib.colors import HexColor, CMYKColor
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -214,27 +214,36 @@ def board_pdf():
         c.showPage()
     c.save()
 
-def board_sections_pdf():
+def board_sections_pdf(low_ink=False):
     """Nine 129 x 129 mm tiles; every join is a grid line and a folding hinge."""
     tile=3*CELL
     assert tile==129 and 2*tile+12+19<=297
-    c=canvas.Canvas(str(P/'plansza-5xA4.pdf'),pagesize=A4,invariant=True)
-    c.setTitle('Zwierzoszachy 9 × 9 – plansza w sekcjach 3 × 3')
+    filename='plansza-5xA4-5proc.pdf' if low_ink else 'plansza-5xA4.pdf'
+    c=canvas.Canvas(str(P/filename),pagesize=A4,invariant=True)
+    c.setTitle('Zwierzoszachy 9 × 9 – plansza w sekcjach 3 × 3'+(' – 5% koloru' if low_ink else ''))
+    # Exactly 5% total process-color coverage per field; no black in fills.
+    palette=(CMYKColor(.04,.01,0,0), CMYKColor(0,0,.05,0),
+             CMYKColor(.025,0,.025,0)) if low_ink else (BLUE,CREAM,GREEN)
+    stroke=CMYKColor(0,0,0,1) if low_ink else col(INK)
+    def section_rect(x,y,w,h,color,lw):
+        c.setFillColor(color if low_ink else col(color))
+        c.setStrokeColor(stroke);c.setLineWidth(lw)
+        c.rect(x*mm,y*mm,w*mm,h*mm,stroke=1,fill=1)
     # Pair the upper and middle tiles of each column, then the bottom row.
     pages=[[(0,j),(1,j)] for j in range(3)]+[[(2,0),(2,1)],[(2,2)]]
     x=(210-tile)/2
     positions=(150,9)
     for n,tiles in enumerate(pages,1):
-        txt(c,105,290,f'Zwierzoszachy 9 × 9  •  {n}/5  •  Drukuj 100%',11,True,True)
+        txt(c,105,290,f'Zwierzoszachy 9 × 9  •  {n}/5  •  Drukuj 100%'+('  •  5% koloru' if low_ink else ''),11,True,True)
         for (row,j),y in zip(tiles,positions):
             label=f'{chr(65+row)}{j+1}'
             txt(c,105,y+tile+3,f'Sekcja {label}  •  129 × 129 mm',9,True,True)
-            color=(BLUE,CREAM,GREEN)[row]
+            color=palette[row]
             for r in range(3):
                 for k in range(3):
-                    rect(c,x+k*CELL,y+r*CELL,CELL,CELL,color,lw=.7)
+                    section_rect(x+k*CELL,y+r*CELL,CELL,CELL,color,lw=.7)
             # This continuous perimeter is the cut line.
-            c.setStrokeColor(col(INK));c.setLineWidth(1.4)
+            c.setStrokeColor(stroke);c.setLineWidth(1.4)
             c.rect(x*mm,y*mm,tile*mm,tile*mm,stroke=1,fill=0)
         # Scale check on every page, within the side margin.
         c.setStrokeColor(col(INK));c.setLineWidth(.6)
@@ -248,7 +257,7 @@ def board_sections_pdf():
             for r in range(3):
                 for j in range(3):
                     xx=dx+j*d;yy=dy+(2-r)*d
-                    rect(c,xx,yy,d,d,(BLUE,CREAM,GREEN)[r],lw=1)
+                    section_rect(xx,yy,d,d,palette[r],lw=1)
                     txt(c,xx+d/2,yy+d/2-1.5,f'{chr(65+r)}{j+1}',11,True,True)
             txt(c,105,44,'Wytnij 9 sekcji. Ułóż jak na schemacie.',9,center=True)
             txt(c,105,38,'Połącz krawędzie elastyczną taśmą od spodu.',9,center=True)
@@ -393,7 +402,7 @@ def build_models():
         with zipfile.ZipFile(out) as z:assert z.testzip() is None and not any('gcode' in n.lower() for n in z.namelist())
 
 if __name__=='__main__':
-    write_art();board_pdf();board_sections_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
+    write_art();board_pdf();board_sections_pdf();board_sections_pdf(low_ink=True);pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
 
 

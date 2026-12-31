@@ -168,6 +168,7 @@ def main():
         for stem, name in [("instrukcja-A4.pdf", "instrukcja"), ("plansza-4xA4.pdf", "plansza"), ("kolorowanka-4xA4.pdf", "kolorowanka"), ("pionki-kolor-4xA4.pdf", "kolor")]:
             (shogi_board_preview(large / stem) if name == 'plansza' else pdf_preview(large / stem)).save(OUT / f"9x9-{name}.png", optimize=True)
         shogi_sections_preview(large / "plansza-5xA4.pdf").save(OUT / "9x9-plansza-5xA4.png", optimize=True)
+        shogi_sections_preview(large / "plansza-5xA4-5proc.pdf").save(OUT / "9x9-plansza-5xA4-5proc.png", optimize=True)
         model_preview(ROOT / "models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf", expected_items=20).save(OUT / "9x9-3mf.png", optimize=True)
 
     html = (ROOT / "docs/podglad-3d/pudelko.html").read_text(encoding="utf-8")

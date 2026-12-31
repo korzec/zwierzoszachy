@@ -54,6 +54,21 @@ def shogi_board_preview(path):
         return framed(assembled)
 
 
+def shogi_sections_preview(path):
+    # Overview of all five printed sheets, including the last-page assembly diagram.
+    import tempfile
+    with tempfile.TemporaryDirectory() as out:
+        prefix=str(Path(out) / "section")
+        subprocess.run(["pdftoppm", "-r", "80", "-png", str(path), prefix], check=True)
+        w,h=420,594; gap=8
+        overview=Image.new("RGB",(3*w+4*gap,2*h+3*gap),BG)
+        for i in range(5):
+            with Image.open(f"{prefix}-{i+1}.png") as im:
+                overview.paste(im.convert("RGB").resize((w,h),Image.Resampling.LANCZOS),
+                               (gap+(i%3)*(w+gap),gap+(i//3)*(h+gap)))
+        return overview
+
+
 def model_preview(path, board=None, expected_items=None):
     with ZipFile(path) as archive:
         model = ET.fromstring(archive.read("3D/3dmodel.model"))
@@ -152,6 +167,7 @@ def main():
     if large.exists():
         for stem, name in [("instrukcja-A4.pdf", "instrukcja"), ("plansza-4xA4.pdf", "plansza"), ("kolorowanka-4xA4.pdf", "kolorowanka"), ("pionki-kolor-4xA4.pdf", "kolor")]:
             (shogi_board_preview(large / stem) if name == 'plansza' else pdf_preview(large / stem)).save(OUT / f"9x9-{name}.png", optimize=True)
+        shogi_sections_preview(large / "plansza-5xA4.pdf").save(OUT / "9x9-plansza-5xA4.png", optimize=True)
         model_preview(ROOT / "models/Lap-Lwa-9x9/Pionki-A1-2-kolory.3mf", expected_items=20).save(OUT / "9x9-3mf.png", optimize=True)
 
     html = (ROOT / "docs/podglad-3d/pudelko.html").read_text(encoding="utf-8")

@@ -12,5 +12,5 @@
 - Dodaj wariant do generatorów, nie tylko gotowe pliki. Wykonaj odpowiednie kroki opisane w [dokumentacji budowania](docs/BUDOWANIE.md), otwórz wyrenderowane instrukcje i sprawdź ustawienie obu graczy. Sprawdź geometrię, liczbę pionków, brak G-code’u w plikach źródłowych i dopasowanie na jednym stole Bambu Lab A1. Nie uruchamiaj fizycznego druku.
 
 ## Wariant pełny 9 × 9
-- Oddziel go w README i generatorach od wariantów 3 × 4. Obowiązują zasady tradycyjnego shōgi i po 20 pionków na gracza, 40 łącznie. Pionki pozostają 40 × 40 × 15 mm, pola 43 × 43 mm; plansza papierowa 387 × 387 mm na 4 A4. Dwie A4 nie mieszczą planszy.
+- Oddziel go w README i generatorach od wariantów 3 × 4. Obowiązują zasady tradycyjnego shōgi i po 20 pionków na gracza, 40 łącznie. Pionki pozostają 40 × 40 × 15 mm, pola 43 × 43 mm; plansza papierowa 387 × 387 mm na 4 A4 lub 5 A4 (dziewięć sekcji 3 × 3 po 129 mm do składania na granicach pól). Dwie A4 nie mieszczą planszy.
 - Jedna płyta A1 zawiera 20 pionków; wydrukuj dwukrotnie. Sprawdzaj obie strony figur promowanych, liczbę i geometrię 3MF bez G-code’u, kompletność PDF/rysunków, ustawienie i poprawne kierunki ruchu. Buduj przez `make shogi9` i `make shogi9-models`.

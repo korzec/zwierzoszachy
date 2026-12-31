@@ -214,6 +214,50 @@ def board_pdf():
         c.showPage()
     c.save()
 
+def board_sections_pdf():
+    """Nine 129 x 129 mm tiles; every join is a grid line and a folding hinge."""
+    tile=3*CELL
+    assert tile==129 and 2*tile+12+19<=297
+    c=canvas.Canvas(str(P/'plansza-5xA4.pdf'),pagesize=A4,invariant=True)
+    c.setTitle('Zwierzoszachy 9 × 9 – plansza w sekcjach 3 × 3')
+    # Pair the upper and middle tiles of each column, then the bottom row.
+    pages=[[(0,j),(1,j)] for j in range(3)]+[[(2,0),(2,1)],[(2,2)]]
+    x=(210-tile)/2
+    positions=(150,9)
+    for n,tiles in enumerate(pages,1):
+        txt(c,105,290,f'Zwierzoszachy 9 × 9  •  {n}/5  •  Drukuj 100%',11,True,True)
+        for (row,j),y in zip(tiles,positions):
+            label=f'{chr(65+row)}{j+1}'
+            txt(c,105,y+tile+3,f'Sekcja {label}  •  129 × 129 mm',9,True,True)
+            color=(BLUE,CREAM,GREEN)[row]
+            for r in range(3):
+                for k in range(3):
+                    rect(c,x+k*CELL,y+r*CELL,CELL,CELL,color,lw=.7)
+            # This continuous perimeter is the cut line.
+            c.setStrokeColor(col(INK));c.setLineWidth(1.4)
+            c.rect(x*mm,y*mm,tile*mm,tile*mm,stroke=1,fill=0)
+        # Scale check on every page, within the side margin.
+        c.setStrokeColor(col(INK));c.setLineWidth(.6)
+        c.line(21*mm,20*mm,21*mm,70*mm)
+        for y in (20,70):c.line(19*mm,y*mm,23*mm,y*mm)
+        c.saveState();c.translate(16*mm,45*mm);c.rotate(90)
+        txt(c,0,0,'Linia kontrolna: 50 mm',7,center=True);c.restoreState()
+        if n==5:
+            txt(c,105,136,'Jak połączyć i złożyć planszę',13,True,True)
+            d=23;dx=(210-3*d)/2;dy=53
+            for r in range(3):
+                for j in range(3):
+                    xx=dx+j*d;yy=dy+(2-r)*d
+                    rect(c,xx,yy,d,d,(BLUE,CREAM,GREEN)[r],lw=1)
+                    txt(c,xx+d/2,yy+d/2-1.5,f'{chr(65+r)}{j+1}',11,True,True)
+            txt(c,105,44,'Wytnij 9 sekcji. Ułóż jak na schemacie.',9,center=True)
+            txt(c,105,38,'Połącz krawędzie elastyczną taśmą od spodu.',9,center=True)
+            txt(c,105,32,'Złóż boczne kolumny i skrajne rzędy do środka.',9,center=True)
+            txt(c,105,25,'Po rozłożeniu: 387 × 387 mm  •  po złożeniu: 129 × 129 mm',8,center=True)
+            txt(c,105,17,'Pola: 43 × 43 mm  •  pasuje do pudełka 2 × A4',8,True,True)
+        c.showPage()
+    c.save()
+
 def image(c,k,p,x,y,size,mode='color',rot=0):
     folder=A if mode=='color' else OUT/'paper-art'
     img=folder/(k+('-plus' if p else '')+'.png')
@@ -349,7 +393,7 @@ def build_models():
         with zipfile.ZipFile(out) as z:assert z.testzip() is None and not any('gcode' in n.lower() for n in z.namelist())
 
 if __name__=='__main__':
-    write_art();board_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
+    write_art();board_pdf();board_sections_pdf();pawns_pdf();pawns_pdf('color');rules_pdf()
     if '--models' in sys.argv:build_models()
 
 

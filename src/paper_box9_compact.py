@@ -11,10 +11,11 @@ from paper_box9_common import BoxArt, ANIMALS, preview, INK
 from shogi9 import KEYS, NAMES
 
 # Eight rows of 15 mm thick pawns by five 40 mm wide.
-BW,BL,BH=132,202,21
+BW,BL,BH=132,202,34
 LW,LL,LH=135,205,34
 assert BW>8*15 and BL>5*40
-# The deep lid overlaps the shallow base even when the folded board raises the roof.
+# Both halves have equal wall height and overlap when the folded board raises the roof.
+assert BH==LH
 assert BH+LH>40+5
 assert BW>193.5/2 and BL>193.5
 # Folding in thirds yields 129 × 129 mm; the smaller 3×4 board folds to 129 × 86 mm.
@@ -74,7 +75,7 @@ def bottom(a,x,y,w,l):
             a.text(x+4,yy,line,7.8,False,False);yy+=3.5
         yy+=1.5
     a.text(x+4,yy,'Montaż i pakowanie',8.5,True,False);yy+=3.8
-    assembly='Drukuj 100%. Tnij grube linie; zagnij wzdłuż cienkich znaczników. Sklej 4 zakładki każdego elementu. Pionki ustaw pionowo: 8 × 5. Planszę złóż do 96,75 × 193,5 mm lub w trzecie części do 129 × 129 mm. Włóż na wierzch. Nasuń głębokie wieczko na płytkie dno; zabezpiecz gumką.'
+    assembly='Drukuj 100%. Tnij grube linie; zagnij wzdłuż cienkich znaczników. Sklej 4 zakładki każdego elementu. Pionki ustaw pionowo: 8 × 5. Planszę złóż do 96,75 × 193,5 mm lub w trzecie części do 129 × 129 mm. Włóż na wierzch. Nasuń wieczko na dno; oba mają ścianki 34 mm. Zabezpiecz gumką.'
     for line in simpleSplit(assembly,'Body',7.5,(w-8)*mm):
         a.text(x+4,yy,line,7.5,False,False);yy+=3.4
     a.control((210-50)/2,yy+2)
@@ -105,7 +106,7 @@ def generate(path):
     c.setTitle('Zwierzoszachy 9×9 – pudełko z dwóch części')
     with TemporaryDirectory() as tmp:
         a=BoxArt(c,tmp)
-        # Deep illustrated lid first: top of each animal faces the lid's centre,
+        # Illustrated lid first: top of each animal faces the lid's centre,
         # so it is upright on the assembled cover.
         x,y=net(a,LW,LL,LH)
         short_wall(a,ANIMALS[2],x,y-LH,LW,LH,180,("Łap Lwa","pełna drużyna 9 × 9"))
@@ -114,7 +115,7 @@ def generate(path):
         long_wall(a,ANIMALS[1],x+LW,y,LH,LL,90,'repo')
         lid(a,x,y,LW,LL)
         c.showPage()
-        # Shallow tray: rules on the outside of its bottom.
+        # Matching-height tray: rules on the outside of its bottom.
         x,y=net(a,BW,BL,BH)
         bottom(a,x,y,BW,BL)
         c.showPage()
